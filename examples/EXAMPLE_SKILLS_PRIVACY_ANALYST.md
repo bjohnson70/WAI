@@ -7,7 +7,7 @@ unit: "[PRIVACY-UNIT]"
 version: 0.1
 status: Draft
 owner: "[PERSON-REF]"
-last_updated: 2026-12-06
+last_updated: 2026-12-09
 interview_date: 2026-12-06
 review_due: 2027-06-06
 sensitivity: Internal
@@ -18,8 +18,14 @@ access_person: Yes
 access_unit_aib: Yes
 access_role_lead: No
 confidence: Medium
-wai_version: 0.1.0
+wai_version: 0.1.1
+interview_length: long
 ---
+
+Resume point. This is a WAI skills.md draft.
+Framework version: 0.1.1. Last updated: 2026-12-09.
+Interview left off at: complete.
+Continue this interview from that point. Do not start over.
 
 <!-- FICTIONAL EXAMPLE. The person, organization, unit, systems, figures, and
 events below are invented to illustrate the WAI skills.md standard. They do not
@@ -319,13 +325,19 @@ indicators: findings after launch, audit results.
 
 - Interviewer: WAI interviewer agent (fictional example)
 - Interview sessions: 2026-12-06 (one session)
+- Interview length: long
+- Framework version: 0.1.1
+- Date stamp: 2026-12-09
+- Duty statement: not provided
+- Work plan: not provided
 - Consent date: 2026-12-06
 - Consented audience: [PERSON-REF]; unit AIB (AIB-shareable sections only)
 - Storage location: [ORGANIZATION]-controlled private storage
 - Access: person Yes; unit AIB Yes, AIB-shareable only (granted 2026-12-06);
   [ROLE-LEAD] No
-- Withdrawal: if withdrawn, delete or return notes, drafts, the completed
-  file, and any AIB copies per [ORGANIZATION] rules.
+- Withdrawal: if withdrawn, delete or return notes, drafts, any duty
+  statement or work plan, the completed file, and any AIB copies per
+  [ORGANIZATION] rules.
 - Person reviewed each section: Partial (illustrative)
 - Confidence by section: Medium overall; Sections 4 and 5 rest on estimates.
 

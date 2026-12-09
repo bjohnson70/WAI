@@ -1,35 +1,84 @@
 # WAI Interview Question Bank
 
-A pick-list for the interviewer agent. Ask one question at a time. Use only
-the questions that are needed; the process in
-[INTERVIEW_PROCESS.md](../guides/INTERVIEW_PROCESS.md) controls the order.
-This bank is a template, not a controlled document.
+A pick-list for the interviewer agent. Ask one question at a time. The
+process in [INTERVIEW_PROCESS.md](../guides/INTERVIEW_PROCESS.md) controls
+order, checkpoints, and resume. This bank is a template, not a controlled
+document.
+
+Short is the default when the person does not choose. In a short interview,
+ask the Short questions only. In a long interview, ask the Long questions
+and skip a Short question that the Long list replaces with a fuller set.
+After each phase, and after each Phase 4 task, refresh the partial
+`skills.md`. On pause or exit, refresh it immediately.
 
 ## Phase 0: Preparation
 
-1. Do you agree to be interviewed so I can build a skills.md for you? You can
+Ask in both lengths, in this order.
+
+1. Before we start, do you want to see a sample short skills.md? You can
+   look at it or download `examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md`. If not,
+   we will start.
+2. Do you agree to be interviewed so I can build a skills.md for you? You can
    stop or skip anything, and you can withdraw later. Withdrawal covers
-   notes, drafts, the finished file, and any copies a unit AI Buddy holds.
-   The audience is you, and only if you grant it a unit AI Buddy (for
-   shareable gate-map and task-name sections) and your lead. The file will be
-   stored in [ORGANIZATION]-controlled private storage. It will not be used
-   for performance evaluation, pay, ranking, or discipline. This interview
-   runs under [ORGANIZATION]'s employment and privacy rules, in an approved
-   AI environment. Do you agree?
-2. Are we covering your whole role, or one part of it?
-3. Do you have a job description, SOP, or workflow document I can read first?
-4. Is there anything I should leave out entirely?
+   notes, drafts, any duty statement or work plan you provide, the finished
+   file, and any copies a unit AI Buddy holds. The audience is you, and only
+   if you grant it a unit AI Buddy (for shareable gate-map and task-name
+   sections) and your lead. The file will be stored in
+   [ORGANIZATION]-controlled private storage. It will not be used for
+   performance evaluation, pay, ranking, or discipline. This interview runs
+   under [ORGANIZATION]'s employment and privacy rules, in an approved AI
+   environment. Do you agree?
+3. Do you want the short interview or the long one? Short asks fewer
+   questions about the highest-value parts of the work. Long is the full
+   interview. If you don't choose, I will use short.
+4. Do you have a duty statement for your role? If you do, paste it or attach
+   it. I will use it as background and still ask what you actually do,
+   because a duty statement can differ from the day-to-day work.
+5. Do you have a work plan that breaks the job into detailed tasks with
+   percentage allocations? If you do, paste it or attach it. I will use it
+   as background alongside a duty statement. If you don't have one, we
+   continue.
+6. Are we covering your whole role, or one part of it?
+7. Is there anything I should leave out entirely?
+
+Long interview only, after those:
+
+8. Do you have a job description, SOP, org chart, or workflow document I can
+   read as well?
 
 ## Phase 1: Rapport and Role
 
+### Short
+
 1. In your own words, what do you do at [ORGANIZATION]?
-2. What is your title, and which unit are you in?
+2. What is your title, and which unit are you in? (Skip if they already said.)
+
+If they provided a duty statement, ask this instead of question 1: "Your
+duty statement says [one sentence]. What do you actually do that this
+misses, and what in it is not your day-to-day work?"
+
+### Long
+
+Ask the Short questions, then:
+
 3. Who relies on your work most?
 4. How long have you been doing this work?
 5. What would you tell a new hire your job really is, as opposed to what the
    title says?
 
 ## Phase 2: Work-Type Discovery
+
+### Short
+
+1. If you grouped your work into a few buckets, what would you call them,
+   and about what share of your time goes to each?
+
+If a work plan lists percentages, ask which shares match the last month and
+which are off.
+
+### Long
+
+Do not ask the short combined question. Ask:
 
 1. Describe a typical week.
 2. What takes most of your time?
@@ -41,16 +90,40 @@ This bank is a template, not a controlled document.
 
 ## Phase 3: Task Inventory
 
-1. Walk me through the last two weeks, day by day.
-2. What are all the things you do in [domain]?
-3. What do you do that no one else knows about? (These default to Hidden
+### Short
+
+1. What are the things you actually do in [domain], and how often? (Once per
+   domain.)
+2. What do you do that no one else knows about? (These default to Hidden
    unless you say they may be shareable.)
-4. What makes you drop everything?
-5. What do you do daily, weekly, monthly, and only when something happens?
-6. What tasks do you wish you could stop doing, or hand off?
-7. Is anything missing from this list?
+3. Is anything major missing from this list?
+
+If a work plan lists tasks, ask which of those they actually did recently,
+which percentages are off, and what is missing. Then ask question 2.
+
+### Long
+
+Ask the Short questions, and also:
+
+4. Walk me through the last two weeks, day by day.
+5. What makes you drop everything?
+6. What do you do daily, weekly, monthly, and only when something happens?
+7. What tasks do you wish you could stop doing, or hand off?
 
 ## Phase 4: Per-Task Deep Dive
+
+Checkpoint after each Core task. Short covers 3 to 5 Core tasks. Long covers
+5 to 10.
+
+### Short
+
+1. Walk me through the last time you did [task]: what started it, what you
+   produced, who received it, and how you knew it was good.
+2. What may an assistant draft, and what must stay with you?
+
+### Long
+
+Do not use the two short combined questions. Ask:
 
 1. Walk me through the last time you did [task].
 2. What started it?
@@ -69,6 +142,14 @@ This bank is a template, not a controlled document.
 
 ## Phase 5: Outcomes and Success
 
+### Short
+
+1. How do you know [domain] went well? (Once per Core domain.)
+2. If that answer is vague, one follow-up only: what would someone else see,
+   or what is counted?
+
+### Long
+
 1. How do you, or your lead, know [task] went well?
 2. What would a bad month in [domain] look like?
 3. Is anything counted, reported, or reviewed regularly?
@@ -80,6 +161,12 @@ This bank is a template, not a controlled document.
 
 ## Phase 6: Business Value
 
+### Short
+
+1. If this were late or wrong, what would happen, and who would notice?
+
+### Long
+
 1. If you were out for a month, what would happen?
 2. Who would notice first?
 3. What does [ORGANIZATION] gain from this work: money saved, risk reduced,
@@ -89,6 +176,20 @@ This bank is a template, not a controlled document.
 6. Can you estimate the size of that value? (I will label it an estimate.)
 
 ## Phase 7: Workflow Gate Roles
+
+### Short
+
+1. Which recurring workflow passes work between people, what are the steps,
+   and who does each?
+2. Which steps are yours, and who covers you?
+3. If an AI buddy in your unit were asked who does a step, what should it
+   answer?
+
+If they mention a deadline, ask the window. Otherwise record N/A and use no
+separate nudge question. The default nudge point for a timed step is 75% of
+the window elapsed.
+
+### Long
 
 1. Which recurring workflows in your unit pass work between people?
 2. What are the steps of [workflow], in order?
@@ -114,7 +215,15 @@ This bank is a template, not a controlled document.
 
 ## Phase 8: Judgment, Boundaries, Voice
 
-1. When [situation] comes up, what do you do, and why?
+### Short
+
+1. Give me three situations where you know what to do, and why.
+2. What can you decide alone, and what do you escalate?
+
+### Long
+
+1. When [situation] comes up, what do you do, and why? (At least five per
+   Core domain.)
 2. Is that a firm rule or a usual approach?
 3. What do you do when two priorities collide?
 4. What can you decide alone?
@@ -128,7 +237,17 @@ This bank is a template, not a controlled document.
 
 ## Phase 9: Validation
 
-1. Here is what I heard. What did I get wrong?
+### Short
+
+1. Here is the whole picture I heard. What did I get wrong, and what is
+   missing?
+2. What should an AI never do on your behalf?
+3. Is anything here too sensitive to include, which tasks should stay
+   Hidden, and who may access this file besides you?
+
+### Long
+
+1. Here is what I heard about [section]. What did I get wrong?
 2. What is missing?
 3. What should an AI never do on your behalf?
 4. What would surprise someone new to your job?
@@ -139,6 +258,8 @@ This bank is a template, not a controlled document.
 8. Who may access this file besides you: the unit AI Buddy (shareable
    sections only), and/or [ROLE-LEAD]?
 
+Apply the four evidence labels in both lengths.
+
 ## Phase 11: Review
 
 1. Having read the file, what feels least like you?
@@ -146,6 +267,9 @@ This bank is a template, not a controlled document.
 3. When should we revisit this?
 
 ## Measurement Prompts
+
+Use the whole ladder in a long interview. In a short interview, use one
+step only, and only when the success answer was vague.
 
 - "Fast compared with what?"
 - "How would someone else see that?"

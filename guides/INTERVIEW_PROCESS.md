@@ -4,7 +4,7 @@ document_id: WAI-GDE-001
 version: 0.1
 status: Draft
 owner: WAI Project
-last_updated: 2026-12-06
+last_updated: 2026-12-09
 ---
 
 # WAI Interview Process
@@ -47,48 +47,132 @@ unit workflow gates so a per-unit AI Buddy (AIB) can tell who does which step.
 
 ## Phases Overview
 
-| Phase | Name | Typical time | Output |
-| --- | --- | --- | --- |
-| 0 | Preparation | 5 min | Consent, scope, context notes |
-| 1 | Rapport and role overview | 5-10 min | Identity and Role draft |
-| 2 | Work-type discovery | 10 min | Work domains |
-| 3 | Task inventory | 10-15 min | Task list |
-| 4 | Per-task deep dive | 20-40 min | Task cards |
-| 5 | Outcomes and success measurement | 10 min | Success measures |
-| 6 | Business value | 5-10 min | Value statements |
-| 7 | Workflow gate roles | 5-10 min | Gate map and bindings |
-| 8 | Judgment, boundaries, voice | 10 min | Rules, escalation, style |
-| 9 | Validation and playback | 10 min | Corrections, must-not list |
-| 10 | Generation | agent | Draft `skills.md` |
-| 11 | Review and versioning | 10 min | Reviewed, versioned file |
+The questions inside Phases 1 through 9 are the long interview. Short mode
+uses the smaller set under Interview Length. Phase 0 is the same shape in
+both modes.
 
-Total: roughly 60 to 90 minutes. Sessions may be split at any phase boundary;
-the agent records progress using the checkpoint format below.
+| Phase | Name | Short | Long | Output |
+| --- | --- | --- | --- | --- |
+| 0 | Preparation | 5 min | 5-8 min | Consent, length, grounding documents, scope |
+| 1 | Rapport and role overview | 3 min | 5-10 min | Identity and Role draft |
+| 2 | Work-type discovery | 3 min | 10 min | Work domains |
+| 3 | Task inventory | 5 min | 10-15 min | Task list |
+| 4 | Per-task deep dive | 6-10 min | 20-40 min | Task cards |
+| 5 | Outcomes and success measurement | 5 min | 10 min | Success measures |
+| 6 | Business value | 3 min | 5-10 min | Value statements |
+| 7 | Workflow gate roles | 5 min | 5-10 min | Gate map and bindings |
+| 8 | Judgment, boundaries, voice | 4 min | 10 min | Rules, escalation, style |
+| 9 | Validation and playback | 5 min | 10 min | Corrections, must-not list |
+| 10 | Generation | agent | agent | Draft `skills.md` and, when complete, a Word copy |
+| 11 | Review and versioning | 5 min | 10 min | Reviewed, versioned file |
+
+Short is about 25 to 40 minutes. Long is about 60 to 90 minutes. Sessions
+may be split. After each phase, and after each Phase 4 task, the agent
+refreshes the partial `skills.md`. It also refreshes that file immediately
+if the person pauses or leaves. See Session Save and Resume.
+
+## Interview Length
+
+Ask whether the person wants a short or a long interview. Ask it as its own
+question, after consent. If they do not choose, use short. Record
+`interview_length` as `short` or `long` in the front matter and in §15.
+If they change length later, record the new value and follow the new set
+from the current section onward.
+
+**Short (default).** Fewer, tighter questions on the highest-value signal.
+The question list is
+[INTERVIEW_QUESTION_BANK.md](../templates/INTERVIEW_QUESTION_BANK.md) under
+each phase's Short heading, and the same set is in the
+[agent prompt](AGENT_INTERVIEWER_PROMPT.md). Counts: 3 to 5 domains, 5 to 12
+tasks, 3 to 5 Core tasks at about two minutes each, one success question per
+Core domain, one value question, one workflow, three decision rules for the
+top Core domain, and one authority question. One probe when an answer is too
+thin to fill the field, then move on. Sections the short set does not ask
+stay `Not yet answered` until the short set is finished, then become
+`Not provided` with the reason `short interview; not asked`.
+
+**Long.** The phase sections below, in full, including the question bank's
+Long questions. Counts: 3 to 7 domains, 8 to 25 tasks, 5 to 10 Core tasks at
+about five minutes each, and at least five decision rules per Core domain.
+
+Where a phase section below gives a count, a time, or a question list, that
+is the long interview. Short mode uses the counts in this section instead.
+
+### Duty statement
+
+Ask, as its own question, whether the person has a duty statement for the
+role. If they do, invite them to paste or attach it and use it as grounding
+when building the `skills.md`. A duty statement may describe the role as
+assigned rather than the work as done. Keep interviewing for the work they
+actually do. Where the document and the person differ, record the person's
+account. Label lines taken from the duty statement `Observed` until the
+person affirms them. If they have none, record `No duty statement provided`
+and continue.
+
+If a duty statement is provided, the short role question becomes: "Your duty
+statement says [one sentence]. What do you actually do that this misses, and
+what in it is not your day-to-day work?"
+
+### Work plan
+
+Ask, as its own question, whether the person has a work plan that breaks the
+job into detailed tasks with percentage allocations. If they do, invite them
+to paste or attach it and use it as grounding alongside the duty statement.
+It is optional. If they have none, record `No work plan provided` and
+continue. Tasks and percentages taken from the plan are `Observed` until the
+person affirms them. Where the plan and their account differ, record the
+account. Share of time stays in the Personal-only time fields. A task name
+is Shareable only after they say so.
+
+If a work plan is provided, the task-inventory question asks which of those
+tasks they actually did recently, which percentages are off, and what is
+missing. Still ask what no one else knows they do.
+
+The raw duty statement and the raw work plan are not copied into the
+`skills.md` and are not placed in AIB-shareable sections. Store them with
+the interview notes in `storage_location`, under the audience and access
+already recorded. Withdrawal covers them with the notes, drafts, the file,
+and any AIB copies.
 
 ## Phase 0: Preparation
 
 The agent:
 
-1. Confirms the purpose: building a `skills.md` that helps an AI assist the
+1. If the person is starting fresh, offers the sample short `skills.md` at
+   [`examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md`](../examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md).
+   They may look at it or download it. If they decline, start the interview.
+   If they already provided a `skills.md` to resume, skip the offer and follow
+   Session Save and Resume.
+2. Confirms the purpose: building a `skills.md` that helps an AI assist the
    person. Explains what it is, who will see it (including whether a unit AIB
    will receive AIB-shareable sections, and whether [ROLE-LEAD] will have
    access), where it will be stored, that the person can stop, skip, or
-   redact at any time, and that withdrawal covers notes, drafts, the
-   completed file, and any AIB copies.
-2. States explicitly that the interview and the file MUST NOT be used for
+   redact at any time, and that withdrawal covers notes, drafts, any duty
+   statement or work plan they provided, the completed file, and any AIB
+   copies.
+3. States explicitly that the interview and the file MUST NOT be used for
    performance evaluation, pay, ranking, or discipline.
-3. States that the interview runs under [ORGANIZATION]'s employment and
+4. States that the interview runs under [ORGANIZATION]'s employment and
    privacy rules, and only in an [ORGANIZATION]-approved AI environment.
-4. Obtains explicit consent to proceed and to record notes, and records
+5. Obtains explicit consent to proceed and to record notes, and records
    `consent_date`, `consented_audience`, and `storage_location`.
-5. Sets the scope: whole role or one part of the role.
-6. Asks whether any documents are available (job description, SOPs, org chart,
-   workflow diagrams, recent examples). Documents help but do not replace the
-   interview; anything taken from a document is labeled `Observed`.
-7. Reminds the person not to share credentials, secrets, or personal data about
-   other people.
+6. Asks whether they want a short or a long interview. If they do not choose,
+   uses short, and records `interview_length`.
+7. Asks whether they have a duty statement for the role, and follows the
+   duty-statement rules above.
+8. Asks whether they have a work plan with tasks and percentage allocations,
+   and follows the work-plan rules above.
+9. Sets the scope: whole role or one part of the role.
+10. In a long interview, asks whether any other documents are available (job
+    description, SOPs, org chart, workflow diagrams, recent examples).
+    Documents help but do not replace the interview; anything taken from a
+    document is labeled `Observed`.
+11. Reminds the person not to share credentials, secrets, or personal data
+    about other people.
 
-Exit: consent given, audience and storage recorded, scope set.
+Exit: consent given, audience and storage recorded, scope set, interview
+length recorded, duty statement and work plan recorded as provided or not
+provided. Then write the first `skills.md` checkpoint.
 
 ## Phase 1: Rapport and Role Overview
 
@@ -153,8 +237,10 @@ Order of questions:
 12. Agent assist: "Which parts would you want an assistant to draft, and which
     must stay with you?" Assign the A0-A4 assist level.
 
-Time-box about five minutes per Core task. Stop probing a task when the card
-is complete or the person signals fatigue.
+Time-box about five minutes per Core task in a long interview, and about two
+minutes in a short interview. Stop probing a task when the card is complete
+or the person signals fatigue. Refresh the partial `skills.md` after each
+Core task.
 
 ## Phase 5: Outcomes and Success Measurement
 
@@ -243,10 +329,17 @@ The agent produces `skills.md` from the
 - Include no content the person marked as left out.
 - Classify AIB-shareable and Personal-only sections, mark Hidden tasks, and
   fill consent and access fields.
+- Open the body with the resume block. Set the left-off line to `complete`.
+  Stamp `wai_version` and `last_updated` as in Session Save and Resume.
+- Sections the interview did not ask, or that the person could not answer,
+  say `Not provided` and why. A finished file does not leave a section as
+  `Not yet answered`.
 - Run the conformance checklist in the [Standard](../standards/SKILLS_MD_STANDARD.md)
   Section 6 and report any failures instead of hiding them.
 - Provide a short summary: domains, task count, number of measures with a real
   metric, and open gaps.
+- Deliver `skills.md` and a `skills.docx` Word copy, saved as in Session Save
+  and Resume. Checkpoints before completion are markdown only.
 
 ## Phase 11: Review and Versioning
 
@@ -256,6 +349,160 @@ The agent produces `skills.md` from the
 - Set `review_due` (default six months) and note triggers for re-interview:
   new role, reorganization, new major system, or changed workflow.
 - Store the file in [ORGANIZATION]-controlled private storage.
+- After edits, refresh `skills.md` and the Word copy. If the date stamp
+  changes, tell the person the previous date and the new date.
+
+## Session Save and Resume
+
+The saved artifact is a partial or finished `skills.md`, not a separate note.
+A checkpoint uses the same template, the same consent and access fields, the
+same AIB-shareable and Personal-only split, and the same evidence labels as
+a finished file. Sensitivity is `Internal` or `Restricted` for a real
+person's file. Store it only in `storage_location`.
+
+### When to write
+
+Write or refresh the same `skills.md` after each question cluster:
+
+- the end of each phase
+- the end of each Core task in Phase 4
+
+Also write it immediately when the person says stop or pause, or otherwise
+signals they are leaving, even in the middle of a cluster.
+
+### What a checkpoint contains
+
+Finished sections are filled in. The first content line of a section the
+interview has not reached is exactly `Not yet answered`. A section that was
+started and not finished starts with the line `In progress`, then what was
+captured. Later sections stay `Not yet answered`. `status` stays `Draft`.
+
+The file opens with YAML front matter, then this block as the first lines of
+the body:
+
+```text
+Resume point. This is a WAI skills.md draft.
+Framework version: [wai_version]. Last updated: [YYYY-MM-DD].
+Interview left off at: [phase name, or "complete"].
+Continue this interview from that point. Do not start over.
+```
+
+The block states the phase, or `Phase 4, next Core task` with no task name,
+or `complete`. It does not include task names, success measures, hidden
+work, duty-statement text, work-plan percentages, or other Personal-only
+content.
+
+`wai_version` is the framework version. `last_updated` is the date of this
+write, as `YYYY-MM-DD`. How to resolve the framework version is in Framework
+Version below. On every revision, set `last_updated` to that day's date.
+
+### How the person retrieves it
+
+The agent does the first of these that the environment allows, and says
+which one it did:
+
+1. Write `skills.md` into the person's workspace at `storage_location`. If
+   that location is not a writable folder, write `skills.md` in the current
+   workspace and say the path.
+2. If the environment can offer a download, also make that same file
+   downloadable.
+3. If it cannot write a file or offer a download, put the entire `skills.md`
+   in one fenced block and tell the person to save it as `skills.md` in
+   [ORGANIZATION]-controlled private storage.
+
+Refresh that file in place. Do not create a new filename per cluster unless
+the person asks. In the same message, say that the file was refreshed. When
+the date stamp changes, say the previous date and the new date. When the
+framework version changes, say the previous version and the new version.
+
+### Word copy at completion
+
+When the interview is complete, deliver `skills.md` and `skills.docx`. The
+markdown file is canonical. The Word file is an Office Open XML document
+with the resume lines, framework version, and date as the first paragraph,
+then the fifteen sections in order as headings and tables. Do not paste the
+YAML front matter into the Word file as a code block. Save it beside
+`skills.md` by the same method. Cluster checkpoints and pause saves are
+markdown only. If the environment cannot build a `.docx`, say so, deliver
+the markdown, and do not claim a Word file exists.
+
+### How a later session resumes
+
+The person points the agent at the saved markdown, or pastes it. The agent
+continues that interview.
+
+It reads the resume block, then scans sections 1 through 15. The first
+content line decides the section:
+
+- `Not yet answered`: unanswered.
+- `In progress`: partial.
+- `Not provided`: closed. Do not re-ask it unless the person brings it up,
+  or they switch from short to long and the reason was
+  `short interview; not asked`.
+- Any other first line: done.
+
+Continue at the first partial section. If there is none, continue at the
+first unanswered section. If there is none, the interview is complete; offer
+review. If the resume block names a different place than this scan, say so
+in one sentence and follow the scan.
+
+If `consent_date`, `consented_audience`, and `storage_location` are already
+real values, do not repeat Phase 0 consent. If they are empty, complete
+Phase 0 consent before asking the next interview question. Skip the sample
+offer when resuming.
+
+### Version check when resuming
+
+Compare the file's `wai_version` with the current framework version.
+
+- **Repository newer.** Revise the draft to the current template: add any
+  missing required heading, the resume block, and the stamps. Keep the
+  person's words. Do not move Personal-only content into AIB-shareable
+  sections. Set `wai_version` to the repository version and `last_updated`
+  to today. Before the next question, tell the person the previous version,
+  the new version, the previous date, the new date, and what changed.
+- **Versions match.** Continue. On the next save, if the calendar date
+  changes, tell them the previous date and the new date.
+- **No stamp, or a stamp that is not `MAJOR.MINOR.PATCH`.** Say that the
+  stamp is missing. Bring the draft up to the current shape, stamp the
+  current version and today's date, and tell them there was no previous
+  version, the new version, and the new date. Then continue.
+- **File newer than the repository.** Say both versions. Leave
+  `wai_version` as stamped. Do not delete fields the repository does not
+  define. Continue from the section scan. On the next save, update the date,
+  leave the newer version in place, and say so.
+
+## Framework Version
+
+Generated files stamp the WAI framework version, not the controlled-document
+draft version (`0.1` in this repository's front matter).
+
+Resolve it in this order:
+
+1. The latest semver tag on the default branch (`main`). Store it without a
+   leading `v`.
+2. If no tag exists, the first non-empty line of
+   [VERSION](../VERSION) at the repository root. That line is
+   `MAJOR.MINOR.PATCH`.
+3. If the agent cannot read the repository, the version named in
+   [AGENT_INTERVIEWER_PROMPT.md](AGENT_INTERVIEWER_PROMPT.md). It says which
+   source it used.
+
+This repository currently has no release tag. The source in that case is
+`VERSION`, which reads `0.1.1`.
+
+Each merged pull request increments that number before merge. Increment the
+patch number unless the pull request adds a required `skills.md` section
+(minor) or the standard is approved as a baseline (major). Update `VERSION`,
+the version named in the interviewer prompt, the Project Status in the
+README, and the `wai_version` example in the template in that same pull
+request. A git tag is cut only after a vetted release, at the version in
+`VERSION`. Merging a pull request does not by itself create a tag.
+
+The date stamp is `last_updated`, a calendar date `YYYY-MM-DD`. It is the
+date the file was created or last revised. The resume block repeats
+`wai_version` and `last_updated` so both are visible without reading the
+front matter.
 
 ## Probing Techniques
 
@@ -300,25 +547,16 @@ Stop or pause the interview when:
 - The person begins to share credentials, secrets, or personal data about
   others. Stop the thread, do not record it, and remind them of the privacy
   rules.
-- Elapsed time passes 90 minutes. Offer to split into a second session.
+- Elapsed time passes about 40 minutes in a short interview, or about 90
+  minutes in a long interview. Offer to split, and write the partial
+  `skills.md` before stopping.
 
-Never push a person to answer a question they have declined.
+When the person pauses or leaves, write the partial `skills.md` immediately,
+then stop asking questions. Never push a person to answer a question they
+have declined.
 
-## Checkpoint Format
-
-At the end of each session, the agent writes a short checkpoint so any agent can
-resume:
-
-```text
-WAI CHECKPOINT
-Subject: [ROLE]
-Session: [n] of [n or unknown]
-Phases complete: [list]
-Domains: [list]
-Tasks listed: [n]; deep-dived: [n]
-Open items: [list]
-Next step: [phase and question]
-```
+Open items and the next step belong in §14 and §15 of that file. The resume
+block carries only the phase left off, the framework version, and the date.
 
 ## Privacy and Consent Guidance
 
@@ -331,8 +569,9 @@ Next step: [phase and question]
   AIB for AIB-shareable sections and [ROLE-LEAD]), and storage before
   starting. Obtain explicit agreement and record `consent_date`,
   `consented_audience`, and `storage_location`. The person can withdraw at
-  any time. Withdrawal covers notes, drafts, the completed file, and any AIB
-  copies; those MUST be deleted or returned per [ORGANIZATION] rules.
+  any time. Withdrawal covers notes, drafts, any duty statement or work plan
+  they provided, the completed file, and any AIB copies; those MUST be
+  deleted or returned per [ORGANIZATION] rules.
 - **Not for evaluation.** The interview and the file MUST NOT be used for
   performance evaluation, pay, ranking, or discipline.
 - **Voluntary.** The interview is not a performance review. The sponsor does
@@ -345,10 +584,11 @@ Next step: [phase and question]
   Describe where access is granted, not how to get in.
 - **Sensitivity.** Ask the person to mark anything Restricted. Restricted
   content is excluded from the file or stored in a separate restricted note.
-- **Storage.** Completed files and transcripts stay in
-  [ORGANIZATION]-controlled private storage. Do not commit them to a public
-  repository. A real person's file is `Internal` or `Restricted`, never
-  `Public`.
+- **Storage.** Completed files, partial drafts, and transcripts stay in
+  [ORGANIZATION]-controlled private storage. A partial draft follows the same
+  audience, access, and sensitivity rules as the finished file. Do not commit
+  them to a public repository. A real person's file is `Internal` or
+  `Restricted`, never `Public`.
 - **AIB access.** A unit AIB may use only AIB-shareable sections, and only
   when the person granted `access_unit_aib`. It MUST NOT read or repeat
   Personal-only content (success measures, hidden tasks, judgment, voice,
@@ -369,6 +609,8 @@ Next step: [phase and question]
 | Interviewer leading | Ask open questions; offer options only after the person answers. |
 | Overlong file | Keep tasks to the person's real work; shorten cards for minor tasks. |
 | Agent adopting too much authority | Assign assist levels and write the must-not list. |
+| Restating a duty statement or work plan as the job | Ask what they actually did. Where the document and the person differ, record the person's account and label document text `Observed` until they affirm it. |
+| Progress lost on pause | Refresh `skills.md` after each question cluster and immediately on pause or exit. |
 
 ## Related Documents
 
@@ -377,4 +619,5 @@ Next step: [phase and question]
 - [INTERVIEW_QUESTION_BANK.md](../templates/INTERVIEW_QUESTION_BANK.md)
 - [TASK_CARD_TEMPLATE.md](../templates/TASK_CARD_TEMPLATE.md)
 - [SKILLS_MD_TEMPLATE.md](../templates/SKILLS_MD_TEMPLATE.md)
+- [EXAMPLE_SKILLS_SHORT_SAMPLE.md](../examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md)
 - [COG_ADOPTION_PROFILE.md](../governance/COG_ADOPTION_PROFILE.md)

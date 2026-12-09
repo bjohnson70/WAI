@@ -70,6 +70,7 @@ not in this public repository.
   [task card](templates/TASK_CARD_TEMPLATE.md),
   [interview question bank](templates/INTERVIEW_QUESTION_BANK.md)
 - Examples: [fictional skills.md](examples/EXAMPLE_SKILLS_PRIVACY_ANALYST.md),
+  [short-version sample](examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md),
   [interview excerpt](examples/EXAMPLE_INTERVIEW_EXCERPT.md)
 
 The README is human navigation. The catalog is the authoritative inventory.
@@ -85,9 +86,12 @@ commit it is pinned to, is
 
 ## Project Status
 
-Version 0.1.0, initial framework. Controlled documents are in Draft status.
-The intended first release tag is `v0.1.0`, created only after this content is
-reviewed and merged.
+Framework version 0.1.1, recorded in [VERSION](VERSION). The repository has
+no release tag yet, so generated `skills.md` files stamp `0.1.1` from that
+file. When a tag exists, the latest semver tag on `main` is the stamp, and
+`VERSION` is the fallback. Controlled documents stay in Draft status at
+document version 0.1. A git tag is created only after the content is reviewed
+and merged, at the version in `VERSION`. Do not tag from an unmerged branch.
 
 ## Getting Started
 
@@ -96,29 +100,51 @@ reviewed and merged.
 2. In an [ORGANIZATION]-approved AI environment, paste the
    [Agent Interviewer Prompt](guides/AGENT_INTERVIEWER_PROMPT.md) as the
    system prompt. Do not paste interview content into an unapproved tool.
-   Attach, or point the agent at, the standard and the `skills.md` template.
-3. Run the interview. It takes about 60 to 90 minutes, and may be split across
-   sessions. It runs under [ORGANIZATION]'s employment and privacy rules, and
-   must not be used for performance evaluation, pay, ranking, or discipline.
-4. Review the generated `skills.md` with the interviewee, correct it, and
-   store it in [ORGANIZATION]-controlled private storage. A real person's
-   file is Internal or Restricted, never Public.
-5. Replace placeholders such as [ORGANIZATION], [ROLE], [ROLE-STAFF],
+   Attach, or point the agent at, `VERSION`, the standard, and the
+   `skills.md` template. The agent offers the
+   [short-version sample](examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md) before a
+   new interview. The person can decline and start.
+3. The agent asks whether the interview is short or long. Short is the
+   default when the person does not choose: fewer questions, about 25 to 40
+   minutes, aimed at the highest-value signal. Long is the full interview,
+   about 60 to 90 minutes, and may be split across sessions. It also asks
+   whether the person has a duty statement and a work plan. Either document
+   is optional grounding. The interview still records the work they actually
+   do. The interview runs under [ORGANIZATION]'s employment and privacy
+   rules, and must not be used for performance evaluation, pay, ranking, or
+   discipline.
+4. The agent refreshes a partial `skills.md` after each question cluster
+   (each phase, and each Core task) and immediately if the person pauses or
+   leaves. That file is a draft: finished sections are filled in, and the
+   rest say `Not yet answered`. It is written to the person's workspace or
+   offered as a download, in [ORGANIZATION]-controlled private storage. A
+   later session continues when the person points the agent at that file.
+   The agent reads the resume block and the first line of each section to
+   find where to continue. Every generated file stamps the framework version
+   and a `YYYY-MM-DD` date. If the repository version is newer than the
+   file, the agent revises the draft and says what changed.
+5. Review the generated `skills.md` with the interviewee, correct it, and
+   store it in [ORGANIZATION]-controlled private storage. At completion the
+   agent also delivers a Word copy, `skills.docx`. A real person's file is
+   Internal or Restricted, never Public. The same storage and access rules
+   apply to a partial draft.
+6. Replace placeholders such as [ORGANIZATION], [ROLE], [ROLE-STAFF],
    [ROLE-LEAD], [ROLE-REVIEWERS], and [ROLE-APPROVER] with local values in the
    private copy only.
-6. Record the COG baseline (a release tag when one exists, otherwise a commit)
+7. Record the COG baseline (a release tag when one exists, otherwise a commit)
    in the adoption profile.
-7. After the first release is merged, create the initial annotated release tag
-   so consumers can pin to it. These commands are documented here for the
-   maintainer and are not run as part of preparing this content:
+8. After a vetted release is merged, the maintainer may create an annotated
+   tag at the version in `VERSION`. These commands are documented here and
+   are not run as part of preparing this content:
 
 ```text
-git tag -a v0.1.0 -m "WAI v0.1.0: skills.md interview standard"
-git push origin v0.1.0
+git tag -a v0.1.1 -m "WAI v0.1.1: skills.md interview standard"
+git push origin v0.1.1
 ```
 
-Optional, on GitHub: open Releases, select tag `v0.1.0`, add short notes, and
-publish the release.
+Optional, on GitHub: open Releases, select tag `v0.1.1`, add short notes, and
+publish the release. Do not publish that release as part of preparing this
+content.
 
 ### Using WAI with an AI assistant
 
@@ -126,17 +152,22 @@ publish the release.
 
 ```text
 Act as the WAI interviewer. Follow guides/INTERVIEW_PROCESS.md and
-standards/SKILLS_MD_STANDARD.md. Interview me one question at a time, play
-back what you heard before you write anything, and then produce my skills.md
-from templates/SKILLS_MD_TEMPLATE.md.
+standards/SKILLS_MD_STANDARD.md. Offer the short sample, then ask whether I
+want a short or long interview (short if I do not choose). Ask whether I
+have a duty statement and a work plan, and use them only as grounding if I
+provide them. Interview me one question at a time. After each question
+cluster, and if I pause, refresh my skills.md with a resume block, the
+framework version, and today's date. When I finish, give me the markdown
+and a Word copy.
 ```
 
 **Refresh an existing skills.md**
 
 ```text
-Here is my current skills.md. Using the WAI review step, ask me what has
-changed in my tasks, success measures, and workflow gate roles since the last
-version, and produce an updated file with a new version number.
+Here is my saved skills.md. Compare its framework version and date stamp
+with the current WAI version. If the repository is newer, revise the draft
+to the current shape and tell me the old and new version and date. Then
+continue from the first unfinished section. Do not start over.
 ```
 
 ## Contributing and Workflow
@@ -146,14 +177,23 @@ discipline, branch naming, and verification, reference
 [COG-DEV-002](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/development/GITHUB_WORKFLOW.md)
 rather than duplicating it here.
 
-Cut a new release tag only when a change has been vetted (`v0.1.1` for fixes,
-`v0.2.0` when the schema gains new sections, `v1.0.0` when the standard becomes
-an approved baseline). Point consumers at the tag, not at `main`.
+Each merged pull request increments the framework version in
+[VERSION](VERSION) before it merges. Increment the patch number (`0.1.1` to
+`0.1.2`) unless that pull request adds a required `skills.md` section (minor,
+`0.2.0`) or the standard is approved as a baseline (major, `1.0.0`). In that
+same pull request, update the version named in this README, in
+[guides/AGENT_INTERVIEWER_PROMPT.md](guides/AGENT_INTERVIEWER_PROMPT.md), and
+the `wai_version` example in
+[templates/SKILLS_MD_TEMPLATE.md](templates/SKILLS_MD_TEMPLATE.md). Do not
+create a git tag merely because the number changed.
+
+Cut a release tag only when a change has been vetted, at the version then in
+`VERSION`. Point consumers at the tag, not at `main`.
 
 ## Security and Privacy
 
-This public repository holds only generic structure, placeholders, and a
-fictional example. A `skills.md` describes a real person's work and may expose
+This public repository holds only generic structure, placeholders, and
+fictional examples. A `skills.md` describes a real person's work and may expose
 sensitive detail, so completed files belong in a private location controlled by
 [ORGANIZATION]. The interview process includes explicit consent, redaction, and
 sensitivity rules; see the privacy section of
