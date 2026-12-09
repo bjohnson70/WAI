@@ -11,19 +11,16 @@ last_updated: 2026-12-09
 interview_date: 2026-12-06
 review_due: 2027-06-06
 sensitivity: Internal
-consent_date: 2026-12-06
-consented_audience: "[PERSON-REF]; unit AIB (AIB-shareable sections only); [ROLE-LEAD] not granted"
-storage_location: "[ORGANIZATION]-controlled private storage"
 access_person: Yes
 access_unit_aib: Yes
 access_role_lead: No
 confidence: Medium
-wai_version: 0.1.1
+wai_version: 0.1.2
 interview_length: long
 ---
 
 Resume point. This is a WAI skills.md draft.
-Framework version: 0.1.1. Last updated: 2026-12-09.
+Framework version: 0.1.2. Last updated: 2026-12-09.
 Interview left off at: complete.
 Continue this interview from that point. Do not start over.
 
@@ -326,18 +323,14 @@ indicators: findings after launch, audit results.
 - Interviewer: WAI interviewer agent (fictional example)
 - Interview sessions: 2026-12-06 (one session)
 - Interview length: long
-- Framework version: 0.1.1
+- Framework version: 0.1.2
 - Date stamp: 2026-12-09
 - Duty statement: not provided
-- Work plan: not provided
-- Consent date: 2026-12-06
-- Consented audience: [PERSON-REF]; unit AIB (AIB-shareable sections only)
-- Storage location: [ORGANIZATION]-controlled private storage
+- Roles, responsibilities, or workload document: not provided
+- Local copy: the person downloads this file and saves it on their own machine. The interview does not write it anywhere.
 - Access: person Yes; unit AIB Yes, AIB-shareable only (granted 2026-12-06);
   [ROLE-LEAD] No
-- Withdrawal: if withdrawn, delete or return notes, drafts, any duty
-  statement or work plan, the completed file, and any AIB copies per
-  [ORGANIZATION] rules.
+- Discarding the file: the person deletes their local copy. If they shared an AIB-shareable extract, they ask for that copy to be deleted.
 - Person reviewed each section: Partial (illustrative)
 - Confidence by section: Medium overall; Sections 4 and 5 rest on estimates.
 

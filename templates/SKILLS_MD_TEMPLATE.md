@@ -11,19 +11,16 @@ last_updated: YYYY-MM-DD  # Date stamp. Calendar date the file was created or la
 interview_date: YYYY-MM-DD
 review_due: YYYY-MM-DD
 sensitivity: Internal  # Internal or Restricted. Public only for fully placeholder examples. A real person's file is never Public.
-consent_date: YYYY-MM-DD
-consented_audience: "[PERSON]; unit AIB (AIB-shareable sections only) [Yes/No]; [ROLE-LEAD] [Yes/No]"
-storage_location: "[ORGANIZATION]-controlled private storage"
 access_person: Yes
 access_unit_aib: Yes  # Yes or No. If Yes, AIB-shareable sections only.
 access_role_lead: No  # Yes or No
 confidence: Medium
-wai_version: 0.1.1  # Framework version stamp. Latest tag on main, else VERSION, else the prompt.
+wai_version: 0.1.2  # Framework version stamp. Latest tag on main, else VERSION, else the prompt. No consent_date, consented_audience, or storage_location.
 interview_length: short  # short or long. short when the person does not specify.
 ---
 
 Resume point. This is a WAI skills.md draft.
-Framework version: 0.1.1. Last updated: YYYY-MM-DD.
+Framework version: 0.1.2. Last updated: YYYY-MM-DD.
 Interview left off at: [phase name, or complete].
 Continue this interview from that point. Do not start over.
 
@@ -204,16 +201,12 @@ N/A when the step has no time box. -->
 - Interview length: short / long
 - Framework version: [wai_version]
 - Date stamp: [YYYY-MM-DD]
-- Duty statement: provided / not provided. Grounding input only. Raw text stays with the interview notes under the same audience and access. It is not copied into this file or into AIB-shareable sections. Where it differs from the person's account, the account is recorded. Lines taken from it are Observed until affirmed.
-- Work plan: provided / not provided. Optional grounding input alongside the duty statement (tasks and percentage allocations). Same audience, storage, and access. Raw plan is not copied into this file. Allocations are Observed until the person confirms them.
-- Consent date: [YYYY-MM-DD]
-- Consented audience: [as granted]
-- Storage location: [ORGANIZATION]-controlled private storage
+- Duty statement: provided / not provided. Optional grounding input, asked in the opening step. Raw text is not copied into this file or into AIB-shareable sections, and the interview does not write it anywhere. The person keeps their own local copy. Where it differs from the person's account, the account is recorded. Lines taken from it are Observed until affirmed.
+- Roles, responsibilities, or workload document: provided / not provided. Optional grounding input, asked together with the duty statement in the opening step. A work plan with tasks and percentage allocations is one example. Raw text is not copied into this file, and the interview does not write it anywhere. The person keeps their own local copy. Allocations are Observed until the person confirms them.
+- Local copy: the person downloads this file and saves it on their own machine. The interview does not write it to the repository, to cloud storage, or to a workspace.
 - Access: person Yes; unit AIB [Yes, AIB-shareable only / No] (granted
   [date]); [ROLE-LEAD] [Yes / No] (granted [date])
-- Withdrawal: if withdrawn, delete or return notes, drafts, any duty
-  statement or work plan, the completed file, and any AIB copies per
-  [ORGANIZATION] rules.
+- Discarding the file: the person deletes their local copy. If they shared an AIB-shareable extract, they ask for that copy to be deleted.
 - Person reviewed each section: Yes / No / Partial
 - Confidence by section: [list, with reasons]
 

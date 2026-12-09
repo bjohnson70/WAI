@@ -28,17 +28,19 @@ The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
   they provide to the business (Section 5.5).
 - **Evidence over aspiration.** Content comes from what the person actually
   does, ideally traced to a recent real instance, not from a job description.
-  A duty statement or a work plan, when the person provides one, is grounding
-  only. It may not match day-to-day work. Where it differs from the person's
-  account, the file records the work they actually do. Content taken from
-  those documents is `Observed` until the person affirms it. The raw
-  documents are not copied into the file.
+  A duty statement or a roles, responsibilities, or workload document, when
+  the person provides one, is grounding only. A work plan with tasks and
+  percentage allocations is one example of that document. It may not match
+  day-to-day work. Where it differs from the person's account, the file
+  records the work they actually do. Content taken from those documents is
+  `Observed` until the person affirms it. The raw documents are not copied
+  into the file, and the interview does not write them anywhere.
 - **Measurable where possible.** Success measures state a metric, a source, a
   target or direction, and a cadence. Where none exists, the file says so.
 - **Humans own decisions.** The file records where the agent assists, where it
   drafts, and where only the person decides.
 - **Generic and portable.** The standard is public. Real names, systems, and
-  units appear only in private copies, using placeholders such as
+  units appear only in the person's local file, using placeholders such as
   [ORGANIZATION] and [ROLE] in public material.
 - **Reviewed by the person.** No `skills.md` is Active until the interviewee
   has reviewed it.
@@ -49,9 +51,19 @@ The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
 
 ## 3. File Naming and Location
 
-- The file is named `skills.md` (lowercase, the portable convention for agent
-  skill files), optionally in a folder named for the person or role.
-- Completed files live in [ORGANIZATION]-controlled private storage.
+- The portable document is `skills.md` content (lowercase, the convention for
+  agent skill files).
+- The person downloads a versioned copy and saves it on their own machine.
+  The markdown filename is `skills-[wai_version]-[YYYY-MM-DD].md`. At
+  completion the Word copy is `skills-[wai_version]-[YYYY-MM-DD].docx`.
+  Example: `skills-0.1.2-2026-12-09.md`.
+- The interview MUST NOT write the skills file, the Word copy, the raw duty
+  statement, the raw roles, responsibilities, or workload document, or
+  interview notes to the repository, to cloud storage, to a workspace, or to
+  any other location.
+- The download is how the person keeps the file. If the environment cannot
+  offer a download, the agent shows the full file and tells the person to
+  copy it and save it locally. The agent still does not write it.
 - Metadata uses YAML front matter, following the COG controlled-document
   conventions where they fit.
 
@@ -71,15 +83,17 @@ The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
 | `interview_date` | MUST | Date of the interview that produced this version. |
 | `review_due` | SHOULD | Date by which the file is re-validated (default 6 months). |
 | `sensitivity` | MUST | `Internal` or `Restricted` for a real person's file. `Public` is allowed only for a fully placeholder example. A real person's file MUST NEVER be `Public`. |
-| `consent_date` | MUST | ISO date the person gave consent. |
-| `consented_audience` | MUST | Who may see the file or parts of it (the person always; the unit AIB and [ROLE-LEAD] only if granted). |
-| `storage_location` | MUST | [ORGANIZATION]-controlled private storage where the file and notes are kept. |
 | `access_person` | MUST | Always `Yes`. The person described may access the whole file. |
 | `access_unit_aib` | MUST | `Yes` or `No`. If `Yes`, the unit AIB may use only AIB-shareable sections. |
 | `access_role_lead` | MUST | `Yes` or `No`. If `Yes`, [ROLE-LEAD] may access the file as recorded in the file's §15. |
 | `confidence` | SHOULD | `High`, `Medium`, or `Low`, with the reason in the file's §15. |
 | `wai_version` | SHOULD | Framework version stamp, `MAJOR.MINOR.PATCH`, without a leading `v`. Resolve it from the latest semver tag on the default branch, else the first line of `VERSION`, else the version named in the interviewer prompt. |
 | `interview_length` | SHOULD | `short` or `long`. The length the person chose. `short` when they did not specify. |
+
+The file has no `consent_date`, `consented_audience`, or `storage_location`
+field. Who may see the file is recorded by `access_person`,
+`access_unit_aib`, and `access_role_lead`. The person holds the file on
+their own machine.
 
 ### 4.1 Resume block, version stamp, and date stamp
 
@@ -97,10 +111,18 @@ The block repeats `wai_version` and `last_updated` so both stamps are visible
 without parsing YAML. `last_updated` uses `YYYY-MM-DD` only. The left-off
 line is a phase name, `Phase 4, next Core task`, or `complete`. It MUST NOT
 include task names, success measures, hidden work, duty-statement text,
-work-plan percentages, or other Personal-only content.
+workload-document percentages, or other Personal-only content.
 
 A published sample uses the same stamps and says it is a sample, so a later
 agent does not treat it as a person's resume point.
+
+"Do not start over" applies after the person chooses, in a fresh chat, to
+continue from the file. The interviewer offers that choice and the choice to
+start over before following the block.
+
+When a resumed file still has `consent_date`, `consented_audience`, or
+`storage_location`, remove those fields. Do not write the file to a location
+named in `storage_location`. Keep the access fields and the person's words.
 
 On any revision, set `last_updated` to the date of that revision. When a
 resumed file's framework version is older than the repository, revise the
@@ -161,11 +183,13 @@ never the unit AIB):
   §13; a unit AIB follows the file's §6.5 instead), §14, and interview notes
   in §15. The access record in the front matter and in §15 is visible to
   anyone granted the file.
-- A duty statement or work plan the person provided. The raw document stays
-  with the interview notes. It is not an AIB-shareable section and it is not
-  copied into the file. Facts drawn from it go in the section they belong
-  to, labeled `Observed` until affirmed, and only if the person did not mark
-  them left out.
+- A duty statement or a roles, responsibilities, or workload document the
+  person provided. A work plan with tasks and percentage allocations is one
+  example. The raw document is not an AIB-shareable section, it is not copied
+  into the file, and the interview does not write it anywhere. The person
+  keeps their own local copy. Facts drawn from it go in the section they
+  belong to, labeled `Observed` until affirmed, and only if the person did
+  not mark them left out.
 
 ### 5.1 Identity and Role
 
@@ -247,7 +271,7 @@ The section MUST contain:
      step when it has a time box; otherwise `N/A`.
    - **Nudge point:** default 75% of the window elapsed, unless the unit
      records a different point; `N/A` when there is no window.
-   - **Nudge whom:** the generic role (and, in private copies, the people or
+   - **Nudge whom:** the generic role (and, in the person's local file, the people or
      titles) to notify when the nudge point is reached and they have not yet
      responded; `N/A` when there is no window.
 
@@ -258,7 +282,7 @@ The section MUST contain:
 
 3. **Role-to-title binding:** a table with a generic role in one column and
    a `[ORGANIZATION]` title or role in the other. In public material the title
-   column holds placeholders; in private copies it holds real titles.
+   column holds placeholders; in the person's local file it holds real titles.
 4. **Hand-off rules:** what the person expects to receive from the previous
    gate, what they pass to the next, and what returns the work to an earlier
    gate.
@@ -347,16 +371,16 @@ Anything the interview could not resolve, with an owner and a date.
 How the file was made: interview dates, sessions, interviewer (agent
 identity), whether the person validated each section, confidence per section,
 and a version log. Record `interview_length`, `wai_version`, `last_updated`,
-whether a duty statement was provided, and whether a work plan was provided.
-Those documents are grounding inputs, stored with the interview notes under
-the same consent, audience, storage, and withdrawal rules. Do not copy the
-raw documents into the file. Record `consent_date`, `consented_audience`,
-`storage_location`, and who may access the file (the person, the unit AIB for
-AIB-shareable sections only, and [ROLE-LEAD] if granted), with the date of
-each grant. If consent is withdrawn, notes, drafts, any duty statement or
-work plan the person provided, the completed file, and any AIB copies MUST
-be deleted or returned per [ORGANIZATION] rules, and the withdrawal recorded
-if a stub is retained.
+whether a duty statement was provided, and whether a roles, responsibilities,
+or workload document was provided. A work plan with tasks and percentage
+allocations is one example of that document. Those documents are grounding
+inputs. Do not copy the raw documents into the file, and do not write them
+anywhere. The person keeps their own local copy. Record who may access the
+file (the person, the unit AIB for AIB-shareable sections only, and
+[ROLE-LEAD] if granted), with the date of each grant. The file has no
+`consent_date`, `consented_audience`, or `storage_location`. To discard the
+file, the person deletes their local copy. If they shared an AIB-shareable
+extract, they ask for that copy to be deleted.
 
 ## 6. Quality Rules
 
@@ -379,9 +403,10 @@ A `skills.md` conforms when:
 9. No credentials, secrets, or personal data about third parties are included.
 10. `sensitivity` is `Internal` or `Restricted`, unless the file is a fully
     placeholder example.
-11. Consent fields (`consent_date`, `consented_audience`, `storage_location`)
-    and access fields are present, and the file's §15 records who may access
-    the file.
+11. Access fields (`access_person`, `access_unit_aib`, `access_role_lead`)
+    are present, and the file's §15 records who may access the file and that
+    the person saves it locally. The file does not contain `consent_date`,
+    `consented_audience`, or `storage_location`.
 12. AIB-shareable and Personal-only content is classified per this standard,
     and Hidden tasks are marked.
 13. The body opens with the resume block in Section 4.1. `wai_version`, when

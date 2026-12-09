@@ -42,8 +42,10 @@ effect in WAI until this profile is deliberately updated.
 - COG is authoritative for the reusable standards identified below.
 - WAI is authoritative for the `skills.md` schema, the interview process, and
   the templates and example in this repository.
-- [ORGANIZATION] remains authoritative for completed `skills.md` files, local
-  role bindings, and any private operational data.
+- The person holds their `skills.md` on their own machine. The interview does
+  not write it to a repository or to cloud storage. [ORGANIZATION] remains
+  authoritative for local role bindings and for private operational data that
+  this interview does not produce.
 - Adoption does not require an identical physical layout to COG. This
   repository follows COG folder and naming conventions because it is new.
 
@@ -60,7 +62,7 @@ Paths are real paths in the COG repository at the pinned commit.
 | COG-GOV-001 | `governance/SHARED_VS_PROJECT_SPECIFIC.md` | What belongs in this public framework versus [ORGANIZATION] local context. |
 | COG-DEV-002 | `development/GITHUB_WORKFLOW.md` | GitHub change discipline. |
 | ADR-0001 | `governance/ADR-0001-cog-operating-model.md` | Shared standards live in COG; project authority stays with the project. |
-| ADR-0002 | `governance/ADR-0002-information-lifecycle-architecture.md` | Public standard versus Local Context; private evidence stays private. |
+| ADR-0002 | `governance/ADR-0002-information-lifecycle-architecture.md` | Public standard versus Local Context. WAI interview files stay with the person, on their own machine. |
 | ADR-0005 | `governance/ADR-0005-reference-based-framework-adoption.md` | Adopt COG by reference, with no required install or bootstrap. |
 
 ## Non-Applicable COG Authorities
@@ -79,7 +81,7 @@ Paths are real paths in the COG repository at the pinned commit.
 - The `skills.md` schema and its required sections.
 - The phased interview process and the agent interviewer prompt.
 - The question bank, task card, and `skills.md` templates.
-- Release tagging of this repository (`v0.1.1` and later, matching `VERSION`).
+- Release tagging of this repository (matching `VERSION`, currently 0.1.2).
 
 ## Related COG Document Not in the COG Catalog
 
@@ -91,10 +93,11 @@ WAI adopts these principles from it:
 
 - Do not judge the person. Discovery evaluates the work, not the person
   performing it.
-- Use an [ORGANIZATION]-approved AI environment. Practitioner evidence stays
-  in environments authorized to process it.
-- Store completed files and interview evidence privately. COG does not
-  require practitioner evidence in a public repository.
+- Use an [ORGANIZATION]-approved AI environment for the interview. The agent
+  does not store the skills file or interview notes in that environment.
+- The person downloads completed files and interview records and saves them
+  on their own machine. COG does not require practitioner evidence in a
+  public repository.
 
 WAI remains authoritative for the `skills.md` schema and the interview
 process in this repository.
