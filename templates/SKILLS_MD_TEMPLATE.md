@@ -7,7 +7,7 @@ unit: "[UNIT]"
 version: 0.1
 status: Draft
 owner: "[PERSON or ROLE]"
-last_updated: YYYY-MM-DD
+last_updated: YYYY-MM-DD  # Date stamp. Calendar date the file was created or last revised.
 interview_date: YYYY-MM-DD
 review_due: YYYY-MM-DD
 sensitivity: Internal  # Internal or Restricted. Public only for fully placeholder examples. A real person's file is never Public.
@@ -18,12 +18,24 @@ access_person: Yes
 access_unit_aib: Yes  # Yes or No. If Yes, AIB-shareable sections only.
 access_role_lead: No  # Yes or No
 confidence: Medium
-wai_version: 0.1.0
+wai_version: 0.1.1  # Framework version stamp. Latest tag on main, else VERSION, else the prompt.
+interview_length: short  # short or long. short when the person does not specify.
 ---
 
+Resume point. This is a WAI skills.md draft.
+Framework version: 0.1.1. Last updated: YYYY-MM-DD.
+Interview left off at: [phase name, or complete].
+Continue this interview from that point. Do not start over.
+
 <!-- Generated from WAI templates/SKILLS_MD_TEMPLATE.md. Conforms to
-standards/SKILLS_MD_STANDARD.md. Keep the section order. Write "Not provided"
-with a reason rather than deleting a section.
+standards/SKILLS_MD_STANDARD.md. Keep the section order. The resume block
+above is the first lines of the body. It carries the phase, the framework
+version, and the date only. It does not carry Personal-only content.
+
+Write "Not provided" and a reason for a section the interview closed without
+an answer. In a checkpoint, the first content line of a section not yet
+reached is exactly "Not yet answered". A section that was started and not
+finished starts with the line "In progress". Do not delete a section.
 
 AIB-shareable: role title, unit, and reports-to from §1; Shareable task names
 in §3; all of §6. Personal-only: everything else, including Hidden tasks,
@@ -189,13 +201,19 @@ N/A when the step has no time box. -->
 
 - Interviewer: [agent identity]
 - Interview sessions: [dates]
+- Interview length: short / long
+- Framework version: [wai_version]
+- Date stamp: [YYYY-MM-DD]
+- Duty statement: provided / not provided. Grounding input only. Raw text stays with the interview notes under the same audience and access. It is not copied into this file or into AIB-shareable sections. Where it differs from the person's account, the account is recorded. Lines taken from it are Observed until affirmed.
+- Work plan: provided / not provided. Optional grounding input alongside the duty statement (tasks and percentage allocations). Same audience, storage, and access. Raw plan is not copied into this file. Allocations are Observed until the person confirms them.
 - Consent date: [YYYY-MM-DD]
 - Consented audience: [as granted]
 - Storage location: [ORGANIZATION]-controlled private storage
 - Access: person Yes; unit AIB [Yes, AIB-shareable only / No] (granted
   [date]); [ROLE-LEAD] [Yes / No] (granted [date])
-- Withdrawal: if withdrawn, delete or return notes, drafts, the completed
-  file, and any AIB copies per [ORGANIZATION] rules.
+- Withdrawal: if withdrawn, delete or return notes, drafts, any duty
+  statement or work plan, the completed file, and any AIB copies per
+  [ORGANIZATION] rules.
 - Person reviewed each section: Yes / No / Partial
 - Confidence by section: [list, with reasons]
 

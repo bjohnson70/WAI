@@ -4,7 +4,7 @@ document_id: WAI-GOV-001
 version: 0.1
 status: Draft
 owner: WAI Project
-last_updated: 2026-12-06
+last_updated: 2026-12-09
 ---
 
 # WAI COG Adoption Profile
@@ -79,7 +79,7 @@ Paths are real paths in the COG repository at the pinned commit.
 - The `skills.md` schema and its required sections.
 - The phased interview process and the agent interviewer prompt.
 - The question bank, task card, and `skills.md` templates.
-- Release tagging of this repository (`v0.1.0` and later).
+- Release tagging of this repository (`v0.1.1` and later, matching `VERSION`).
 
 ## Related COG Document Not in the COG Catalog
 

@@ -1,9 +1,36 @@
 # Example Interview Excerpt (Fictional)
 
-A short excerpt from a fictional WAI interview that produced
+A short excerpt from a fictional long WAI interview that produced
 [EXAMPLE_SKILLS_PRIVACY_ANALYST.md](EXAMPLE_SKILLS_PRIVACY_ANALYST.md). The
 person, organization, and details are invented. Each interviewer turn is one
-question.
+question. A completed short interview is in
+[EXAMPLE_SKILLS_SHORT_SAMPLE.md](EXAMPLE_SKILLS_SHORT_SAMPLE.md).
+
+## Phase 0: Length and grounding documents
+
+**Interviewer:** Before we start, do you want to see a sample short skills.md?
+You can look at it or download it. If not, we will start.
+
+**Person:** No, let's start.
+
+**Interviewer:** Do you want the short interview or the long one? Short asks
+fewer questions. Long is the full interview. If you don't choose, I will use
+short.
+
+**Person:** Long.
+
+**Interviewer:** Do you have a duty statement for your role? If you do, paste
+it. I will use it as background and still ask what you actually do.
+
+**Person:** I don't have one.
+
+**Interviewer:** Do you have a work plan that lists tasks and percentage
+allocations? If you do, paste it. It is optional.
+
+**Person:** No.
+
+**Interviewer:** I will record a long interview, no duty statement, and no
+work plan. I am saving the first skills.md checkpoint.
 
 ## Phase 3: Task Inventory
 
@@ -27,6 +54,10 @@ sees it until a deadline is close.
 the name or the details. Right?
 
 **Person:** Yes, please keep that private.
+
+After this cluster the interviewer refreshes `skills.md`: sections already
+covered are filled in, later sections start with `Not yet answered`, and the
+resume block says the interview left off at Phase 4.
 
 ## Phase 4: Per-Task Deep Dive (T-01)
 

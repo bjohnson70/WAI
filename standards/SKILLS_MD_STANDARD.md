@@ -4,7 +4,7 @@ document_id: WAI-STD-001
 version: 0.1
 status: Draft
 owner: WAI Project
-last_updated: 2026-12-06
+last_updated: 2026-12-09
 ---
 
 # WAI skills.md Standard
@@ -28,6 +28,11 @@ The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
   they provide to the business (Section 5.5).
 - **Evidence over aspiration.** Content comes from what the person actually
   does, ideally traced to a recent real instance, not from a job description.
+  A duty statement or a work plan, when the person provides one, is grounding
+  only. It may not match day-to-day work. Where it differs from the person's
+  account, the file records the work they actually do. Content taken from
+  those documents is `Observed` until the person affirms it. The raw
+  documents are not copied into the file.
 - **Measurable where possible.** Success measures state a metric, a source, a
   target or direction, and a cadence. Where none exists, the file says so.
 - **Humans own decisions.** The file records where the agent assists, where it
@@ -62,7 +67,7 @@ The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
 | `version` | MUST | Semantic `MAJOR.MINOR`. |
 | `status` | MUST | `Draft`, `Active`, `Superseded`, or `Retired` (COG lifecycle). |
 | `owner` | MUST | The person described, or the role accountable for the file. |
-| `last_updated` | MUST | ISO date. |
+| `last_updated` | MUST | Date stamp. Calendar date the file was created or last revised, `YYYY-MM-DD`. |
 | `interview_date` | MUST | Date of the interview that produced this version. |
 | `review_due` | SHOULD | Date by which the file is re-validated (default 6 months). |
 | `sensitivity` | MUST | `Internal` or `Restricted` for a real person's file. `Public` is allowed only for a fully placeholder example. A real person's file MUST NEVER be `Public`. |
@@ -73,7 +78,39 @@ The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
 | `access_unit_aib` | MUST | `Yes` or `No`. If `Yes`, the unit AIB may use only AIB-shareable sections. |
 | `access_role_lead` | MUST | `Yes` or `No`. If `Yes`, [ROLE-LEAD] may access the file as recorded in the file's §15. |
 | `confidence` | SHOULD | `High`, `Medium`, or `Low`, with the reason in the file's §15. |
-| `wai_version` | SHOULD | WAI release the interview followed, for example `0.1.0`. |
+| `wai_version` | SHOULD | Framework version stamp, `MAJOR.MINOR.PATCH`, without a leading `v`. Resolve it from the latest semver tag on the default branch, else the first line of `VERSION`, else the version named in the interviewer prompt. |
+| `interview_length` | SHOULD | `short` or `long`. The length the person chose. `short` when they did not specify. |
+
+### 4.1 Resume block, version stamp, and date stamp
+
+A generated `skills.md`, including a checkpoint, MUST open the body (the
+first lines after the YAML front matter) with this block:
+
+```text
+Resume point. This is a WAI skills.md draft.
+Framework version: [wai_version]. Last updated: [YYYY-MM-DD].
+Interview left off at: [phase name, or "complete"].
+Continue this interview from that point. Do not start over.
+```
+
+The block repeats `wai_version` and `last_updated` so both stamps are visible
+without parsing YAML. `last_updated` uses `YYYY-MM-DD` only. The left-off
+line is a phase name, `Phase 4, next Core task`, or `complete`. It MUST NOT
+include task names, success measures, hidden work, duty-statement text,
+work-plan percentages, or other Personal-only content.
+
+A published sample uses the same stamps and says it is a sample, so a later
+agent does not treat it as a person's resume point.
+
+On any revision, set `last_updated` to the date of that revision. When a
+resumed file's framework version is older than the repository, revise the
+draft to this standard, stamp the repository version and the revision date,
+and the interviewer tells the person the previous version, the new version,
+the previous date, and the new date. When the file has no stamp, the
+interviewer adds one and says there was none. When the file's version is
+newer than the repository, the interviewer leaves `wai_version` unchanged.
+The `version` field in the front matter is the skills.md's own version
+(Section 8), not the framework version.
 
 ## 5. Required Sections
 
@@ -83,6 +120,17 @@ In a generated file these appear as top-level sections 1 to 15 (this standard's
 A conforming `skills.md` MUST contain these sections, in this order, with these
 headings. A section with no content MUST say `Not provided` and why, instead of
 being removed.
+
+A checkpoint MAY mark a section the interview has not reached by making its
+first content line exactly `Not yet answered`. A section that was started and
+not finished MUST start with the line `In progress` and then include what was
+captured. An Active file, and any file whose resume block says `complete`,
+MUST NOT leave a section as `Not yet answered`. Use `Not provided` and a
+reason for anything the chosen interview length did not ask or the person
+could not answer. On resume, the first content line decides the section:
+`Not yet answered` is unanswered, `In progress` is partial, `Not provided` is
+closed, and any other first line is done. Continue at the first partial
+section, otherwise the first unanswered section.
 
 Access is split so a unit AIB cannot over-share personal interview content.
 The AIB MUST answer "who owns a gate", "who is next", deadline or nudge
@@ -113,6 +161,11 @@ never the unit AIB):
   §13; a unit AIB follows the file's §6.5 instead), §14, and interview notes
   in §15. The access record in the front matter and in §15 is visible to
   anyone granted the file.
+- A duty statement or work plan the person provided. The raw document stays
+  with the interview notes. It is not an AIB-shareable section and it is not
+  copied into the file. Facts drawn from it go in the section they belong
+  to, labeled `Observed` until affirmed, and only if the person did not mark
+  them left out.
 
 ### 5.1 Identity and Role
 
@@ -132,10 +185,11 @@ One entry per task, using the
 [Task Card](../templates/TASK_CARD_TEMPLATE.md). Each task MUST include:
 trigger, frequency, inputs, steps, tools and systems, output and outcome,
 success measures, who receives it, agent assist level, and escalation points.
-A summary table of all tasks MUST precede the cards. Typical files contain 8 to
-25 tasks. Each task MUST have a visibility of `Shareable` (the task name may be
-used by a unit AIB) or `Hidden` (Personal-only: the name and the card stay out
-of any AIB extract). Tasks the person describes as work that "no one else
+A summary table of all tasks MUST precede the cards. A long interview
+typically records 8 to 25 tasks. A short interview typically records 5 to 12.
+Each task MUST have a visibility of `Shareable` (the task name may be used by
+a unit AIB) or `Hidden` (Personal-only: the name and the card stay out of any
+AIB extract). Tasks the person describes as work that "no one else
 knows" default to `Hidden` unless the person says otherwise.
 
 Agent assist level uses a fixed scale:
@@ -232,9 +286,11 @@ The AIB MUST NOT treat the agent as a reviewer, approver, or signer at any gate.
 
 How the person decides in recurring situations: rules of thumb, thresholds,
 priorities when work competes, and trade-offs they accept. Written as
-`When [situation], I [action] because [reason]`. At least five rules for a
-Core domain. Mark each as `Rule` (firm) or `Heuristic` (usual, with
-exceptions).
+`When [situation], I [action] because [reason]`. A long interview records at
+least five rules for a Core domain. A short interview records three rules
+for the top Core domain. Mark each as `Rule` (firm) or `Heuristic` (usual,
+with exceptions). Unasked judgment detail says `Not provided` with the
+reason `short interview; not asked`.
 
 ### 5.8 Escalation and Authority Boundaries
 
@@ -290,12 +346,17 @@ Anything the interview could not resolve, with an owner and a date.
 
 How the file was made: interview dates, sessions, interviewer (agent
 identity), whether the person validated each section, confidence per section,
-and a version log. Record `consent_date`, `consented_audience`,
+and a version log. Record `interview_length`, `wai_version`, `last_updated`,
+whether a duty statement was provided, and whether a work plan was provided.
+Those documents are grounding inputs, stored with the interview notes under
+the same consent, audience, storage, and withdrawal rules. Do not copy the
+raw documents into the file. Record `consent_date`, `consented_audience`,
 `storage_location`, and who may access the file (the person, the unit AIB for
 AIB-shareable sections only, and [ROLE-LEAD] if granted), with the date of
-each grant. If consent is withdrawn, notes, drafts, the completed file, and
-any AIB copies MUST be deleted or returned per [ORGANIZATION] rules, and the
-withdrawal recorded if a stub is retained.
+each grant. If consent is withdrawn, notes, drafts, any duty statement or
+work plan the person provided, the completed file, and any AIB copies MUST
+be deleted or returned per [ORGANIZATION] rules, and the withdrawal recorded
+if a stub is retained.
 
 ## 6. Quality Rules
 
@@ -323,6 +384,11 @@ A `skills.md` conforms when:
     the file.
 12. AIB-shareable and Personal-only content is classified per this standard,
     and Hidden tasks are marked.
+13. The body opens with the resume block in Section 4.1. `wai_version`, when
+    present, is `MAJOR.MINOR.PATCH`. `last_updated` is `YYYY-MM-DD`.
+14. `interview_length`, when present, is `short` or `long`.
+15. An Active file, and a file whose resume block says `complete`, does not
+    contain a section whose first content line is `Not yet answered`.
 
 ## 7. Evidence Labels
 
@@ -335,6 +401,10 @@ Use these labels on individual statements when they add trust:
 - `Unverified`: not confirmed; MUST NOT drive agent behavior at A3 or A4.
 
 ## 8. Versioning
+
+The `version` field below is the skills.md file's own version. `wai_version`
+is the WAI framework version from Section 4.1 and is not incremented by these
+rules.
 
 - Patch-level edits (typos, wording) do not change the version.
 - Increment the minor version for changed tasks, measures, or gate roles.
