@@ -1,49 +1,65 @@
 # WAI Interview Question Bank
 
-A pick-list for the interviewer agent. Ask one question at a time. The
-process in [INTERVIEW_PROCESS.md](../guides/INTERVIEW_PROCESS.md) controls
+A pick-list for the interviewer agent. Ask one question at a time after the
+opening step. The opening step asks its two optional questions together.
+The process in [INTERVIEW_PROCESS.md](../guides/INTERVIEW_PROCESS.md) controls
 order, checkpoints, and resume. This bank is a template, not a controlled
 document.
 
 Short is the default when the person does not choose. In a short interview,
 ask the Short questions only. In a long interview, ask the Long questions
 and skip a Short question that the Long list replaces with a fuller set.
-After each phase, and after each Phase 4 task, refresh the partial
-`skills.md`. On pause or exit, refresh it immediately.
+After each phase, and after each Phase 4 task, offer the partial `skills.md`
+as a download the person must save locally. On pause or save and exit, do
+that immediately. Do not write the file to a workspace, the repository, or
+cloud storage.
 
 ## Phase 0: Preparation
 
-Ask in both lengths, in this order.
+A new chat first offers both choices: attach a saved skills file and
+continue, or start over. Continuing skips this list. Starting over uses
+this list. The opening step is first.
 
-1. Before we start, do you want to see a sample short skills.md? You can
+### Opening step (first)
+
+Ask these two optional questions together, in one message, before every
+other question in this bank. The person may skip either. Do not ask them
+again later, and do not place them at different points in the interview.
+
+We'll start with two optional questions. You can skip either one.
+
+1. Do you have a duty statement for your role? If you do, paste it or attach
+   it. I will use it as background and still ask what you actually do,
+   because a duty statement can differ from the day-to-day work.
+2. Do you have a roles, responsibilities, or workload document? A work plan
+   with tasks and percentage allocations is one example. If you do, paste it
+   or attach it. I will use it as background. If you don't have one, we
+   continue.
+
+### After the opening step
+
+One question per message from here on. Ask in both lengths, in this order.
+
+1. Say this, and do not ask them to agree: "This interview produces a
+   personal skills file so future AI conversations understand who you are
+   and your role. It helps the AI know whether you are writing to
+   subordinates or to management, which affects tone and audience. It also
+   helps the AI know which metrics fit dashboards you might build. The file
+   is not used for performance evaluation, pay, ranking, or discipline. This
+   interview runs under [ORGANIZATION]'s employment and privacy rules, and
+   only in an approved AI environment."
+2. Before we continue, do you want to see a sample short skills.md? You can
    look at it or download `examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md`. If not,
-   we will start.
-2. Do you agree to be interviewed so I can build a skills.md for you? You can
-   stop or skip anything, and you can withdraw later. Withdrawal covers
-   notes, drafts, any duty statement or work plan you provide, the finished
-   file, and any copies a unit AI Buddy holds. The audience is you, and only
-   if you grant it a unit AI Buddy (for shareable gate-map and task-name
-   sections) and your lead. The file will be stored in
-   [ORGANIZATION]-controlled private storage. It will not be used for
-   performance evaluation, pay, ranking, or discipline. This interview runs
-   under [ORGANIZATION]'s employment and privacy rules, in an approved AI
-   environment. Do you agree?
+   we will continue.
 3. Do you want the short interview or the long one? Short asks fewer
    questions about the highest-value parts of the work. Long is the full
    interview. If you don't choose, I will use short.
-4. Do you have a duty statement for your role? If you do, paste it or attach
-   it. I will use it as background and still ask what you actually do,
-   because a duty statement can differ from the day-to-day work.
-5. Do you have a work plan that breaks the job into detailed tasks with
-   percentage allocations? If you do, paste it or attach it. I will use it
-   as background alongside a duty statement. If you don't have one, we
-   continue.
-6. Are we covering your whole role, or one part of it?
-7. Is there anything I should leave out entirely?
+4. Are we covering your whole role, or one part of it?
+5. Is there anything I should leave out entirely?
 
 Long interview only, after those:
 
-8. Do you have a job description, SOP, org chart, or workflow document I can
+6. Do you have a job description, SOP, org chart, or workflow document I can
    read as well?
 
 ## Phase 1: Rapport and Role
@@ -73,8 +89,9 @@ Ask the Short questions, then:
 1. If you grouped your work into a few buckets, what would you call them,
    and about what share of your time goes to each?
 
-If a work plan lists percentages, ask which shares match the last month and
-which are off.
+If a roles, responsibilities, or workload document lists percentages (a work
+plan is one example), ask which shares match the last month and which are
+off.
 
 ### Long
 
@@ -98,7 +115,7 @@ Do not ask the short combined question. Ask:
    unless you say they may be shareable.)
 3. Is anything major missing from this list?
 
-If a work plan lists tasks, ask which of those they actually did recently,
+If that document lists tasks, ask which of those they actually did recently,
 which percentages are off, and what is missing. Then ask question 2.
 
 ### Long

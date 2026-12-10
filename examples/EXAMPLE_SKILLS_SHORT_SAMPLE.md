@@ -11,19 +11,16 @@ last_updated: 2026-12-09
 interview_date: 2026-12-09
 review_due: 2027-06-09
 sensitivity: Public
-consent_date: 2026-12-09
-consented_audience: "[PERSON-REF]; unit AIB not granted; [ROLE-LEAD] not granted"
-storage_location: "[ORGANIZATION]-controlled private storage"
 access_person: Yes
 access_unit_aib: No
 access_role_lead: No
 confidence: Medium
-wai_version: 0.1.1
+wai_version: 0.1.2
 interview_length: short
 ---
 
 Sample only. This file is a fictional short-version WAI skills.md, not a live resume point.
-Framework version: 0.1.1. Last updated: 2026-12-09.
+Framework version: 0.1.2. Last updated: 2026-12-09.
 Interview left off at: complete.
 When a real draft includes this block, continue from the stated point. Do not start over. Do not continue this sample as someone's interview.
 
@@ -53,7 +50,7 @@ set skips say the same. T-06 is Hidden. -->
 | Session scheduling | Book rooms, build rosters, confirm instructors | ~30% | Core |
 | Materials upkeep | Keep slide decks and handouts on the current approved version | ~20% | Supporting |
 
-Time shares are the coordinator's figures. A work plan was used as grounding; the plan's percentages were adjusted in the interview. The raw plan is not in this file. (Confirmed)
+Time shares are the coordinator's figures. A roles, responsibilities, or workload document (a work plan) was used as grounding; the plan's percentages were adjusted in the interview. The raw document is not in this file. The coordinator keeps their own copy locally. (Confirmed)
 
 ## 3. Task Inventory
 
@@ -266,15 +263,13 @@ Not provided. Short interview; not asked.
 - Interviewer: WAI interviewer agent (fictional sample)
 - Interview sessions: 2026-12-09 (one short session)
 - Interview length: short
-- Framework version: 0.1.1
+- Framework version: 0.1.2
 - Date stamp: 2026-12-09
 - Duty statement: not provided
-- Work plan: provided (fictional). Used as grounding for tasks and time shares. Percentages the coordinator corrected are the ones in Section 2. Raw plan not copied into this file. Plan figures were Observed until the coordinator confirmed the corrected shares.
-- Consent date: 2026-12-09
-- Consented audience: [PERSON-REF] only
-- Storage location: [ORGANIZATION]-controlled private storage
+- Roles, responsibilities, or workload document: provided (a fictional work plan). Used as grounding for tasks and time shares. Percentages the coordinator corrected are the ones in Section 2. Raw document not copied into this file. The coordinator keeps their own copy locally. Plan figures were Observed until the coordinator confirmed the corrected shares.
+- Local copy: the person downloads this file and saves it on their own machine. This sample is a public placeholder, not a stored interview.
 - Access: person Yes; unit AIB No; [ROLE-LEAD] No
-- Withdrawal: if withdrawn, delete or return notes, drafts, any duty statement or work plan, the completed file, and any AIB copies per [ORGANIZATION] rules.
+- Discarding the file: the person deletes their local copy. If they shared an AIB-shareable extract, they ask for that copy to be deleted.
 - Person reviewed each section: Partial (illustrative sample)
 - Confidence by section: Medium. Sections 11 and 12 were not asked.
 

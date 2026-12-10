@@ -2,16 +2,41 @@
 
 A short excerpt from a fictional long WAI interview that produced
 [EXAMPLE_SKILLS_PRIVACY_ANALYST.md](EXAMPLE_SKILLS_PRIVACY_ANALYST.md). The
-person, organization, and details are invented. Each interviewer turn is one
-question. A completed short interview is in
+person, organization, and details are invented. The opening step asks two
+optional questions together. The purpose turn describes the skills file and
+is not a question. Every later interviewer turn is one question. A completed
+short interview is in
 [EXAMPLE_SKILLS_SHORT_SAMPLE.md](EXAMPLE_SKILLS_SHORT_SAMPLE.md).
 
-## Phase 0: Length and grounding documents
+## Start of the chat
 
-**Interviewer:** Before we start, do you want to see a sample short skills.md?
-You can look at it or download it. If not, we will start.
+**Interviewer:** You can attach a skills file you saved and pick up where you
+left off, or start over from scratch. Which do you want?
 
-**Person:** No, let's start.
+**Person:** Start over.
+
+## Opening step
+
+**Interviewer:** We'll start with two optional questions. You can skip either
+one. Do you have a duty statement for your role? If you do, paste it or
+attach it. I will use it as background and still ask what you actually do.
+Do you have a roles, responsibilities, or workload document? A work plan with
+tasks and percentage allocations is one example. If you do, paste it or
+attach it. I will use it as background.
+
+**Person:** I don't have either.
+
+**Interviewer:** This interview produces a personal skills file so future AI
+conversations understand who you are and your role. It helps the AI know
+whether you are writing to subordinates or to management, which affects tone
+and audience. It also helps the AI know which metrics fit dashboards you might
+build. The file is not used for performance evaluation, pay, ranking, or
+discipline.
+
+**Interviewer:** Before we continue, do you want to see a sample short
+skills.md? You can look at it or download it. If not, we will continue.
+
+**Person:** No, let's continue.
 
 **Interviewer:** Do you want the short interview or the long one? Short asks
 fewer questions. Long is the full interview. If you don't choose, I will use
@@ -19,18 +44,9 @@ short.
 
 **Person:** Long.
 
-**Interviewer:** Do you have a duty statement for your role? If you do, paste
-it. I will use it as background and still ask what you actually do.
-
-**Person:** I don't have one.
-
-**Interviewer:** Do you have a work plan that lists tasks and percentage
-allocations? If you do, paste it. It is optional.
-
-**Person:** No.
-
 **Interviewer:** I will record a long interview, no duty statement, and no
-work plan. I am saving the first skills.md checkpoint.
+roles, responsibilities, or workload document. Download this skills file and
+save it on your own machine. I will not store it.
 
 ## Phase 3: Task Inventory
 
