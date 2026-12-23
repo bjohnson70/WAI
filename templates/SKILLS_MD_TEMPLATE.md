@@ -15,14 +15,14 @@ access_person: Yes
 access_unit_aib: Yes  # Yes or No. If Yes, AIB-shareable sections only.
 access_role_lead: No  # Yes or No
 confidence: Medium
-wai_version: 0.1.3  # Framework version stamp. Latest tag on main, else VERSION, else the prompt. No consent_date, consented_audience, or storage_location.
+wai_version: 0.1.4  # Framework version stamp. Latest tag on main, else VERSION, else the prompt. No consent_date, consented_audience, or storage_location.
 interview_length: short  # short or long. short when the person does not specify.
 ---
 
 Resume point. This is a WAI skills.md draft.
-Framework version: 0.1.3. Last updated: YYYY-MM-DD.
+Framework version: 0.1.4. Last updated: YYYY-MM-DD.
 Interview left off at: [phase name, or complete].
-Continue this interview from that point. Do not start over.
+Continue this interview from that point. Do not begin a new interview.
 
 <!-- Generated from WAI templates/SKILLS_MD_TEMPLATE.md. Conforms to
 standards/SKILLS_MD_STANDARD.md. Keep the section order. The resume block

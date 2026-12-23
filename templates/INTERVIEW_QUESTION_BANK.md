@@ -16,16 +16,21 @@ cloud storage.
 
 ## Phase 0: Preparation
 
-A new chat settles continue versus start over, and short versus long, on
-the first turn. Passing `short`, `short interview`, `long`, or
-`long interview` is optional. If the opening message includes one of those,
-confirm that length, lock it in, and do not re-ask. If it does not, the
-first response offers: attach a saved skills file and continue, or start
-over and choose Short (default, about 25 to 40 minutes) or Long (about 60
-to 90 minutes). If they start over without picking a length, use Short.
-Continuing skips this list. Starting over uses this list. The opening step
-is first. Do not ask short versus long later. Do not summarize the
-repository unless the person explicitly asks for a summary.
+A new chat settles Continue versus Begin a new interview on the first
+turn. Short versus Long belongs only to the Begin / New path. Passing
+`short`, `short interview`, `long`, or `long interview` is optional. If
+the opening message includes one of those, confirm that length, lock it
+in, and do not re-ask. Then offer Continue or Begin a new interview unless
+they already chose. If it does not, the first response offers: Continue
+from a saved skills file, or Begin a new interview — Short (default, about
+25 to 40 minutes) or Long (about 60 to 90 minutes). Recognize `begin`,
+`new`, and `new interview` as beginning a new interview, and still treat
+`start over` as Begin / New if someone types it. If they answer `short` or
+`long`, proceed directly into the opening step. If they begin a new
+interview without picking a length, use Short. Continuing skips this list
+and does not ask Short or Long. Beginning a new interview uses this list.
+The opening step is first. Do not ask short versus long later. Do not
+summarize the repository unless the person explicitly asks for a summary.
 
 ### Opening step (first)
 

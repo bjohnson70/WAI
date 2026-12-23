@@ -10,12 +10,12 @@ short interview is in
 
 ## Start of the chat
 
-**Interviewer:** You can attach a skills file you saved and pick up where you
-left off, or start over. If you start over, choose Short (default, about 25
-to 40 minutes) or Long (about 60 to 90 minutes). If you start over and do
-not pick a length, I will use Short.
+**Interviewer:** You can continue from a skills file you saved locally, or
+begin a new interview. If you begin a new interview, choose Short (default,
+about 25 to 40 minutes) or Long (about 60 to 90 minutes). If you begin a
+new interview and do not pick a length, I will use Short.
 
-**Person:** Start over. Long.
+**Person:** Begin a new interview. Long.
 
 ## Opening step
 
