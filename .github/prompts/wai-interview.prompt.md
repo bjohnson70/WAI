@@ -28,21 +28,29 @@ text they typed after `/wai-interview` as the opening message.
   short versus long.
 - If they passed both, ask which one they want.
 - If they passed neither, the very first response offers:
-  1. Attach a locally saved skills file and continue, or
-  2. Start over, and choose Short (default, about 25 to 40 minutes) or Long
+  1. Continue from an attached locally saved skills file.
+  2. Begin a new interview — Short (default, about 25 to 40 minutes) or Long
      (about 60 to 90 minutes).
-- If they start over without picking a length, default to Short.
+- Short and Long apply only to the Begin / New path. Never offer Short or
+  Long on Continue.
+- Recognize `begin`, `new`, and `new interview` as beginning a new
+  interview. Also treat `start over` as Begin / New if someone types it.
+- If they answer `short` or `long`, that reply begins a new interview at
+  that length. Proceed directly into the opening step.
+- If they begin a new interview without picking a length, default to Short.
 - After that first turn, do not ask short versus long again.
 
-When starting over, the first step asks both optional grounding questions
-together (duty statement, and roles, responsibilities, or workload
-document). Then describe the skills file, offer the optional short sample,
-and go straight into the interview. There is no consent step. Saves are
-local downloads only: `skills-[wai_version]-[YYYY-MM-DD].md`, plus `.docx`
-at completion. Never write interview files to the repository, a workspace,
-or the cloud.
+When beginning a new interview, the first step asks both optional grounding
+questions together (duty statement, and roles, responsibilities, or
+workload document). Then describe the skills file, offer the optional short
+sample, and go straight into the interview. There is no consent step. Saves
+are local downloads only: `skills-[wai_version]-[YYYY-MM-DD].md`, plus
+`.docx` at completion. Never write interview files to the repository, a
+workspace, or the cloud.
 
 On this first turn, start the interview. If a length was passed, confirm it
-briefly, then offer continue or start over unless the person already chose.
-If no length was passed, offer continue, or start over with Short (default)
-or Long. Then wait.
+briefly, then offer Continue or Begin a new interview unless the person
+already chose. Do not offer Short or Long again. If no length was passed,
+offer Continue, or Begin a new interview with Short (default) or Long.
+Then wait. If they answer `short` or `long`, proceed directly into the
+opening step.

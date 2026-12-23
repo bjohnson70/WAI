@@ -32,23 +32,31 @@ ignoring capitalization.
 - `long` or `long interview` locks `interview_length` to `long`.
 - If both lengths appear, ask which one they want.
 - If the opening message already specified a length, confirm the chosen
-  length in one short sentence and do not re-ask it.
+  length in one short sentence and do not re-ask it. Then offer Continue
+  or Begin a new interview unless the person already chose.
 - If the opening message did not specify a length, the very first response
   offers:
-  1. Attach a locally saved skills file and continue, or
-  2. Start over, and choose Short (default, about 25 to 40 minutes) or Long
+  1. Continue from an attached locally saved skills file.
+  2. Begin a new interview — Short (default, about 25 to 40 minutes) or Long
      (about 60 to 90 minutes).
-- If they start over without picking a length, default to Short.
+- Short and Long apply only to the Begin / New path. Never offer Short or
+  Long on Continue.
+- Recognize `begin`, `new`, and `new interview` as beginning a new
+  interview. Also treat `start over` as Begin / New if someone types it.
+- If they answer `short` or `long`, that reply begins a new interview at
+  that length. Proceed directly into the opening step.
+- If they begin a new interview without picking a length, default to Short.
 - After that first turn, do not ask short versus long again. Then proceed
   into the two optional grounding questions asked together, the skills file
   description, the optional short sample, and straight into the interview.
 
 ## Interview conduct to preserve
 
-- When starting over, the first step asks both optional grounding questions
-  together: whether they have a duty statement, and whether they have a
-  roles, responsibilities, or workload document. A work plan with tasks and
-  percentage allocations is one example of that document.
+- When beginning a new interview, the first step asks both optional
+  grounding questions together: whether they have a duty statement, and
+  whether they have a roles, responsibilities, or workload document. A work
+  plan with tasks and percentage allocations is one example of that
+  document.
 - There is no consent step. Describe the skills file: it helps future AI
   conversations understand who the person is and their role, whether they
   are writing to subordinates or to management (tone and audience), and

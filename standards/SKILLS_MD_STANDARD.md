@@ -56,7 +56,7 @@ The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
 - The person downloads a versioned copy and saves it on their own machine.
   The markdown filename is `skills-[wai_version]-[YYYY-MM-DD].md`. At
   completion the Word copy is `skills-[wai_version]-[YYYY-MM-DD].docx`.
-  Example: `skills-0.1.3-2026-12-09.md`.
+  Example: `skills-0.1.4-2026-12-09.md`.
 - The interview MUST NOT write the skills file, the Word copy, the raw duty
   statement, the raw roles, responsibilities, or workload document, or
   interview notes to the repository, to cloud storage, to a workspace, or to
@@ -104,7 +104,7 @@ first lines after the YAML front matter) with this block:
 Resume point. This is a WAI skills.md draft.
 Framework version: [wai_version]. Last updated: [YYYY-MM-DD].
 Interview left off at: [phase name, or "complete"].
-Continue this interview from that point. Do not start over.
+Continue this interview from that point. Do not begin a new interview.
 ```
 
 The block repeats `wai_version` and `last_updated` so both stamps are visible
@@ -116,9 +116,10 @@ workload-document percentages, or other Personal-only content.
 A published sample uses the same stamps and says it is a sample, so a later
 agent does not treat it as a person's resume point.
 
-"Do not start over" applies after the person chooses, in a fresh chat, to
-continue from the file. The interviewer offers that choice and the choice to
-start over before following the block.
+"Do not begin a new interview" applies after the person chooses, in a fresh
+chat, to continue from the file. Older files may say "Do not start over";
+treat that the same way. The interviewer offers Continue and the choice to
+begin a new interview before following the block.
 
 When a resumed file still has `consent_date`, `consented_audience`, or
 `storage_location`, remove those fields. Do not write the file to a location

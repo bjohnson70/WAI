@@ -26,17 +26,18 @@ when the person loads [`START_INTERVIEW.md`](../START_INTERVIEW.md), the
 agent starts this interview on the first turn. It does not summarize the
 repository unless the person explicitly asks for a summary. Passing
 `short` or `long` is optional. If the opening message does not specify a
-length, the first response offers continue, or start over and choose Short
-or Long. See Interview Length.
+length, the first response offers Continue, or Begin a new interview and
+choose Short or Long. Short and Long apply only to the Begin / New path.
+See Interview Length.
 
 ## Principles
 
 1. **One question at a time.** Ask one question, wait, then respond. Two
-   turns are exceptions. The fresh-chat first response offers continue or
-   start over and, when length was not already specified, Short or Long.
-   The opening step asks the two optional document questions together, in
-   one message, before every other interview question. Do not stack
-   questions after that step.
+   turns are exceptions. The fresh-chat first response offers Continue or
+   Begin a new interview and, when length was not already specified, Short
+   or Long only on the Begin / New path. The opening step asks the two
+   optional document questions together, in one message, before every other
+   interview question. Do not stack questions after that step.
 2. **Concrete before abstract.** Prefer recent real examples over descriptions
    of how work "usually" goes.
 3. **Their words.** Capture the person's vocabulary and use it back.
@@ -66,7 +67,7 @@ both modes.
 
 | Phase | Name | Short | Long | Output |
 | --- | --- | --- | --- | --- |
-| 0 | Preparation | 5 min | 5-8 min | Fresh-chat choice and length, opening step, purpose, scope |
+| 0 | Preparation | 5 min | 5-8 min | Fresh-chat Continue or Begin choice, length only on Begin / New, opening step, purpose, scope |
 | 1 | Rapport and role overview | 3 min | 5-10 min | Identity and Role draft |
 | 2 | Work-type discovery | 3 min | 10 min | Work domains |
 | 3 | Task inventory | 5 min | 10-15 min | Task list |
@@ -156,16 +157,25 @@ parameter.
 - If both lengths appear, ask which one they want. Do not guess.
 - If the opening message already specified a length, confirm the chosen
   length in one short sentence on that first turn and do not re-ask it.
+  Then offer Continue or Begin a new interview unless they already chose.
 - If the opening message did not specify a length, the very first response
-  offers: attach a locally saved skills file and continue, or start over
-  and choose Short (default, about 25 to 40 minutes) or Long (about 60 to
-  90 minutes).
-- If they start over without picking a length, default to Short.
+  offers: Continue from an attached locally saved skills file, or Begin a
+  new interview — Short (default, about 25 to 40 minutes) or Long (about
+  60 to 90 minutes).
+- Short and Long apply only to the Begin / New path. Never offer Short or
+  Long on Continue.
+- Recognize `begin`, `new`, and `new interview` as beginning a new
+  interview. Also treat `start over` as Begin / New if someone types it.
+- If they answer `short` or `long`, that reply begins a new interview at
+  that length. Proceed directly into the opening step.
+- If they begin a new interview without picking a length, default to Short.
 - After that first turn, do not ask short versus long again. Then proceed
   into the opening step, the purpose description, the sample offer, and
   scope.
 - A startup length does not override `interview_length` already recorded in
   a saved file they chose to continue, unless they ask to change length.
+  If a continued file has no `interview_length`, default to Short. Do not
+  ask.
 
 Record `interview_length` as `short` or `long` in the front matter and in
 §15. If they change length later, record the new value and follow the new
@@ -192,18 +202,20 @@ is the long interview. Short mode uses the counts in this section instead.
 
 ## Phase 0: Preparation
 
-A fresh chat settles continue versus start over, and short versus long,
-before this phase. If a startup length parameter was passed, the agent
-confirms that length on the first turn and does not re-ask it, then offers
-continue or start over unless the person already chose. If no length was
-passed, the first response offers: attach a skills file saved locally and
-continue, or start over and choose Short (default, about 25 to 40 minutes)
-or Long (about 60 to 90 minutes). If they start over without picking a
-length, the interview is Short. Continuing skips this phase and follows
-Session Save and Resume. Starting over begins here. The first step is the
-opening step. The agent does not summarize the repository unless the person
-explicitly asks for a summary. Do not ask short versus long again later in
-this phase.
+A fresh chat settles Continue versus Begin a new interview before this
+phase. Short versus Long belongs only to the Begin / New path. If a
+startup length parameter was passed, the agent confirms that length on the
+first turn and does not re-ask it, then offers Continue or Begin a new
+interview unless the person already chose. If no length was passed, the
+first response offers: Continue from a skills file saved locally, or Begin
+a new interview — Short (default, about 25 to 40 minutes) or Long (about
+60 to 90 minutes). If they answer `short` or `long`, proceed directly into
+the opening step. If they begin a new interview without picking a length,
+the interview is Short. Continuing skips this phase and follows Session
+Save and Resume. Do not ask Short or Long on Continue. Beginning a new
+interview starts here. The first step is the opening step. The agent does
+not summarize the repository unless the person explicitly asks for a
+summary. Do not ask short versus long again later in this phase.
 
 The agent:
 
@@ -221,13 +233,14 @@ The agent:
    `consented_audience`, or `storage_location`.
 3. States that the interview runs under [ORGANIZATION]'s employment and
    privacy rules, and only in an [ORGANIZATION]-approved AI environment.
-4. If the person is starting over, offers the sample short `skills.md` at
+4. If the person is beginning a new interview, offers the sample short
+   `skills.md` at
    [`examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md`](../examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md).
    They may look at it or download it. If they decline, continue. Skip the
    offer when they chose to continue a saved file.
 5. Records `interview_length` from the first-turn choice. Does not ask
-   short versus long again. If they started over without picking a length,
-   records short.
+   short versus long again. If they began a new interview without picking
+   a length, records short.
 6. Sets the scope: whole role or one part of the role.
 7. In a long interview, asks whether any other documents are available (job
    description, SOPs, org chart, workflow diagrams, recent examples).
@@ -455,15 +468,16 @@ the body:
 Resume point. This is a WAI skills.md draft.
 Framework version: [wai_version]. Last updated: [YYYY-MM-DD].
 Interview left off at: [phase name, or "complete"].
-Continue this interview from that point. Do not start over.
+Continue this interview from that point. Do not begin a new interview.
 ```
 
 The block states the phase, or `Phase 4, next Core task` with no task name,
 or `complete`. It does not include task names, success measures, hidden
 work, duty-statement text, workload-document percentages, or other
-Personal-only content. "Do not start over" applies after the person chooses
-to continue. A fresh chat still offers the choice to start over before the
-agent follows the block.
+Personal-only content. "Do not begin a new interview" applies after the
+person chooses to continue. Older files may say "Do not start over"; treat
+that the same way. A fresh chat still offers the choice to begin a new
+interview before the agent follows the block.
 
 `wai_version` is the framework version. `last_updated` is the date of this
 checkpoint, as `YYYY-MM-DD`. How to resolve the framework version is in
@@ -483,7 +497,7 @@ responsibilities, or workload document, and interview notes.
 
 The download filename is `skills-[wai_version]-[YYYY-MM-DD].md`, using the
 framework version and the date stamp with no brackets. Example:
-`skills-0.1.3-2026-12-09.md`. At completion the Word copy is
+`skills-0.1.4-2026-12-09.md`. At completion the Word copy is
 `skills-[wai_version]-[YYYY-MM-DD].docx`.
 
 The agent does one of these, and says which:
@@ -522,16 +536,20 @@ not claim a Word file exists.
 ### How a later chat resumes
 
 A later chat is a fresh chat. The first response follows Interview Length:
-if a length was specified, confirm it and do not re-ask; otherwise offer
-continue, or start over and choose Short (default) or Long.
+if a length was specified, confirm it and do not re-ask, then offer
+Continue or Begin a new interview unless they already chose; otherwise
+offer Continue, or Begin a new interview and choose Short (default) or
+Long. Short and Long apply only to Begin / New.
 
-- Attach the skills file saved locally, and pick up where it left off.
-- Start over from scratch.
+- Continue: attach the skills file saved locally, and pick up where it
+  left off. Do not ask Short or Long.
+- Begin a new interview from scratch.
 
 If they attach a file and do not say which, the agent asks. It does not
-assume. If they choose to start over, the agent does not carry the file
-forward. If they start over without picking a length, the interview is
-Short. It begins with the opening step.
+assume. If they choose to begin a new interview, the agent does not carry
+the file forward. If they answer `short` or `long`, proceed directly into
+the opening step. If they begin a new interview without picking a length,
+the interview is Short. It begins with the opening step.
 
 If they choose to continue, the agent reads the resume block, then scans
 sections 1 through 15. The first content line decides the section:
@@ -552,8 +570,9 @@ There is no consent step. Do not look for `consent_date`,
 `consented_audience`, or `storage_location`, and do not write to a path an
 older file names. Skip the sample offer. Do not repeat the purpose
 description. Do not repeat the opening step unless they ask to change those
-answers. If `interview_length` is missing, ask short or long once. Then run
-the version check.
+answers. Do not ask Short or Long on Continue. Use the recorded
+`interview_length`. If `interview_length` is missing, default to Short.
+Then run the version check.
 
 ### Version check when resuming
 
@@ -602,7 +621,7 @@ Resolve it in this order:
    source it used.
 
 This repository currently has no release tag. The source in that case is
-`VERSION`, which reads `0.1.3`.
+`VERSION`, which reads `0.1.4`.
 
 Each merged pull request increments that number before merge. Increment the
 patch number unless the pull request adds a required `skills.md` section
@@ -654,7 +673,8 @@ Stop or pause the interview when:
 
 - The person asks to stop, skip, or take a break. Skip without comment.
 - The person shows fatigue (shorter answers, repeats, or off-topic). Offer to
-  continue in a fresh chat: they attach the saved file, or they start over.
+  continue in a fresh chat: they attach the saved file, or they begin a
+  new interview.
 - A task card has all fields complete (move on).
 - Three consecutive probes add nothing new (move on, mark `Not provided`).
 - The person begins to share credentials, secrets, or personal data about

@@ -13,10 +13,15 @@ Load [`START_INTERVIEW.md`](START_INTERVIEW.md) and follow it, together with
 Passing `short` or `long` is optional. If the person includes `short`,
 `short interview`, `long`, or `long interview` in their opening message,
 confirm the chosen length briefly, lock in `short` or `long`, and do not
-re-ask. If they do not specify a length, the very first response offers:
-attach a locally saved skills file and continue, or start over and choose
-Short (default, about 25 to 40 minutes) or Long (about 60 to 90 minutes).
-If they start over without picking a length, default to Short. Then proceed
+re-ask. Then offer Continue or Begin a new interview unless they already
+chose. If they do not specify a length, the very first response offers:
+Continue from an attached locally saved skills file, or Begin a new
+interview — Short (default, about 25 to 40 minutes) or Long (about 60 to
+90 minutes). Short and Long apply only to the Begin / New path. Recognize
+`begin`, `new`, and `new interview` as beginning a new interview, and still
+treat `start over` as Begin / New if someone types it. If they answer
+`short` or `long`, proceed directly into the opening step. If they begin a
+new interview without picking a length, default to Short. Then proceed
 into the two optional grounding questions, the skills file description, the
 optional short sample, and straight into the interview. Do not ask short
 versus long again later.
@@ -127,8 +132,8 @@ commit it is pinned to, is
 
 ## Project Status
 
-Framework version 0.1.3, recorded in [VERSION](VERSION). The repository has
-no release tag yet, so generated `skills.md` files stamp `0.1.3` from that
+Framework version 0.1.4, recorded in [VERSION](VERSION). The repository has
+no release tag yet, so generated `skills.md` files stamp `0.1.4` from that
 file. When a tag exists, the latest semver tag on `main` is the stamp, and
 `VERSION` is the fallback. Controlled documents stay in Draft status at
 document version 0.1. A git tag is created only after the content is reviewed
@@ -150,13 +155,17 @@ and merged, at the version in `VERSION`. Do not tag from an unmerged branch.
    `skills.md` template. Passing `short` or `long` is optional. If the
    opening message already passed `short`, `short interview`, `long`, or
    `long interview`, the agent confirms that length and does not re-ask.
-   Otherwise the first response offers: attach a skills file saved locally
-   and continue, or start over and choose Short (default, about 25 to 40
-   minutes) or Long (about 60 to 90 minutes). If they start over without
-   picking a length, the interview is Short. The agent does not summarize
-   the repository unless the person explicitly asks for a summary.
-3. Starting over begins with the opening step. That step asks two optional
-   questions together, before the sample and every other question: whether
+   Then it offers Continue or Begin a new interview unless they already
+   chose. Otherwise the first response offers: Continue from a skills file
+   saved locally, or Begin a new interview — Short (default, about 25 to 40
+   minutes) or Long (about 60 to 90 minutes). Short and Long apply only to
+   the Begin / New path. If they answer `short` or `long`, the agent
+   proceeds directly into the opening step. If they begin a new interview
+   without picking a length, the interview is Short. The agent does not
+   summarize the repository unless the person explicitly asks for a summary.
+3. Beginning a new interview starts with the opening step. That step asks
+   two optional questions together, before the sample and every other
+   question: whether
    the person has a duty statement, and whether they have a roles,
    responsibilities, or workload document. A work plan with tasks and
    percentage allocations is one example of that document. Either may be
@@ -182,9 +191,9 @@ and merged, at the version in `VERSION`. Do not tag from an unmerged branch.
    download, the agent shows the full file and tells the person to copy it
    and save it locally. The file is a draft: finished sections are filled in,
    and the rest say `Not yet answered`. A later chat is fresh. The person
-   attaches that file to continue, or starts over. On continue, the agent
-   reads the resume block and the first line of each section to find where to
-   pick up. Every generated file stamps the framework version and a
+   attaches that file to continue, or begins a new interview. On continue,
+   the agent reads the resume block and the first line of each section to
+   find where to pick up. Every generated file stamps the framework version and a
    `YYYY-MM-DD` date. If the repository version is newer than the file, the
    agent revises the draft and says what changed.
 6. Review the generated `skills.md` with the interviewee and correct it. At
@@ -202,11 +211,11 @@ and merged, at the version in `VERSION`. Do not tag from an unmerged branch.
    are not run as part of preparing this content:
 
 ```text
-git tag -a v0.1.3 -m "WAI v0.1.3: skills.md interview standard"
-git push origin v0.1.3
+git tag -a v0.1.4 -m "WAI v0.1.4: skills.md interview standard"
+git push origin v0.1.4
 ```
 
-Optional, on GitHub: open Releases, select tag `v0.1.3`, add short notes, and
+Optional, on GitHub: open Releases, select tag `v0.1.4`, add short notes, and
 publish the release. Do not publish that release as part of preparing this
 content.
 
@@ -223,10 +232,13 @@ guides/INTERVIEW_PROCESS.md and standards/SKILLS_MD_STANDARD.md. Do not
 summarize the repository unless I ask. Start the interview now. Passing
 short or long is optional. If I include short, short interview, long, or
 long interview, confirm that length and do not ask short versus long
-again. If I do not specify a length, your first response should offer:
-attach a saved skills file and continue, or start over and choose Short
-(default, about 25 to 40 minutes) or Long (about 60 to 90 minutes). If I
-start over without picking a length, use Short. If I start over, the first
+again. Then offer Continue or Begin a new interview unless I already
+chose. If I do not specify a length, your first response should offer:
+Continue from a saved skills file, or Begin a new interview — Short
+(default, about 25 to 40 minutes) or Long (about 60 to 90 minutes). Short
+and Long apply only when I begin a new interview. If I answer short or
+long, go straight into the opening step. If I begin a new interview
+without picking a length, use Short. If I begin a new interview, the first
 step asks two optional questions together: whether I have a duty
 statement, and whether I have a roles, responsibilities, or workload
 document (a work plan with tasks and percentage allocations is one
@@ -242,9 +254,10 @@ markdown and a Word copy the same way.
 **Refresh an existing skills.md**
 
 ```text
-Here is the skills file I saved locally. I want to continue, not start
-over. Compare its framework version and date stamp with the current WAI
-version. If the repository is newer, revise the draft to the current shape,
+Here is the skills file I saved locally. I want to continue, not begin a
+new interview. Compare its framework version and date stamp with the
+current WAI version. If the repository is newer, revise the draft to the
+current shape,
 remove consent_date, consented_audience, and storage_location if they are
 present, and tell me the old and new version and date. Then continue from
 the first unfinished section. Do not write the file anywhere. Give me the
@@ -259,8 +272,8 @@ discipline, branch naming, and verification, reference
 rather than duplicating it here.
 
 Each merged pull request increments the framework version in
-[VERSION](VERSION) before it merges. Increment the patch number (`0.1.3` to
-`0.1.4`) unless that pull request adds a required `skills.md` section (minor,
+[VERSION](VERSION) before it merges. Increment the patch number (`0.1.4` to
+`0.1.5`) unless that pull request adds a required `skills.md` section (minor,
 `0.2.0`) or the standard is approved as a baseline (major, `1.0.0`). In that
 same pull request, update the version named in this README, in
 [guides/AGENT_INTERVIEWER_PROMPT.md](guides/AGENT_INTERVIEWER_PROMPT.md), and

@@ -81,7 +81,7 @@ Paths are real paths in the COG repository at the pinned commit.
 - The `skills.md` schema and its required sections.
 - The phased interview process and the agent interviewer prompt.
 - The question bank, task card, and `skills.md` templates.
-- Release tagging of this repository (matching `VERSION`, currently 0.1.3).
+- Release tagging of this repository (matching `VERSION`, currently 0.1.4).
 
 ## Related COG Document Not in the COG Catalog
 
