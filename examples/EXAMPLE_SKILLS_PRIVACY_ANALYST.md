@@ -15,12 +15,12 @@ access_person: Yes
 access_unit_aib: Yes
 access_role_lead: No
 confidence: Medium
-wai_version: 0.1.2
+wai_version: 0.1.3
 interview_length: long
 ---
 
 Resume point. This is a WAI skills.md draft.
-Framework version: 0.1.2. Last updated: 2026-12-09.
+Framework version: 0.1.3. Last updated: 2026-12-09.
 Interview left off at: complete.
 Continue this interview from that point. Do not start over.
 
@@ -323,7 +323,7 @@ indicators: findings after launch, audit results.
 - Interviewer: WAI interviewer agent (fictional example)
 - Interview sessions: 2026-12-06 (one session)
 - Interview length: long
-- Framework version: 0.1.2
+- Framework version: 0.1.3
 - Date stamp: 2026-12-09
 - Duty statement: not provided
 - Roles, responsibilities, or workload document: not provided

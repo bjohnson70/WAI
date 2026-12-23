@@ -11,9 +11,11 @@ short interview is in
 ## Start of the chat
 
 **Interviewer:** You can attach a skills file you saved and pick up where you
-left off, or start over from scratch. Which do you want?
+left off, or start over. If you start over, choose Short (default, about 25
+to 40 minutes) or Long (about 60 to 90 minutes). If you start over and do
+not pick a length, I will use Short.
 
-**Person:** Start over.
+**Person:** Start over. Long.
 
 ## Opening step
 
@@ -37,12 +39,6 @@ discipline.
 skills.md? You can look at it or download it. If not, we will continue.
 
 **Person:** No, let's continue.
-
-**Interviewer:** Do you want the short interview or the long one? Short asks
-fewer questions. Long is the full interview. If you don't choose, I will use
-short.
-
-**Person:** Long.
 
 **Interviewer:** I will record a long interview, no duty statement, and no
 roles, responsibilities, or workload document. Download this skills file and

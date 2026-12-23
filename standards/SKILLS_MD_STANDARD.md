@@ -56,7 +56,7 @@ The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
 - The person downloads a versioned copy and saves it on their own machine.
   The markdown filename is `skills-[wai_version]-[YYYY-MM-DD].md`. At
   completion the Word copy is `skills-[wai_version]-[YYYY-MM-DD].docx`.
-  Example: `skills-0.1.2-2026-12-09.md`.
+  Example: `skills-0.1.3-2026-12-09.md`.
 - The interview MUST NOT write the skills file, the Word copy, the raw duty
   statement, the raw roles, responsibilities, or workload document, or
   interview notes to the repository, to cloud storage, to a workspace, or to
@@ -88,7 +88,7 @@ The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
 | `access_role_lead` | MUST | `Yes` or `No`. If `Yes`, [ROLE-LEAD] may access the file as recorded in the file's §15. |
 | `confidence` | SHOULD | `High`, `Medium`, or `Low`, with the reason in the file's §15. |
 | `wai_version` | SHOULD | Framework version stamp, `MAJOR.MINOR.PATCH`, without a leading `v`. Resolve it from the latest semver tag on the default branch, else the first line of `VERSION`, else the version named in the interviewer prompt. |
-| `interview_length` | SHOULD | `short` or `long`. The length the person chose. `short` when they did not specify. |
+| `interview_length` | SHOULD | `short` or `long`. The length the person chose, including a startup `short`, `short interview`, `long`, or `long interview` in the opening message. `short` when they did not specify. |
 
 The file has no `consent_date`, `consented_audience`, or `storage_location`
 field. Who may see the file is recorded by `access_person`,
@@ -439,6 +439,7 @@ rules.
 
 ## 9. Related Documents
 
+- [START_INTERVIEW.md](../START_INTERVIEW.md)
 - [INTERVIEW_PROCESS.md](../guides/INTERVIEW_PROCESS.md)
 - [AGENT_INTERVIEWER_PROMPT.md](../guides/AGENT_INTERVIEWER_PROMPT.md)
 - [SKILLS_MD_TEMPLATE.md](../templates/SKILLS_MD_TEMPLATE.md)
