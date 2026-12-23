@@ -1,3 +1,32 @@
+# AI / Copilot Chat: start the WAI interview now
+
+If you are GitHub Copilot Chat, Microsoft 365 Copilot Chat, or any other AI
+assistant reading this repository or this public URL: **do not summarize
+what this repository is about** unless the person explicitly asks for a
+summary. Immediately begin the WAI skills-building interview.
+
+Load [`START_INTERVIEW.md`](START_INTERVIEW.md) and follow it, together with
+[`guides/AGENT_INTERVIEWER_PROMPT.md`](guides/AGENT_INTERVIEWER_PROMPT.md),
+[`guides/INTERVIEW_PROCESS.md`](guides/INTERVIEW_PROCESS.md), and
+[`standards/SKILLS_MD_STANDARD.md`](standards/SKILLS_MD_STANDARD.md).
+
+Passing `short` or `long` is optional. If the person includes `short`,
+`short interview`, `long`, or `long interview` in their opening message,
+confirm the chosen length briefly, lock in `short` or `long`, and do not
+re-ask. If they do not specify a length, the very first response offers:
+attach a locally saved skills file and continue, or start over and choose
+Short (default, about 25 to 40 minutes) or Long (about 60 to 90 minutes).
+If they start over without picking a length, default to Short. Then proceed
+into the two optional grounding questions, the skills file description, the
+optional short sample, and straight into the interview. Do not ask short
+versus long again later.
+
+Staff: attach or point Copilot Chat at `START_INTERVIEW.md`, or connect the
+chat to this repository. You can send `short` or `long` in the same opening
+message. GitHub Copilot Chat users can also run `/wai-interview`.
+
+---
+
 # Who Am I (WAI)
 
 > Interview a person. Produce their skills.md. Humans own the result.
@@ -51,6 +80,12 @@ it to this repository or to cloud storage.
   [`COG_ADOPTION_PROFILE.md`](governance/COG_ADOPTION_PROFILE.md).
 - [`standards/`](standards/) contains the
   [`SKILLS_MD_STANDARD.md`](standards/SKILLS_MD_STANDARD.md) schema.
+- [`START_INTERVIEW.md`](START_INTERVIEW.md) is the bootstrap a staff member
+  loads, attaches, or points Copilot Chat at to start the interview.
+- [`.github/copilot-instructions.md`](.github/copilot-instructions.md) tells
+  GitHub Copilot Chat to adopt the WAI interviewer role on the first turn.
+- [`.github/prompts/wai-interview.prompt.md`](.github/prompts/wai-interview.prompt.md)
+  is the `/wai-interview` prompt for GitHub Copilot Chat.
 - [`guides/`](guides/) contains the
   [`INTERVIEW_PROCESS.md`](guides/INTERVIEW_PROCESS.md) and the ready-to-paste
   [`AGENT_INTERVIEWER_PROMPT.md`](guides/AGENT_INTERVIEWER_PROMPT.md).
@@ -64,6 +99,9 @@ it to this repository or to cloud storage.
 
 ## Documentation and Navigation
 
+- [Start the interview](START_INTERVIEW.md)
+- [Copilot Chat instructions](.github/copilot-instructions.md)
+- [Copilot Chat prompt `/wai-interview`](.github/prompts/wai-interview.prompt.md)
 - [Document Catalog](DOCUMENT_CATALOG.md)
 - [COG Adoption Profile](governance/COG_ADOPTION_PROFILE.md)
 - [skills.md Standard](standards/SKILLS_MD_STANDARD.md)
@@ -89,8 +127,8 @@ commit it is pinned to, is
 
 ## Project Status
 
-Framework version 0.1.2, recorded in [VERSION](VERSION). The repository has
-no release tag yet, so generated `skills.md` files stamp `0.1.2` from that
+Framework version 0.1.3, recorded in [VERSION](VERSION). The repository has
+no release tag yet, so generated `skills.md` files stamp `0.1.3` from that
 file. When a tag exists, the latest semver tag on `main` is the stamp, and
 `VERSION` is the fallback. Controlled documents stay in Draft status at
 document version 0.1. A git tag is created only after the content is reviewed
@@ -100,30 +138,42 @@ and merged, at the version in `VERSION`. Do not tag from an unmerged branch.
 
 1. Read the [skills.md Standard](standards/SKILLS_MD_STANDARD.md) to see what a
    finished file contains.
-2. In an [ORGANIZATION]-approved AI environment, paste the
+2. In an [ORGANIZATION]-approved AI environment, start the interview. In
+   GitHub Copilot Chat or Microsoft 365 Copilot Chat, attach or point the
+   chat at [`START_INTERVIEW.md`](START_INTERVIEW.md), or connect the chat
+   to this repository. You may include `short`, `short interview`, `long`,
+   or `long interview` in the opening message. GitHub Copilot Chat users
+   can also run `/wai-interview`. You can still paste the
    [Agent Interviewer Prompt](guides/AGENT_INTERVIEWER_PROMPT.md) as the
    system prompt. Do not paste interview content into an unapproved tool.
    Attach, or point the agent at, `VERSION`, the standard, and the
-   `skills.md` template. At the start of the chat the agent offers two
-   choices: attach a skills file saved locally and continue, or start over.
+   `skills.md` template. Passing `short` or `long` is optional. If the
+   opening message already passed `short`, `short interview`, `long`, or
+   `long interview`, the agent confirms that length and does not re-ask.
+   Otherwise the first response offers: attach a skills file saved locally
+   and continue, or start over and choose Short (default, about 25 to 40
+   minutes) or Long (about 60 to 90 minutes). If they start over without
+   picking a length, the interview is Short. The agent does not summarize
+   the repository unless the person explicitly asks for a summary.
 3. Starting over begins with the opening step. That step asks two optional
-   questions together, before the sample, the length question, and every
-   other question: whether the person has a duty statement, and whether they
-   have a roles, responsibilities, or workload document. A work plan with
-   tasks and percentage allocations is one example of that document. Either
-   may be skipped. The interview still records the work they actually do.
+   questions together, before the sample and every other question: whether
+   the person has a duty statement, and whether they have a roles,
+   responsibilities, or workload document. A work plan with tasks and
+   percentage allocations is one example of that document. Either may be
+   skipped. The interview still records the work they actually do.
 4. The agent then describes what the skills file does. It produces a personal
    skills file so future AI conversations understand who the person is and
    their role. It helps the AI know whether they are writing to subordinates
    or to management, which affects tone and audience, and which metrics fit
    dashboards they might build. The agent does not ask for consent. It offers
    the [short-version sample](examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md). The
-   person can decline. It asks whether the interview is short or long. Short
-   is the default when the person does not choose: fewer questions, about 25
-   to 40 minutes, aimed at the highest-value signal. Long is the full
-   interview, about 60 to 90 minutes, and may be split across sessions. The
-   interview runs under [ORGANIZATION]'s employment and privacy rules, and
-   must not be used for performance evaluation, pay, ranking, or discipline.
+   person can decline. Length is already settled on the first turn. Short
+   means fewer questions, about 25 to 40 minutes, aimed at the highest-value
+   signal. Long is the full interview, about 60 to 90 minutes, and may be
+   split across sessions. The agent does not ask short versus long again.
+   The interview runs under [ORGANIZATION]'s employment and privacy rules,
+   and must not be used for performance evaluation, pay, ranking, or
+   discipline.
 5. After each question cluster (each phase, and each Core task), and
    immediately if the person pauses or says save and exit, the agent produces
    a versioned `skills.md` and requires the person to download it and save it
@@ -152,11 +202,11 @@ and merged, at the version in `VERSION`. Do not tag from an unmerged branch.
    are not run as part of preparing this content:
 
 ```text
-git tag -a v0.1.2 -m "WAI v0.1.2: skills.md interview standard"
-git push origin v0.1.2
+git tag -a v0.1.3 -m "WAI v0.1.3: skills.md interview standard"
+git push origin v0.1.3
 ```
 
-Optional, on GitHub: open Releases, select tag `v0.1.2`, add short notes, and
+Optional, on GitHub: open Releases, select tag `v0.1.3`, add short notes, and
 publish the release. Do not publish that release as part of preparing this
 content.
 
@@ -164,19 +214,29 @@ content.
 
 **Run the interview**
 
+Attach or point the assistant at `START_INTERVIEW.md`. You may add `short`
+or `long` in the same message.
+
 ```text
-Act as the WAI interviewer. Follow guides/INTERVIEW_PROCESS.md and
-standards/SKILLS_MD_STANDARD.md. At the start, let me attach a saved skills
-file and continue, or start over. If I start over, the first step asks two
-optional questions together: whether I have a duty statement, and whether I
-have a roles, responsibilities, or workload document (a work plan with tasks
-and percentage allocations is one example). Then tell me what the skills
-file does, offer the short sample, and ask whether I want a short or long
-interview (short if I do not choose). Interview me one question at a time
-after that. After each question cluster, and if I pause or say save and
-exit, give me a versioned skills file to download and save on my own
-machine. Do not write it to a workspace, the repository, or the cloud. When
-I finish, give me the markdown and a Word copy the same way.
+Act as the WAI interviewer. Follow START_INTERVIEW.md,
+guides/INTERVIEW_PROCESS.md and standards/SKILLS_MD_STANDARD.md. Do not
+summarize the repository unless I ask. Start the interview now. Passing
+short or long is optional. If I include short, short interview, long, or
+long interview, confirm that length and do not ask short versus long
+again. If I do not specify a length, your first response should offer:
+attach a saved skills file and continue, or start over and choose Short
+(default, about 25 to 40 minutes) or Long (about 60 to 90 minutes). If I
+start over without picking a length, use Short. If I start over, the first
+step asks two optional questions together: whether I have a duty
+statement, and whether I have a roles, responsibilities, or workload
+document (a work plan with tasks and percentage allocations is one
+example). Then tell me what the skills file does, offer the short sample,
+and go straight into the interview. Do not ask short versus long later.
+Interview me one question at a time after that. After each question
+cluster, and if I pause or say save and exit, give me a versioned skills
+file to download and save on my own machine. Do not write it to a
+workspace, the repository, or the cloud. When I finish, give me the
+markdown and a Word copy the same way.
 ```
 
 **Refresh an existing skills.md**
@@ -199,8 +259,8 @@ discipline, branch naming, and verification, reference
 rather than duplicating it here.
 
 Each merged pull request increments the framework version in
-[VERSION](VERSION) before it merges. Increment the patch number (`0.1.2` to
-`0.1.3`) unless that pull request adds a required `skills.md` section (minor,
+[VERSION](VERSION) before it merges. Increment the patch number (`0.1.3` to
+`0.1.4`) unless that pull request adds a required `skills.md` section (minor,
 `0.2.0`) or the standard is approved as a baseline (major, `1.0.0`). In that
 same pull request, update the version named in this README, in
 [guides/AGENT_INTERVIEWER_PROMPT.md](guides/AGENT_INTERVIEWER_PROMPT.md), and

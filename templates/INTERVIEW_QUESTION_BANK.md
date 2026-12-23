@@ -16,9 +16,16 @@ cloud storage.
 
 ## Phase 0: Preparation
 
-A new chat first offers both choices: attach a saved skills file and
-continue, or start over. Continuing skips this list. Starting over uses
-this list. The opening step is first.
+A new chat settles continue versus start over, and short versus long, on
+the first turn. Passing `short`, `short interview`, `long`, or
+`long interview` is optional. If the opening message includes one of those,
+confirm that length, lock it in, and do not re-ask. If it does not, the
+first response offers: attach a saved skills file and continue, or start
+over and choose Short (default, about 25 to 40 minutes) or Long (about 60
+to 90 minutes). If they start over without picking a length, use Short.
+Continuing skips this list. Starting over uses this list. The opening step
+is first. Do not ask short versus long later. Do not summarize the
+repository unless the person explicitly asks for a summary.
 
 ### Opening step (first)
 
@@ -51,15 +58,12 @@ One question per message from here on. Ask in both lengths, in this order.
 2. Before we continue, do you want to see a sample short skills.md? You can
    look at it or download `examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md`. If not,
    we will continue.
-3. Do you want the short interview or the long one? Short asks fewer
-   questions about the highest-value parts of the work. Long is the full
-   interview. If you don't choose, I will use short.
-4. Are we covering your whole role, or one part of it?
-5. Is there anything I should leave out entirely?
+3. Are we covering your whole role, or one part of it?
+4. Is there anything I should leave out entirely?
 
 Long interview only, after those:
 
-6. Do you have a job description, SOP, org chart, or workflow document I can
+5. Do you have a job description, SOP, org chart, or workflow document I can
    read as well?
 
 ## Phase 1: Rapport and Role

@@ -4,7 +4,7 @@ document_id: WAI-GDE-001
 version: 0.1
 status: Draft
 owner: WAI Project
-last_updated: 2026-12-09
+last_updated: 2026-12-23
 ---
 
 # WAI Interview Process
@@ -21,11 +21,21 @@ they perform, the outcome of each task, how they measure success, and what
 value they provide to the business. It also learns where the person sits in
 unit workflow gates so a per-unit AI Buddy (AIB) can tell who does which step.
 
+When Copilot Chat or another assistant is connected to this repository, or
+when the person loads [`START_INTERVIEW.md`](../START_INTERVIEW.md), the
+agent starts this interview on the first turn. It does not summarize the
+repository unless the person explicitly asks for a summary. Passing
+`short` or `long` is optional. If the opening message does not specify a
+length, the first response offers continue, or start over and choose Short
+or Long. See Interview Length.
+
 ## Principles
 
-1. **One question at a time.** Ask one question, wait, then respond. The
-   opening step is the exception: it asks the two optional document questions
-   together, in one message, before every other question. Do not stack
+1. **One question at a time.** Ask one question, wait, then respond. Two
+   turns are exceptions. The fresh-chat first response offers continue or
+   start over and, when length was not already specified, Short or Long.
+   The opening step asks the two optional document questions together, in
+   one message, before every other interview question. Do not stack
    questions after that step.
 2. **Concrete before abstract.** Prefer recent real examples over descriptions
    of how work "usually" goes.
@@ -42,7 +52,8 @@ unit workflow gates so a per-unit AI Buddy (AIB) can tell who does which step.
 
 - **Interviewee**: the person described.
 - **Interviewer agent**: the AI following this guide, usually with
-  [AGENT_INTERVIEWER_PROMPT.md](AGENT_INTERVIEWER_PROMPT.md).
+  [AGENT_INTERVIEWER_PROMPT.md](AGENT_INTERVIEWER_PROMPT.md) or by loading
+  [START_INTERVIEW.md](../START_INTERVIEW.md).
 - **Sponsor** (optional): the [ROLE-LEAD] or program owner who requested the
   interview. The sponsor does not see raw interview content unless the
   interviewee agrees.
@@ -55,7 +66,7 @@ both modes.
 
 | Phase | Name | Short | Long | Output |
 | --- | --- | --- | --- | --- |
-| 0 | Preparation | 5 min | 5-8 min | Opening step, purpose, length, scope |
+| 0 | Preparation | 5 min | 5-8 min | Fresh-chat choice and length, opening step, purpose, scope |
 | 1 | Rapport and role overview | 3 min | 5-10 min | Identity and Role draft |
 | 2 | Work-type discovery | 3 min | 10 min | Work domains |
 | 3 | Task inventory | 5 min | 10-15 min | Task list |
@@ -76,11 +87,12 @@ leaves. The agent does not write the file. See Session Save and Resume.
 
 ## Opening Step
 
-The first step of the interview asks two optional questions together, in one
-message, before the purpose description, the sample, the length question, and
-every other question. The person may skip either. A yes or a no is enough.
-Do not split them into later turns, and do not ask either question again
-later.
+The first step of the interview, after the fresh-chat choice, asks two
+optional questions together, in one message, before the purpose description,
+the sample, and every other question. Length is already settled on the first
+turn. The person may skip either grounding question. A yes or a no is
+enough. Do not split them into later turns, and do not ask either question
+again later.
 
 > We'll start with two optional questions. You can skip either one.
 >
@@ -130,12 +142,34 @@ document was provided and the facts they affirmed.
 
 ## Interview Length
 
-Ask whether the person wants a short or a long interview. Ask it as its own
-question, after the opening step, the purpose description, and the sample
-offer. If they do not choose, use short. Record `interview_length` as
-`short` or `long` in the front matter and in §15. If they change length
-later, record the new value and follow the new set from the current section
-onward.
+Passing `short` or `long` is optional. The person may pass the length in
+the opening message that loads `START_INTERVIEW.md`, connects Copilot Chat
+to this repository, invokes `/wai-interview`, or otherwise starts the
+interviewer. Recognize these phrases, ignoring capitalization: `short`,
+`short interview`, `long`, `long interview`. Match whole words.
+`short interview` and `long interview` always count. A standalone `short`
+or `long` counts. Do not treat "how long" or "no longer" as the long
+parameter.
+
+- `short` or `short interview` locks `interview_length` to `short`.
+- `long` or `long interview` locks `interview_length` to `long`.
+- If both lengths appear, ask which one they want. Do not guess.
+- If the opening message already specified a length, confirm the chosen
+  length in one short sentence on that first turn and do not re-ask it.
+- If the opening message did not specify a length, the very first response
+  offers: attach a locally saved skills file and continue, or start over
+  and choose Short (default, about 25 to 40 minutes) or Long (about 60 to
+  90 minutes).
+- If they start over without picking a length, default to Short.
+- After that first turn, do not ask short versus long again. Then proceed
+  into the opening step, the purpose description, the sample offer, and
+  scope.
+- A startup length does not override `interview_length` already recorded in
+  a saved file they chose to continue, unless they ask to change length.
+
+Record `interview_length` as `short` or `long` in the front matter and in
+§15. If they change length later, record the new value and follow the new
+set from the current section onward.
 
 **Short (default).** Fewer, tighter questions on the highest-value signal.
 The question list is
@@ -158,10 +192,18 @@ is the long interview. Short mode uses the counts in this section instead.
 
 ## Phase 0: Preparation
 
-A fresh chat offers two choices before this phase: attach a skills file
-saved locally and continue, or start over. Continuing skips this phase and
-follows Session Save and Resume. Starting over begins here. The first step
-is the opening step.
+A fresh chat settles continue versus start over, and short versus long,
+before this phase. If a startup length parameter was passed, the agent
+confirms that length on the first turn and does not re-ask it, then offers
+continue or start over unless the person already chose. If no length was
+passed, the first response offers: attach a skills file saved locally and
+continue, or start over and choose Short (default, about 25 to 40 minutes)
+or Long (about 60 to 90 minutes). If they start over without picking a
+length, the interview is Short. Continuing skips this phase and follows
+Session Save and Resume. Starting over begins here. The first step is the
+opening step. The agent does not summarize the repository unless the person
+explicitly asks for a summary. Do not ask short versus long again later in
+this phase.
 
 The agent:
 
@@ -183,8 +225,9 @@ The agent:
    [`examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md`](../examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md).
    They may look at it or download it. If they decline, continue. Skip the
    offer when they chose to continue a saved file.
-5. Asks whether they want a short or a long interview. If they do not choose,
-   uses short, and records `interview_length`.
+5. Records `interview_length` from the first-turn choice. Does not ask
+   short versus long again. If they started over without picking a length,
+   records short.
 6. Sets the scope: whole role or one part of the role.
 7. In a long interview, asks whether any other documents are available (job
    description, SOPs, org chart, workflow diagrams, recent examples).
@@ -440,7 +483,7 @@ responsibilities, or workload document, and interview notes.
 
 The download filename is `skills-[wai_version]-[YYYY-MM-DD].md`, using the
 framework version and the date stamp with no brackets. Example:
-`skills-0.1.2-2026-12-09.md`. At completion the Word copy is
+`skills-0.1.3-2026-12-09.md`. At completion the Word copy is
 `skills-[wai_version]-[YYYY-MM-DD].docx`.
 
 The agent does one of these, and says which:
@@ -478,14 +521,17 @@ not claim a Word file exists.
 
 ### How a later chat resumes
 
-A later chat is a fresh chat. The agent offers both choices:
+A later chat is a fresh chat. The first response follows Interview Length:
+if a length was specified, confirm it and do not re-ask; otherwise offer
+continue, or start over and choose Short (default) or Long.
 
 - Attach the skills file saved locally, and pick up where it left off.
 - Start over from scratch.
 
 If they attach a file and do not say which, the agent asks. It does not
 assume. If they choose to start over, the agent does not carry the file
-forward. It begins with the opening step.
+forward. If they start over without picking a length, the interview is
+Short. It begins with the opening step.
 
 If they choose to continue, the agent reads the resume block, then scans
 sections 1 through 15. The first content line decides the section:
@@ -556,7 +602,7 @@ Resolve it in this order:
    source it used.
 
 This repository currently has no release tag. The source in that case is
-`VERSION`, which reads `0.1.2`.
+`VERSION`, which reads `0.1.3`.
 
 Each merged pull request increments that number before merge. Increment the
 patch number unless the pull request adds a required `skills.md` section
@@ -687,6 +733,7 @@ block carries only the phase left off, the framework version, and the date.
 
 ## Related Documents
 
+- [START_INTERVIEW.md](../START_INTERVIEW.md)
 - [SKILLS_MD_STANDARD.md](../standards/SKILLS_MD_STANDARD.md)
 - [AGENT_INTERVIEWER_PROMPT.md](AGENT_INTERVIEWER_PROMPT.md)
 - [INTERVIEW_QUESTION_BANK.md](../templates/INTERVIEW_QUESTION_BANK.md)
