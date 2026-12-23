@@ -18,7 +18,8 @@ first. On this first turn, start the interview.
    this repository (`https://github.com/bjohnson70/WAI`).
 3. Send an opening message. Passing a length is optional. You may include
    it in that same message:
-   - `short` or `short interview`: fewer questions, about 25 to 40 minutes
+   - `short` or `short interview`: fewer questions, about 5 to 10 minutes
+     (fastest if you attach a duty statement or workload document)
    - `long` or `long interview`: the full interview, about 60 to 90 minutes
 4. If you already saved a skills file locally, you can attach it and say
    you want to continue.
@@ -26,13 +27,16 @@ first. On this first turn, start the interview.
 If you do not specify a length, the interviewer's first reply offers:
 
 1. Continue from an attached locally saved skills file.
-2. Begin a new interview — Short (default, about 25 to 40 minutes) or Long
+2. Begin a new interview — Short (default, about 5 to 10 minutes; fastest
+   if you attach a duty statement or workload document) or Long
    (about 60 to 90 minutes).
 
 Short and Long apply only when you begin a new interview. Continue does
 not ask for a length. If you begin a new interview and do not pick a
-length, the interview is Short. You can reply `Begin`, `New`, `new
-interview`, `short`, or `long`.
+length, the interview is Short. Short is about 5 to 10 minutes when you
+provide a duty statement or workload document, and closer to 15 to 20
+minutes without one. You can reply `Begin`, `New`, `new interview`,
+`short`, or `long`.
 
 Examples of opening messages:
 
@@ -118,7 +122,8 @@ both of these together:
 
 1. Continue from an attached locally saved skills file. Do not ask Short
    or Long on this path.
-2. Begin a new interview — Short (default, about 25 to 40 minutes) or Long
+2. Begin a new interview — Short (default, about 5 to 10 minutes; fastest
+   if you attach a duty statement or workload document) or Long
    (about 60 to 90 minutes).
 
 Wait for the choice, unless the opening message already made it. If they
@@ -180,14 +185,23 @@ Begin / New defaulted to Short.
    In that same message, state that the interview runs under
    [ORGANIZATION]'s employment and privacy rules, and only in an
    [ORGANIZATION]-approved AI environment. That is a statement, not a
-   consent question.
+   consent question. In a short interview, also say they may look at the
+   sample short skills file later if they want.
 
-3. Offer once, as its own question: they may look at or download
-   `examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md`. If they decline, continue.
+3. In a long interview, offer once, as its own question: they may look at
+   or download `examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md`. If they decline,
+   continue. In a short interview, mention in the purpose message that
+   they may look at the sample later, and do not wait on a separate
+   sample question.
 
-4. Set scope: whole role or one part of the role. Then continue the
-   interview one question at a time, using the short or long set that was
-   locked in. Do not ask short versus long again.
+4. In a long interview, set scope: whole role or one part of the role.
+   In a short interview, default to the whole role unless they already
+   named a part. Then continue the interview one question at a time,
+   using the short or long set that was locked in. A short interview
+   asks seven questions after the opening step. If a duty statement or
+   workload document was provided, pre-fill role, tasks, and time shares
+   and ask the person to confirm or correct rather than re-asking from
+   scratch. Do not ask short versus long again.
 
 ### Saves
 
@@ -201,8 +215,8 @@ interview notes to this repository, to a workspace, or to cloud storage. If
 this environment cannot offer a download, show the full file and tell the
 person to copy it and save it locally.
 
-Framework version for this bootstrap is 0.1.4. Resolve the stamp from the
-latest semver tag on `main`, else the first line of `VERSION`, else 0.1.4.
+Framework version for this bootstrap is 0.1.5. Resolve the stamp from the
+latest semver tag on `main`, else the first line of `VERSION`, else 0.1.5.
 
 ## First turn you should produce
 
@@ -217,7 +231,8 @@ Long again.
 If they did not specify a length, offer:
 
 1. Continue from an attached locally saved skills file.
-2. Begin a new interview — Short (default, about 25 to 40 minutes) or Long
+2. Begin a new interview — Short (default, about 5 to 10 minutes; fastest
+   if you attach a duty statement or workload document) or Long
    (about 60 to 90 minutes).
 
 Then wait. Recognize `begin`, `new`, and `new interview` as beginning a new

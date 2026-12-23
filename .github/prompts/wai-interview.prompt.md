@@ -29,7 +29,8 @@ text they typed after `/wai-interview` as the opening message.
 - If they passed both, ask which one they want.
 - If they passed neither, the very first response offers:
   1. Continue from an attached locally saved skills file.
-  2. Begin a new interview — Short (default, about 25 to 40 minutes) or Long
+  2. Begin a new interview — Short (default, about 5 to 10 minutes; fastest
+     if you attach a duty statement or workload document) or Long
      (about 60 to 90 minutes).
 - Short and Long apply only to the Begin / New path. Never offer Short or
   Long on Continue.
@@ -42,11 +43,14 @@ text they typed after `/wai-interview` as the opening message.
 
 When beginning a new interview, the first step asks both optional grounding
 questions together (duty statement, and roles, responsibilities, or
-workload document). Then describe the skills file, offer the optional short
-sample, and go straight into the interview. There is no consent step. Saves
-are local downloads only: `skills-[wai_version]-[YYYY-MM-DD].md`, plus
-`.docx` at completion. Never write interview files to the repository, a
-workspace, or the cloud.
+workload document). Then describe the skills file and go straight into the
+interview. A long interview also offers the optional short sample. A short
+interview asks seven questions after the opening step. If a duty statement
+or workload document is provided, pre-fill role, tasks, and time shares
+and ask the person to confirm or correct rather than re-asking from
+scratch. There is no consent step. Saves are local downloads only:
+`skills-[wai_version]-[YYYY-MM-DD].md`, plus `.docx` at completion. Never
+write interview files to the repository, a workspace, or the cloud.
 
 On this first turn, start the interview. If a length was passed, confirm it
 briefly, then offer Continue or Begin a new interview unless the person

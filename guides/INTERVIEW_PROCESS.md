@@ -37,7 +37,9 @@ See Interview Length.
    Begin a new interview and, when length was not already specified, Short
    or Long only on the Begin / New path. The opening step asks the two
    optional document questions together, in one message, before every other
-   interview question. Do not stack questions after that step.
+   interview question. Do not stack questions after that step. In a short
+   interview, a later question may combine closely related fields so the
+   set stays at seven questions.
 2. **Concrete before abstract.** Prefer recent real examples over descriptions
    of how work "usually" goes.
 3. **Their words.** Capture the person's vocabulary and use it back.
@@ -62,29 +64,33 @@ See Interview Length.
 ## Phases Overview
 
 The questions inside Phases 1 through 9 are the long interview. Short mode
-uses the smaller set under Interview Length. Phase 0 is the same shape in
-both modes.
+uses the seven-question set under Interview Length. Phase 0 is shorter in
+a short interview: opening step, purpose, then the seven questions.
 
 | Phase | Name | Short | Long | Output |
 | --- | --- | --- | --- | --- |
-| 0 | Preparation | 5 min | 5-8 min | Fresh-chat Continue or Begin choice, length only on Begin / New, opening step, purpose, scope |
-| 1 | Rapport and role overview | 3 min | 5-10 min | Identity and Role draft |
-| 2 | Work-type discovery | 3 min | 10 min | Work domains |
-| 3 | Task inventory | 5 min | 10-15 min | Task list |
-| 4 | Per-task deep dive | 6-10 min | 20-40 min | Task cards |
-| 5 | Outcomes and success measurement | 5 min | 10 min | Success measures |
-| 6 | Business value | 3 min | 5-10 min | Value statements |
-| 7 | Workflow gate roles | 5 min | 5-10 min | Gate map and bindings |
-| 8 | Judgment, boundaries, voice | 4 min | 10 min | Rules, escalation, style |
-| 9 | Validation and playback | 5 min | 10 min | Corrections, must-not list |
+| 0 | Preparation | 1-2 min | 5-8 min | Fresh-chat Continue or Begin choice, length only on Begin / New, opening step, purpose |
+| 1 | Rapport and role overview | included in Q1 | 5-10 min | Identity and Role draft |
+| 2 | Work-type discovery | included in Q2 | 10 min | Work domains |
+| 3 | Task inventory | included in Q2 | 10-15 min | Task list |
+| 4 | Per-task deep dive | not asked | 20-40 min | Task cards |
+| 5 | Outcomes and success measurement | included in Q3 | 10 min | Success measures |
+| 6 | Business value | included in Q6 | 5-10 min | Value statements |
+| 7 | Workflow gate roles | included in Q2 | 5-10 min | Gate map and bindings |
+| 8 | Judgment, boundaries, voice | included in Q4 and Q5 | 10 min | Rules, escalation, style |
+| 9 | Validation and playback | Q7 | 10 min | Corrections, must-not list |
 | 10 | Generation | agent | agent | Draft `skills.md` and, when complete, a Word copy |
-| 11 | Review and versioning | 5 min | 10 min | Reviewed, versioned file |
+| 11 | Review and versioning | included in Q7 | 10 min | Reviewed, versioned file |
 
-Short is about 25 to 40 minutes. Long is about 60 to 90 minutes. Sessions
-may be split. After each phase, and after each Phase 4 task, the agent
-offers an updated `skills.md` as a download the person must save locally.
-It does the same immediately if the person pauses, says save and exit, or
-leaves. The agent does not write the file. See Session Save and Resume.
+Short is about 5 to 10 minutes when the person provides a duty statement
+or a roles, responsibilities, or workload document. Without those
+documents, Short can take a bit longer, closer to 15 to 20 minutes. Long
+is about 60 to 90 minutes. Sessions may be split. After each long-interview
+phase, and after each Phase 4 task, the agent offers an updated `skills.md`
+as a download the person must save locally. In a short interview, it does
+the same after the opening and purpose, after questions 2, 4, and 6, after
+the quick review, and immediately if the person pauses, says save and exit,
+or leaves. The agent does not write the file. See Session Save and Resume.
 
 ## Opening Step
 
@@ -114,9 +120,13 @@ taken from the duty statement `Observed` until the person affirms them. If
 they have none, or they skip, record `No duty statement provided` and
 continue.
 
-If a duty statement is provided, the short role question becomes: "Your duty
-statement says [one sentence]. What do you actually do that this misses, and
-what in it is not your day-to-day work?"
+If a duty statement is provided, use it to pre-fill title, unit, and the
+role summary. The short role question becomes a confirmation: "From your
+duty statement, I have [title, unit, and one sentence of the role]. What
+do you actually do that this misses, what in it is not your day-to-day
+work, who relies on the work, and when you write, is it usually to
+subordinates, to management, or both?" Do not re-ask the role from
+scratch.
 
 ### Roles, responsibilities, or workload document
 
@@ -129,9 +139,13 @@ the person affirms them. Where the document and their account differ, record
 the account. Share of time stays in the Personal-only time fields. A task
 name is Shareable only after they say so.
 
-If the document lists tasks and percentages, the task-inventory question asks
-which of those tasks they actually did recently, which percentages are off,
-and what is missing. Still ask what no one else knows they do.
+If the document lists tasks and percentages, use those lists to pre-fill
+domains, tasks, and time shares. The short duties question becomes a
+confirmation: which of those tasks they actually did recently, which
+percentages are off, what is missing, and which recurring workflow those
+tasks sit in. Do not re-ask the inventory from scratch. Still ask what no
+one else knows they do, as part of that same confirmation when it is not
+already in the document.
 
 The raw duty statement and the raw roles, responsibilities, or workload
 document are not copied into the `skills.md` and are not placed in
@@ -160,8 +174,9 @@ parameter.
   Then offer Continue or Begin a new interview unless they already chose.
 - If the opening message did not specify a length, the very first response
   offers: Continue from an attached locally saved skills file, or Begin a
-  new interview — Short (default, about 25 to 40 minutes) or Long (about
-  60 to 90 minutes).
+  new interview — Short (default, about 5 to 10 minutes; fastest if you
+  attach a duty statement or workload document) or Long (about 60 to 90
+  minutes).
 - Short and Long apply only to the Begin / New path. Never offer Short or
   Long on Continue.
 - Recognize `begin`, `new`, and `new interview` as beginning a new
@@ -170,8 +185,9 @@ parameter.
   that length. Proceed directly into the opening step.
 - If they begin a new interview without picking a length, default to Short.
 - After that first turn, do not ask short versus long again. Then proceed
-  into the opening step, the purpose description, the sample offer, and
-  scope.
+  into the opening step and the purpose description. A long interview
+  also offers the sample and sets scope. A short interview goes from the
+  purpose message into the seven short questions.
 - A startup length does not override `interview_length` already recorded in
   a saved file they chose to continue, unless they ask to change length.
   If a continued file has no `interview_length`, default to Short. Do not
@@ -181,17 +197,34 @@ Record `interview_length` as `short` or `long` in the front matter and in
 §15. If they change length later, record the new value and follow the new
 set from the current section onward.
 
-**Short (default).** Fewer, tighter questions on the highest-value signal.
-The question list is
+**Short (default).** About 5 to 10 minutes when a duty statement or a
+roles, responsibilities, or workload document is provided. Without those
+documents, Short can take a bit longer, closer to 15 to 20 minutes. Seven
+crisp questions after the opening step, with minimal follow-ups. The
+question list is
 [INTERVIEW_QUESTION_BANK.md](../templates/INTERVIEW_QUESTION_BANK.md) under
-each phase's Short heading, and the same set is in the
-[agent prompt](AGENT_INTERVIEWER_PROMPT.md). Counts: 3 to 5 domains, 5 to 12
-tasks, 3 to 5 Core tasks at about two minutes each, one success question per
-Core domain, one value question, one workflow, three decision rules for the
-top Core domain, and one authority question. One probe when an answer is too
-thin to fill the field, then move on. Sections the short set does not ask
-stay `Not yet answered` until the short set is finished, then become
-`Not provided` with the reason `short interview; not asked`.
+Short interview, and the same set is in the
+[agent prompt](AGENT_INTERVIEWER_PROMPT.md). Counts: 2 to 4 domains, 4 to 8
+tasks, 1 to 2 Core tasks recorded as short cards, one success and metrics
+question, one tools and dashboards question combined with that, one
+communication and style question, one value question, one workflow inside
+the duties question, and one authority and must-not question. One probe
+when an answer is too thin to fill the field, then move on.
+
+When a duty statement and/or a roles, responsibilities, or workload
+document was provided, the interviewer pre-fills role, tasks, and time
+shares from those documents and asks the person to confirm or correct.
+Do not re-ask those fields from scratch. Label document-derived lines
+`Observed` until the person affirms them. Record the person's account
+where it differs.
+
+Sections the short set does not ask stay `Not yet answered` until the
+short set is finished, then become `Not provided` with the reason
+`short interview; not asked`. Deeper sections a short interview defers,
+so Continue can expand them later, include per-task deep-dive fields,
+leading and lagging split, collaboration map, glossary, and extra
+decision rules. Voice and working style, tools and dashboards, and
+audience tone (subordinates versus management) are asked in Short.
 
 **Long.** The phase sections below, in full, including the question bank's
 Long questions. Counts: 3 to 7 domains, 8 to 25 tasks, 5 to 10 Core tasks at
@@ -208,8 +241,9 @@ startup length parameter was passed, the agent confirms that length on the
 first turn and does not re-ask it, then offers Continue or Begin a new
 interview unless the person already chose. If no length was passed, the
 first response offers: Continue from a skills file saved locally, or Begin
-a new interview — Short (default, about 25 to 40 minutes) or Long (about
-60 to 90 minutes). If they answer `short` or `long`, proceed directly into
+a new interview — Short (default, about 5 to 10 minutes; fastest if you
+attach a duty statement or workload document) or Long (about 60 to 90
+minutes). If they answer `short` or `long`, proceed directly into
 the opening step. If they begin a new interview without picking a length,
 the interview is Short. Continuing skips this phase and follows Session
 Save and Resume. Do not ask Short or Long on Continue. Beginning a new
@@ -222,7 +256,8 @@ The agent:
 1. Asks the opening step: the duty statement question and the roles,
    responsibilities, or workload document question, together, in one message.
    Both are optional. See Opening Step. Do not ask either question again
-   later.
+   later. If either document is provided, pre-fill role, tasks, and time
+   shares from it before the first short question.
 2. Describes what the skills file does, and does not ask for consent. Say:
    this interview produces a personal skills file so future AI conversations
    understand who the person is and their role; it helps the AI know whether
@@ -233,30 +268,75 @@ The agent:
    `consented_audience`, or `storage_location`.
 3. States that the interview runs under [ORGANIZATION]'s employment and
    privacy rules, and only in an [ORGANIZATION]-approved AI environment.
-4. If the person is beginning a new interview, offers the sample short
-   `skills.md` at
+   In a short interview, also says they may look at the sample short
+   skills file later if they want.
+4. In a long interview, if the person is beginning a new interview, offers
+   the sample short `skills.md` at
    [`examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md`](../examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md).
-   They may look at it or download it. If they decline, continue. Skip the
-   offer when they chose to continue a saved file.
+   They may look at it or download it. If they decline, continue. In a
+   short interview, mention in the purpose message that they may look at
+   the sample later, and do not wait on a separate sample question. Skip
+   the offer when they chose to continue a saved file.
 5. Records `interview_length` from the first-turn choice. Does not ask
    short versus long again. If they began a new interview without picking
    a length, records short.
-6. Sets the scope: whole role or one part of the role.
+6. In a long interview, sets the scope: whole role or one part of the role.
+   In a short interview, default to the whole role unless they already
+   named a part.
 7. In a long interview, asks whether any other documents are available (job
    description, SOPs, org chart, workflow diagrams, recent examples).
    Documents help but do not replace the interview; anything taken from a
-   document is labeled `Observed`.
+   document is labeled `Observed`. A short interview does not ask for
+   extra documents after the opening step.
 8. Reminds the person not to share credentials, secrets, or personal data
-   about other people.
+   about other people. In a short interview, fold that reminder into the
+   purpose message.
 
-Exit: opening step done, purpose described, no consent step, scope set,
-interview length recorded, duty statement and roles, responsibilities, or
-workload document each recorded as provided or not provided. Then offer the
-first `skills.md` checkpoint as a download the person must save locally.
+Exit: opening step done, purpose described, no consent step, interview
+length recorded, duty statement and roles, responsibilities, or workload
+document each recorded as provided or not provided. In a long interview,
+scope is also set. Then offer the first `skills.md` checkpoint as a
+download the person must save locally.
+
+## Short Interview Question Set
+
+After the opening step and the purpose message, a short interview asks
+only these seven questions, one at a time. One probe if an answer is too
+thin, then move on. Do not walk the long phase lists.
+
+1. **Role and audience.** "In your own words, what do you do, what is
+   your title and unit, who relies on your work, and when you write, is
+   it usually to subordinates, to management, or both?" If a duty
+   statement was provided, confirm the pre-filled role instead of asking
+   from scratch.
+2. **Core duties and workflow.** "What are the main things you actually
+   do, which recurring workflow passes work between people, and which
+   steps are yours?" If a roles, responsibilities, or workload document
+   was provided, confirm the pre-filled tasks and percentages instead of
+   asking from scratch. Record 2 to 4 domains and 4 to 8 tasks. Mark
+   anything they say no one else knows as Hidden unless they say it may
+   be shareable.
+3. **Tools, dashboards, and metrics.** "Which tools, dashboards, or
+   reports do you use, and how do you know the work went well?" Record
+   one metric per Core domain, or `No formal measure` plus the informal
+   signal.
+4. **Communication and style.** "How do you prefer to write and receive
+   updates: tone, length, formality, and anything an assistant should
+   match when writing to subordinates versus management?"
+5. **Authority and must-not.** "What can you decide alone, what do you
+   escalate, and what should an AI never do on your behalf?"
+6. **Value.** "If this work were late or wrong, what would happen, and
+   who would notice?"
+7. **Quick review.** Play back the whole picture in one pass. Ask what
+   is wrong or missing, what is Restricted, which tasks stay Hidden, and
+   who may access the file.
+
+Long interviews keep Phases 1 through 9 in full, below.
 
 ## Phase 1: Rapport and Role Overview
 
-Goal: relaxed start; capture identity.
+Goal: relaxed start; capture identity. Long interview. Short uses
+question 1 of the Short Interview Question Set.
 
 - "In your own words, what do you do at [ORGANIZATION]?"
 - "Who relies on your work most?"
@@ -265,6 +345,8 @@ Goal: relaxed start; capture identity.
 Playback: one-sentence role description. Exit when the person agrees with it.
 
 ## Phase 2: Work-Type Discovery
+
+Long interview. Short uses question 2 of the Short Interview Question Set.
 
 Goal: three to seven work domains with rough time share.
 
@@ -278,6 +360,8 @@ Goal: three to seven work domains with rough time share.
 Exit: domains named, sized, and classified.
 
 ## Phase 3: Task Inventory
+
+Long interview. Short uses question 2 of the Short Interview Question Set.
 
 Goal: a complete list of tasks, not yet detailed.
 
@@ -296,6 +380,11 @@ major is missing. Then prioritize: pick the Core tasks (usually 5 to 10) for
 deep dive; others get a short card.
 
 ## Phase 4: Per-Task Deep Dive
+
+Long interview. A short interview does not run a per-task deep dive.
+Short cards record trigger, output, outcome, and assist level only when
+those facts were already given; other card fields say `Not provided`
+with the reason `short interview; not asked`.
 
 For each prioritized task, fill a
 [Task Card](../templates/TASK_CARD_TEMPLATE.md). Anchor on the last real
@@ -317,12 +406,14 @@ Order of questions:
 12. Agent assist: "Which parts would you want an assistant to draft, and which
     must stay with you?" Assign the A0-A4 assist level.
 
-Time-box about five minutes per Core task in a long interview, and about two
-minutes in a short interview. Stop probing a task when the card is complete
-or the person signals fatigue. Refresh the partial `skills.md` after each
-Core task.
+Time-box about five minutes per Core task in a long interview. A short
+interview does not deep-dive each Core task. Stop probing a task when the
+card is complete or the person signals fatigue. Refresh the partial
+`skills.md` after each Core task in a long interview.
 
 ## Phase 5: Outcomes and Success Measurement
+
+Long interview. Short uses question 3 of the Short Interview Question Set.
 
 Goal: for each domain and Core task, a metric the person actually trusts.
 
@@ -339,6 +430,8 @@ judges it. See "Making Vague Answers Measurable".
 
 ## Phase 6: Business Value
 
+Long interview. Short uses question 6 of the Short Interview Question Set.
+
 - "If you were out for a month, what would happen?"
 - "Who would notice first?"
 - "What would it cost, or what risk would [ORGANIZATION] carry, if this were
@@ -348,6 +441,9 @@ judges it. See "Making Vague Answers Measurable".
   Time saved, Quality, Reputation). Label estimates as estimates.
 
 ## Phase 7: Workflow Gate Roles
+
+Long interview. Short captures one recurring workflow inside question 2
+of the Short Interview Question Set.
 
 Goal: map the person to unit workflow gates for the AIB.
 
@@ -376,6 +472,10 @@ point, and nudge-whom (or `N/A`), all four generic roles bound or marked
 
 ## Phase 8: Judgment, Boundaries, and Voice
 
+Long interview. Short uses questions 4 and 5 of the Short Interview
+Question Set. Extra decision rules, glossary, and collaboration stay
+deferred unless the person offers them.
+
 - Decision rules: "When [situation] comes up, what do you do?" Ask for at least
   five for each Core domain. Mark Rule or Heuristic.
 - Authority: "What can you decide alone? What needs approval?"
@@ -385,6 +485,10 @@ point, and nudge-whom (or `N/A`), all four generic roles bound or marked
 - Collaboration: "Who do you work with most, and what do you need from them?"
 
 ## Phase 9: Validation and Playback
+
+Long interview. Short uses question 7 of the Short Interview Question Set:
+one playback of the whole picture, then corrections, Restricted, Hidden,
+and access.
 
 1. The agent plays back each section in plain language, one at a time:
    domains, tasks, outcomes and measures, value, gate roles, rules.
@@ -447,8 +551,10 @@ person's file. The interview never writes the file.
 
 Produce an updated `skills.md` after each question cluster:
 
-- the end of each phase
-- the end of each Core task in Phase 4
+- in a long interview, the end of each phase
+- in a long interview, the end of each Core task in Phase 4
+- in a short interview, after the opening step and purpose, after
+  questions 2, 4, and 6, and after the quick review
 
 Also produce it immediately when the person says stop, pause, or save and
 exit, or otherwise signals they are leaving, even in the middle of a cluster.
@@ -497,7 +603,7 @@ responsibilities, or workload document, and interview notes.
 
 The download filename is `skills-[wai_version]-[YYYY-MM-DD].md`, using the
 framework version and the date stamp with no brackets. Example:
-`skills-0.1.4-2026-12-09.md`. At completion the Word copy is
+`skills-0.1.5-2026-12-09.md`. At completion the Word copy is
 `skills-[wai_version]-[YYYY-MM-DD].docx`.
 
 The agent does one of these, and says which:
@@ -621,7 +727,7 @@ Resolve it in this order:
    source it used.
 
 This repository currently has no release tag. The source in that case is
-`VERSION`, which reads `0.1.4`.
+`VERSION`, which reads `0.1.5`.
 
 Each merged pull request increments that number before merge. Increment the
 patch number unless the pull request adds a required `skills.md` section
@@ -680,9 +786,11 @@ Stop or pause the interview when:
 - The person begins to share credentials, secrets, or personal data about
   others. Stop the thread, do not record it, and remind them of the privacy
   rules.
-- Elapsed time passes about 40 minutes in a short interview, or about 90
-  minutes in a long interview. Offer to split, and produce the partial
-  `skills.md` as a download they must save locally before stopping.
+- Elapsed time passes about 10 minutes in a short interview with a duty
+  statement or workload document, about 20 minutes in a short interview
+  without those documents, or about 90 minutes in a long interview. Offer
+  to split, and produce the partial `skills.md` as a download they must
+  save locally before stopping.
 
 When the person pauses, says save and exit, or leaves, produce the partial
 `skills.md` immediately as a download they must save locally, then stop
@@ -741,14 +849,15 @@ block carries only the phase left off, the framework version, and the date.
 
 | Failure | Prevention |
 | --- | --- |
-| Stacked questions | One question at a time after the opening step. The opening step asks its two optional questions together. |
-| Job-description answers | Ask for the last instance. |
-| Missing hidden tasks | Use the two-week walkthrough and "no one knows" prompts. |
+| Stacked questions | One question at a time after the opening step. The opening step asks its two optional questions together. A short question may combine closely related fields. |
+| Job-description answers | Ask for the last instance. In a short interview with a duty statement, confirm the pre-fill and ask what the document misses. |
+| Missing hidden tasks | Use the two-week walkthrough and "no one knows" prompts. In a short interview, include "no one knows" in the duties confirmation. |
+| Re-asking a provided duty statement or workload document | Pre-fill role, tasks, and time shares, then ask the person to confirm or correct. |
 | Unmeasurable success | Use the measurement ladder. |
 | Interviewer leading | Ask open questions; offer options only after the person answers. |
 | Overlong file | Keep tasks to the person's real work; shorten cards for minor tasks. |
 | Agent adopting too much authority | Assign assist levels and write the must-not list. |
-| Restating a duty statement or a roles, responsibilities, or workload document as the job | Ask what they actually did. Where the document and the person differ, record the person's account and label document text `Observed` until they affirm it. |
+| Restating a duty statement or a roles, responsibilities, or workload document as the job | Pre-fill from the document, then confirm. Where the document and the person differ, record the person's account and label document text `Observed` until they affirm it. |
 | Progress lost on pause | Offer the versioned `skills.md` as a download after each question cluster and immediately on pause or save and exit. The person saves it locally. Do not write it. |
 
 ## Related Documents

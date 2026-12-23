@@ -15,12 +15,12 @@ access_person: Yes
 access_unit_aib: Yes
 access_role_lead: No
 confidence: Medium
-wai_version: 0.1.4
+wai_version: 0.1.5
 interview_length: long
 ---
 
 Resume point. This is a WAI skills.md draft.
-Framework version: 0.1.4. Last updated: 2026-12-09.
+Framework version: 0.1.5. Last updated: 2026-12-09.
 Interview left off at: complete.
 Continue this interview from that point. Do not begin a new interview.
 
@@ -41,6 +41,8 @@ show that convention. -->
 - Reports to (role): [ROLE-LEAD], Privacy Program Manager
 - Audiences served: business-system owners, the legal team, the security team,
   and [ROLE-APPROVER] (the executive who signs privacy policy)
+- Writing audience: both. Day-to-day notes go to system owners; findings and
+  policy drafts go to management.
 - In my own words: "I help teams find out whether the data they want to use is
   allowed to be used, and I make the rules for it readable. Most of my week is
   reviewing new projects for privacy impact and drafting or updating the
@@ -323,7 +325,7 @@ indicators: findings after launch, audit results.
 - Interviewer: WAI interviewer agent (fictional example)
 - Interview sessions: 2026-12-06 (one session)
 - Interview length: long
-- Framework version: 0.1.4
+- Framework version: 0.1.5
 - Date stamp: 2026-12-09
 - Duty statement: not provided
 - Roles, responsibilities, or workload document: not provided
