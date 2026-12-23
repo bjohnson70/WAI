@@ -15,12 +15,12 @@ access_person: Yes
 access_unit_aib: No
 access_role_lead: No
 confidence: Medium
-wai_version: 0.1.4
+wai_version: 0.1.5
 interview_length: short
 ---
 
 Sample only. This file is a fictional short-version WAI skills.md, not a live resume point.
-Framework version: 0.1.4. Last updated: 2026-12-09.
+Framework version: 0.1.5. Last updated: 2026-12-09.
 Interview left off at: complete.
 When a real draft includes this block, continue from the stated point. Do not begin a new interview. Do not continue this sample as someone's interview.
 
@@ -28,9 +28,12 @@ When a real draft includes this block, continue from the stated point. Do not be
 are invented to show a completed short interview. This file is a public
 placeholder example. It is not a real person's skills.md.
 
-Short interview: three Core tasks have short cards. Other card fields that
-the short question set does not ask say "Not provided". Sections the short
-set skips say the same. T-06 is Hidden. -->
+Short interview: seven questions after the opening step. A fictional work
+plan was used to pre-fill tasks and time shares; the coordinator confirmed
+or corrected them. Three Core tasks have short cards. Other card fields
+that the short question set does not ask say "Not provided". Sections the
+short set skips say the same. T-06 is Hidden. Continue can expand the
+deferred sections later. -->
 
 # Skills: Training Coordinator (SAMPLE)
 
@@ -40,6 +43,7 @@ set skips say the same. T-06 is Hidden. -->
 - Unit: [TRAINING-UNIT]
 - Reports to (role): [ROLE-LEAD], Training Program Manager
 - Audiences served: learners, instructors, [ROLE-LEAD]
+- Writing audience: both. Session notes go to instructors; status notes go to [ROLE-LEAD].
 - In my own words: "I put people in the right room with the right materials and then run the session. Most weeks that is scheduling, rostering, and teaching from the approved deck." (Confirmed)
 
 ## 2. Work Domains
@@ -50,7 +54,7 @@ set skips say the same. T-06 is Hidden. -->
 | Session scheduling | Book rooms, build rosters, confirm instructors | ~30% | Core |
 | Materials upkeep | Keep slide decks and handouts on the current approved version | ~20% | Supporting |
 
-Time shares are the coordinator's figures. A roles, responsibilities, or workload document (a work plan) was used as grounding; the plan's percentages were adjusted in the interview. The raw document is not in this file. The coordinator keeps their own copy locally. (Confirmed)
+Time shares are the coordinator's figures. A roles, responsibilities, or workload document (a work plan) was used as grounding; the interviewer pre-filled the plan's tasks and percentages, and the coordinator adjusted them. The raw document is not in this file. The coordinator keeps their own copy locally. (Confirmed)
 
 ## 3. Task Inventory
 
@@ -202,10 +206,9 @@ The comment window was mentioned in the interview, so the nudge point is the def
 | Situation | Action | Reason | Type |
 | --- | --- | --- | --- |
 | When the roster is under the session minimum | I postpone the session | A thin session still uses the room | Rule |
-| When two sessions need the same room | I keep the one with external learners and move the other | External dates are harder to reset | Rule |
 | When the deck in the room is not the approved file | I teach from the approved deck and flag the gap | A local edit is not the course | Heuristic |
 
-Three rules for the top Core domain, as in a short interview. (Confirmed)
+Rules the coordinator volunteered in the short interview. Extra rules: Not provided. Short interview; not asked. (Confirmed)
 
 ## 8. Escalation and Authority Boundaries
 
@@ -219,11 +222,11 @@ Three rules for the top Core domain, as in a short interview. (Confirmed)
 
 | Tool / source | Used for | Access | Authoritative for |
 | --- | --- | --- | --- |
-| [SYSTEM-ROOMS] | Room booking | Write | Whether a room is free |
-| [SYSTEM-ROSTER] | Rosters and attendance | Write | Who is enrolled |
+| [SYSTEM-ROOMS] | Room booking dashboard | Write | Whether a room is free |
+| [SYSTEM-ROSTER] | Rosters, attendance, and the monthly scheduling report | Write | Who is enrolled |
 | Approved deck library | The deck taught in the room | Read | Current course content |
 
-These names were given as the source of the measures in Section 4. Further tool detail: Not provided. Short interview; not asked. (Observed)
+Access-level detail beyond what the coordinator named: Not provided. Short interview; not asked. (Confirmed)
 
 ## 10. Quality Bar
 
@@ -233,11 +236,15 @@ These names were given as the source of the measures in Section 4. Further tool 
 
 ## 11. Voice and Working Style
 
-Not provided. Short interview; not asked.
+- Tone and formality: plain and brief with instructors; a bit more formal with [ROLE-LEAD].
+- Length and format preferences: short status notes; a numbered list when a session needs a decision.
+- Dislikes: Not provided. Short interview; not asked.
+- Glossary: Not provided. Short interview; not asked.
+- Updates: prefers a same-day note when a room or roster changes.
 
 ## 12. Collaboration Map
 
-Not provided. Short interview; not asked.
+Not provided. Short interview; not asked. Continue can expand this section later.
 
 ## 13. Agent Operating Rules
 
@@ -257,21 +264,22 @@ Not provided. Short interview; not asked.
 | Gap | Owner | Due |
 | --- | --- | --- |
 | No formal measure for materials upkeep | [ROLE-LEAD] | 2027-03-01 |
+| Collaboration map deferred from the short interview | [PERSON-REF] | Continue later if wanted |
 
 ## 15. Provenance and Review History
 
 - Interviewer: WAI interviewer agent (fictional sample)
 - Interview sessions: 2026-12-09 (one short session)
 - Interview length: short
-- Framework version: 0.1.4
+- Framework version: 0.1.5
 - Date stamp: 2026-12-09
 - Duty statement: not provided
-- Roles, responsibilities, or workload document: provided (a fictional work plan). Used as grounding for tasks and time shares. Percentages the coordinator corrected are the ones in Section 2. Raw document not copied into this file. The coordinator keeps their own copy locally. Plan figures were Observed until the coordinator confirmed the corrected shares.
+- Roles, responsibilities, or workload document: provided (a fictional work plan). Used as grounding. The interviewer pre-filled tasks and time shares; the coordinator confirmed or corrected them. Raw document not copied into this file. The coordinator keeps their own copy locally. Plan figures were Observed until the coordinator confirmed the corrected shares.
 - Local copy: the person downloads this file and saves it on their own machine. This sample is a public placeholder, not a stored interview.
 - Access: person Yes; unit AIB No; [ROLE-LEAD] No
 - Discarding the file: the person deletes their local copy. If they shared an AIB-shareable extract, they ask for that copy to be deleted.
 - Person reviewed each section: Partial (illustrative sample)
-- Confidence by section: Medium. Sections 11 and 12 were not asked.
+- Confidence by section: Medium. Section 12 and some deeper card fields were not asked.
 
 | Version | Date | Change | Approved by |
 | --- | --- | --- | --- |

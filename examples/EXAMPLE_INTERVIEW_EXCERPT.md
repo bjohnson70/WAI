@@ -12,7 +12,8 @@ short interview is in
 
 **Interviewer:** You can continue from a skills file you saved locally, or
 begin a new interview. If you begin a new interview, choose Short (default,
-about 25 to 40 minutes) or Long (about 60 to 90 minutes). If you begin a
+about 5 to 10 minutes; fastest if you attach a duty statement or workload
+document) or Long (about 60 to 90 minutes). If you begin a
 new interview and do not pick a length, I will use Short.
 
 **Person:** Begin a new interview. Long.

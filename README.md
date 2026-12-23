@@ -16,8 +16,8 @@ confirm the chosen length briefly, lock in `short` or `long`, and do not
 re-ask. Then offer Continue or Begin a new interview unless they already
 chose. If they do not specify a length, the very first response offers:
 Continue from an attached locally saved skills file, or Begin a new
-interview — Short (default, about 25 to 40 minutes) or Long (about 60 to
-90 minutes). Short and Long apply only to the Begin / New path. Recognize
+interview — Short (default, about 5 to 10 minutes; fastest if you attach
+a duty statement or workload document) or Long (about 60 to 90 minutes). Short and Long apply only to the Begin / New path. Recognize
 `begin`, `new`, and `new interview` as beginning a new interview, and still
 treat `start over` as Begin / New if someone types it. If they answer
 `short` or `long`, proceed directly into the opening step. If they begin a
@@ -132,8 +132,8 @@ commit it is pinned to, is
 
 ## Project Status
 
-Framework version 0.1.4, recorded in [VERSION](VERSION). The repository has
-no release tag yet, so generated `skills.md` files stamp `0.1.4` from that
+Framework version 0.1.5, recorded in [VERSION](VERSION). The repository has
+no release tag yet, so generated `skills.md` files stamp `0.1.5` from that
 file. When a tag exists, the latest semver tag on `main` is the stamp, and
 `VERSION` is the fallback. Controlled documents stay in Draft status at
 document version 0.1. A git tag is created only after the content is reviewed
@@ -157,8 +157,9 @@ and merged, at the version in `VERSION`. Do not tag from an unmerged branch.
    `long interview`, the agent confirms that length and does not re-ask.
    Then it offers Continue or Begin a new interview unless they already
    chose. Otherwise the first response offers: Continue from a skills file
-   saved locally, or Begin a new interview — Short (default, about 25 to 40
-   minutes) or Long (about 60 to 90 minutes). Short and Long apply only to
+   saved locally, or Begin a new interview — Short (default, about 5 to 10
+   minutes; fastest if you attach a duty statement or workload document)
+   or Long (about 60 to 90 minutes). Short and Long apply only to
    the Begin / New path. If they answer `short` or `long`, the agent
    proceeds directly into the opening step. If they begin a new interview
    without picking a length, the interview is Short. The agent does not
@@ -169,16 +170,23 @@ and merged, at the version in `VERSION`. Do not tag from an unmerged branch.
    the person has a duty statement, and whether they have a roles,
    responsibilities, or workload document. A work plan with tasks and
    percentage allocations is one example of that document. Either may be
-   skipped. The interview still records the work they actually do.
+   skipped. If either document is provided, the agent pre-fills role,
+   tasks, and time shares and asks the person to confirm or correct. The
+   interview still records the work they actually do.
 4. The agent then describes what the skills file does. It produces a personal
    skills file so future AI conversations understand who the person is and
    their role. It helps the AI know whether they are writing to subordinates
    or to management, which affects tone and audience, and which metrics fit
    dashboards they might build. The agent does not ask for consent. It offers
    the [short-version sample](examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md). The
-   person can decline. Length is already settled on the first turn. Short
-   means fewer questions, about 25 to 40 minutes, aimed at the highest-value
-   signal. Long is the full interview, about 60 to 90 minutes, and may be
+   person can decline in a long interview. In a short interview the agent
+   mentions the sample in the purpose message and does not wait on it.
+   Length is already settled on the first turn. Short means seven
+   high-signal questions, about 5 to 10 minutes when a duty statement or
+   workload document is provided, and closer to 15 to 20 minutes without
+   those documents. If those documents are provided, the agent pre-fills
+   role, tasks, and time shares and asks the person to confirm or correct.
+   Long is the full interview, about 60 to 90 minutes, and may be
    split across sessions. The agent does not ask short versus long again.
    The interview runs under [ORGANIZATION]'s employment and privacy rules,
    and must not be used for performance evaluation, pay, ranking, or
@@ -211,11 +219,11 @@ and merged, at the version in `VERSION`. Do not tag from an unmerged branch.
    are not run as part of preparing this content:
 
 ```text
-git tag -a v0.1.4 -m "WAI v0.1.4: skills.md interview standard"
-git push origin v0.1.4
+git tag -a v0.1.5 -m "WAI v0.1.5: skills.md interview standard"
+git push origin v0.1.5
 ```
 
-Optional, on GitHub: open Releases, select tag `v0.1.4`, add short notes, and
+Optional, on GitHub: open Releases, select tag `v0.1.5`, add short notes, and
 publish the release. Do not publish that release as part of preparing this
 content.
 
@@ -235,15 +243,19 @@ long interview, confirm that length and do not ask short versus long
 again. Then offer Continue or Begin a new interview unless I already
 chose. If I do not specify a length, your first response should offer:
 Continue from a saved skills file, or Begin a new interview — Short
-(default, about 25 to 40 minutes) or Long (about 60 to 90 minutes). Short
+(default, about 5 to 10 minutes; fastest if you attach a duty statement
+or workload document) or Long (about 60 to 90 minutes). Short
 and Long apply only when I begin a new interview. If I answer short or
 long, go straight into the opening step. If I begin a new interview
 without picking a length, use Short. If I begin a new interview, the first
 step asks two optional questions together: whether I have a duty
 statement, and whether I have a roles, responsibilities, or workload
 document (a work plan with tasks and percentage allocations is one
-example). Then tell me what the skills file does, offer the short sample,
-and go straight into the interview. Do not ask short versus long later.
+example). Then tell me what the skills file does. In a long interview,
+offer the short sample. In a short interview, ask seven questions after
+the opening step. If I provided a duty statement or workload document,
+pre-fill role, tasks, and time shares and ask me to confirm or correct.
+Do not ask short versus long later.
 Interview me one question at a time after that. After each question
 cluster, and if I pause or say save and exit, give me a versioned skills
 file to download and save on my own machine. Do not write it to a
@@ -272,8 +284,8 @@ discipline, branch naming, and verification, reference
 rather than duplicating it here.
 
 Each merged pull request increments the framework version in
-[VERSION](VERSION) before it merges. Increment the patch number (`0.1.4` to
-`0.1.5`) unless that pull request adds a required `skills.md` section (minor,
+[VERSION](VERSION) before it merges. Increment the patch number (`0.1.5` to
+`0.1.6`) unless that pull request adds a required `skills.md` section (minor,
 `0.2.0`) or the standard is approved as a baseline (major, `1.0.0`). In that
 same pull request, update the version named in this README, in
 [guides/AGENT_INTERVIEWER_PROMPT.md](guides/AGENT_INTERVIEWER_PROMPT.md), and
