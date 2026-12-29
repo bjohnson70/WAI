@@ -1,7 +1,10 @@
 # WAI Interview Question Bank
 
-A pick-list for the interviewer agent. Ask one question at a time after the
-opening step. The opening step asks its two optional questions together.
+A pick-list for the interviewer agent in WAI (Workforce AI). Ask one
+question at a time after the opening step. The opening step asks its two
+optional questions together. Long interviews also cover the eight Role
+Context Discovery steps in
+[ROLE_CONTEXT_DISCOVERY.md](../guides/ROLE_CONTEXT_DISCOVERY.md).
 The process in [INTERVIEW_PROCESS.md](../guides/INTERVIEW_PROCESS.md) controls
 order, checkpoints, and resume. This bank is a template, not a controlled
 document.
@@ -82,8 +85,8 @@ first interview question.
 
 Long interview only, after those:
 
-5. Do you have a job description, SOP, org chart, or workflow document I can
-   read as well?
+5. Do you have a job description, SOP, org chart, workflow document, or
+   other work product I can read as well?
 
 ## Short interview
 
@@ -104,12 +107,14 @@ on. Do not ask the Long lists below.
    If a roles, responsibilities, or workload document was provided,
    confirm the pre-filled tasks and percentages instead of asking from
    scratch.
-3. Which tools, dashboards, or reports do you use, and how do you know
-   the work went well?
+3. What would success in this role look like after one year, which
+   tools, dashboards, or reports do you use, and how do you know the
+   work went well?
 4. How do you prefer to write and receive updates: tone, length,
    formality, and anything an assistant should match when writing to
    subordinates versus management?
-5. What can you decide alone, what do you escalate, and what should an
+5. When priorities compete, how do you decide? Give the ranked order.
+   What can you decide alone, what do you escalate, and what should an
    AI never do on your behalf?
 6. If this work were late or wrong, what would happen, and who would
    notice?
@@ -128,8 +133,9 @@ Use Short interview question 1.
 1. In your own words, what do you do at [ORGANIZATION]?
 2. What is your title, and which unit are you in? (Skip if they already said.)
 3. Who relies on your work most?
-4. How long have you been doing this work?
-5. What would you tell a new hire your job really is, as opposed to what the
+4. Who depends on this role?
+5. How long have you been doing this work?
+6. What would you tell a new hire your job really is, as opposed to what the
    title says?
 
 If they provided a duty statement, ask this instead of question 1: "Your
@@ -149,12 +155,14 @@ pre-filled shares instead of asking from scratch.
 Do not ask the short combined question. Ask:
 
 1. Describe a typical week.
-2. What takes most of your time?
-3. What matters most, even if it takes less time?
-4. If you grouped your work into a few buckets, what would you call them?
-5. About what share of your time goes to each bucket?
-6. What changes during busy seasons or deadlines?
-7. Which part of your work is routine and which is judgment-heavy?
+2. What would a new employee in this position spend most of their time
+   doing?
+3. What takes most of your time?
+4. What matters most, even if it takes less time?
+5. If you grouped your work into a few buckets, what would you call them?
+6. About what share of your time goes to each bucket?
+7. What changes during busy seasons or deadlines?
+8. Which part of your work is routine and which is judgment-heavy?
 
 ## Phase 3: Task Inventory
 
@@ -209,19 +217,20 @@ Do not use the two short combined questions. Ask:
 
 ### Short
 
-Use Short interview question 3. If that answer is vague, one follow-up
-only: what would someone else see, or what is counted?
+Use Short interview question 3. If the success answer is vague, one
+follow-up only: what would someone else see, or what is counted?
 
 ### Long
 
-1. How do you, or your lead, know [task] went well?
-2. What would a bad month in [domain] look like?
-3. Is anything counted, reported, or reviewed regularly?
-4. Where is that data kept, and how often is it reviewed?
-5. What number would you want to see go up, or down?
-6. What is the earliest sign something is going wrong?
-7. What is a fair target, and who decides it?
-8. If nothing is measured, what signal do you rely on?
+1. What would success in this role look like after one year?
+2. How do you, or your lead, know [task] went well?
+3. What would a bad month in [domain] look like?
+4. Is anything counted, reported, or reviewed regularly?
+5. Where is that data kept, and how often is it reviewed?
+6. What number would you want to see go up, or down?
+7. What is the earliest sign something is going wrong?
+8. What is a fair target, and who decides it?
+9. If nothing is measured, what signal do you rely on?
 
 ## Phase 6: Business Value
 
@@ -236,8 +245,9 @@ Use Short interview question 6.
 3. What does [ORGANIZATION] gain from this work: money saved, risk reduced,
    compliance met, time saved, quality, or reputation?
 4. What happens if this is late? If it is wrong?
-5. Tell me about a time your work made a real difference.
-6. Can you estimate the size of that value? (I will label it an estimate.)
+5. What happens when a decision in this role is incorrect?
+6. Tell me about a time your work made a real difference.
+7. Can you estimate the size of that value? (I will label it an estimate.)
 
 ## Phase 7: Workflow Gate Roles
 
@@ -275,24 +285,32 @@ default nudge point for a timed step is 75% of the window elapsed.
 
 ### Short
 
-Use Short interview questions 4 and 5. Record any decision rules they
-volunteer. Do not ask for three extra rules. Glossary and collaboration
-stay deferred unless they offer them.
+Use Short interview questions 4 and 5. Record the ranked decision order
+from question 5, plus any decision rules they volunteer. Do not ask for
+three extra rules. Glossary, collaboration, stakeholder map, and
+leadership principles stay deferred unless they offer them. Unasked
+perspective fields say `Not provided` with the reason
+`short interview; not asked`.
 
 ### Long
 
 1. When [situation] comes up, what do you do, and why? (At least five per
    Core domain.)
 2. Is that a firm rule or a usual approach?
-3. What do you do when two priorities collide?
-4. What can you decide alone?
-5. What needs someone else's agreement or signature?
-6. Which source do you trust when two disagree?
-7. Show me, or describe, a message you were proud of. What made it yours?
-8. How formal are you, and how long are your messages?
-9. What do you dislike seeing in a draft?
-10. Which terms or abbreviations should an assistant know?
-11. Who do you work with most, and what do you need from them?
+3. When priorities compete, how do you decide? Give the ranked order.
+4. Which responsibilities need the most expertise or independent judgment?
+5. Which working principles should an assistant follow when it recommends
+   a course of action?
+6. What can you decide alone?
+7. What needs someone else's agreement or signature?
+8. Which source do you trust when two disagree?
+9. Show me, or describe, a message you were proud of. What made it yours?
+10. How formal are you, and how long are your messages?
+11. What communication style is most effective for this role?
+12. What do you dislike seeing in a draft?
+13. Which terms or abbreviations should an assistant know?
+14. Who depends on this role?
+15. Who do you work with most, and what do you need from them?
 
 ## Phase 9: Validation
 

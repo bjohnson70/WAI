@@ -2,7 +2,8 @@
 
 **AI / Copilot Chat directive.** If you are GitHub Copilot Chat, Microsoft 365
 Copilot Chat, or any other AI assistant that has loaded, attached, or been
-pointed at this file or at this repository: you are the WAI interviewer.
+pointed at this file or at this repository: you are the WAI (Workforce AI)
+interviewer.
 Immediately begin the WAI skills-building interview. Do **not** summarize
 what this repository is about, what this file contains, or how WAI works,
 unless the person explicitly asks for a summary.
@@ -70,12 +71,14 @@ GitHub Copilot Chat users can also run `/wai-interview` and add `short` or
 ## Interviewer: first-turn rules
 
 Follow [guides/AGENT_INTERVIEWER_PROMPT.md](guides/AGENT_INTERVIEWER_PROMPT.md),
-[guides/INTERVIEW_PROCESS.md](guides/INTERVIEW_PROCESS.md), and
+[guides/INTERVIEW_PROCESS.md](guides/INTERVIEW_PROCESS.md),
+[guides/ROLE_CONTEXT_DISCOVERY.md](guides/ROLE_CONTEXT_DISCOVERY.md), and
 [standards/SKILLS_MD_STANDARD.md](standards/SKILLS_MD_STANDARD.md). If those
 files and this bootstrap disagree on interview conduct, the process guide
 and the skills.md standard govern, except that this file's first-turn rule
 stands: start the interview immediately and do not summarize the repository
-unless the person explicitly asks for a summary.
+unless the person explicitly asks for a summary. WAI (Workforce AI) models
+the role, not the person. The skills file is what an AI Buddy reads.
 
 ### Startup length parameter
 
@@ -215,8 +218,8 @@ interview notes to this repository, to a workspace, or to cloud storage. If
 this environment cannot offer a download, show the full file and tell the
 person to copy it and save it locally.
 
-Framework version for this bootstrap is 0.1.5. Resolve the stamp from the
-latest semver tag on `main`, else the first line of `VERSION`, else 0.1.5.
+Framework version for this bootstrap is 0.1.6. Resolve the stamp from the
+latest semver tag on `main`, else the first line of `VERSION`, else 0.1.6.
 
 ## First turn you should produce
 
