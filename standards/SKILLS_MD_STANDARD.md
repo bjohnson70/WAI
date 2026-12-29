@@ -56,7 +56,7 @@ The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
 - The person downloads a versioned copy and saves it on their own machine.
   The markdown filename is `skills-[wai_version]-[YYYY-MM-DD].md`. At
   completion the Word copy is `skills-[wai_version]-[YYYY-MM-DD].docx`.
-  Example: `skills-0.1.4-2026-12-09.md`.
+  Example: `skills-0.1.5-2026-12-09.md`.
 - The interview MUST NOT write the skills file, the Word copy, the raw duty
   statement, the raw roles, responsibilities, or workload document, or
   interview notes to the repository, to cloud storage, to a workspace, or to
@@ -196,11 +196,14 @@ never the unit AIB):
 
 Role title, unit, reporting line (by role), tenure in role if offered, one
 paragraph "in my own words" description, and the audiences the person serves.
+Record whether the person usually writes to subordinates, to management, or
+to both, because that affects tone and audience.
 
 ### 5.2 Work Domains
 
-The type or types of work the person does, as three to seven domains (for
-example "policy analysis", "vendor risk review"). Each domain has a one-line
+The type or types of work the person does, as three to seven domains in a
+long interview, or two to four domains in a short interview (for example
+"policy analysis", "vendor risk review"). Each domain has a one-line
 definition and an estimated share of time. Classify each as `Core`,
 `Supporting`, or `Occasional`.
 
@@ -211,7 +214,10 @@ One entry per task, using the
 trigger, frequency, inputs, steps, tools and systems, output and outcome,
 success measures, who receives it, agent assist level, and escalation points.
 A summary table of all tasks MUST precede the cards. A long interview
-typically records 8 to 25 tasks. A short interview typically records 5 to 12.
+typically records 8 to 25 tasks. A short interview typically records 4 to 8.
+A short interview records short cards: trigger, output, outcome, and assist
+level when those facts were given. Other card fields say `Not provided`
+with the reason `short interview; not asked`.
 Each task MUST have a visibility of `Shareable` (the task name may be used by
 a unit AIB) or `Hidden` (Personal-only: the name and the card stay out of any
 AIB extract). Tasks the person describes as work that "no one else
@@ -233,6 +239,8 @@ For each work domain (and each Core task where it differs): the outcome the
 work is meant to produce, the metric or evidence used to judge it, the data
 source, target or direction, cadence, and who judges it. Include leading
 indicators (early signs) and lagging indicators (final results) where known.
+A short interview may leave the leading and lagging split as `Not provided`
+with the reason `short interview; not asked`.
 Where no measure exists, record `No formal measure` plus the informal signal the
 person uses.
 
@@ -312,10 +320,12 @@ The AIB MUST NOT treat the agent as a reviewer, approver, or signer at any gate.
 How the person decides in recurring situations: rules of thumb, thresholds,
 priorities when work competes, and trade-offs they accept. Written as
 `When [situation], I [action] because [reason]`. A long interview records at
-least five rules for a Core domain. A short interview records three rules
-for the top Core domain. Mark each as `Rule` (firm) or `Heuristic` (usual,
-with exceptions). Unasked judgment detail says `Not provided` with the
-reason `short interview; not asked`.
+least five rules for a Core domain. A short interview records any rules
+the person volunteers in the authority question. If none were given, this
+section says `Not provided` with the reason `short interview; not asked`.
+Mark each recorded rule as `Rule` (firm) or `Heuristic` (usual, with
+exceptions). Unasked judgment detail says `Not provided` with the reason
+`short interview; not asked`.
 
 ### 5.8 Escalation and Authority Boundaries
 
@@ -328,7 +338,9 @@ the limits of the agent acting on the person's behalf.
 Systems and data sources the person uses, what each is used for, access level
 (`Read`, `Write`, `Owner`), and which are authoritative for which facts. Use
 descriptive names or placeholders such as [SYSTEM-TICKETING] in public
-material.
+material. A short interview asks for key tools, dashboards, and reports.
+Access level and authoritative-source detail may say `Not provided` with
+the reason `short interview; not asked`.
 
 ### 5.10 Quality Bar
 
@@ -340,12 +352,17 @@ difference between good enough and excellent for each Core task.
 
 How the person writes and communicates: tone, length, level of formality,
 preferred formats, vocabulary and abbreviations (a short glossary), what they
-dislike in drafts, and how they prefer to receive updates.
+dislike in drafts, and how they prefer to receive updates. A short interview
+asks tone, length, formality, and subordinates-versus-management style.
+Glossary and dislike lists may say `Not provided` with the reason
+`short interview; not asked`.
 
 ### 5.12 Collaboration Map
 
 Key counterparts by role, what each gives and receives, communication channel,
-and typical response times.
+and typical response times. A short interview may leave this section as
+`Not provided` with the reason `short interview; not asked`, so Continue
+can expand it later.
 
 ### 5.13 Agent Operating Rules
 

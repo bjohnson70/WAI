@@ -2,8 +2,11 @@
 
 <!-- One card per task. Copy this block for each task in the skills.md Task
 Inventory. Mark any field the person could not answer as "Not provided".
-Visibility Hidden means the task name and this card are Personal-only and
-must not go into an AIB extract. Tasks "no one else knows" default to Hidden.
+A short interview may fill only trigger, output, outcome, and assist level
+when those facts were given; other fields say "Not provided" with the
+reason "short interview; not asked". Visibility Hidden means the task name
+and this card are Personal-only and must not go into an AIB extract. Tasks
+"no one else knows" default to Hidden.
 -->
 
 | Field | Value |

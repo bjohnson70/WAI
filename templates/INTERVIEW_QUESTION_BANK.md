@@ -7,11 +7,17 @@ order, checkpoints, and resume. This bank is a template, not a controlled
 document.
 
 Short is the default when the person does not choose. In a short interview,
-ask the Short questions only. In a long interview, ask the Long questions
-and skip a Short question that the Long list replaces with a fuller set.
-After each phase, and after each Phase 4 task, offer the partial `skills.md`
-as a download the person must save locally. On pause or save and exit, do
-that immediately. Do not write the file to a workspace, the repository, or
+ask only the seven questions under Short interview, after the opening
+step. About 5 to 10 minutes when a duty statement or workload document is
+provided; closer to 15 to 20 minutes without those documents. If a
+document was provided, pre-fill and confirm rather than re-asking from
+scratch. In a long interview, ask the Long questions and skip a Short
+question that the Long list replaces with a fuller set.
+After each long-interview phase, and after each Phase 4 task, offer the
+partial `skills.md` as a download the person must save locally. In a short
+interview, offer it after the opening and purpose, after questions 2, 4,
+and 6, and after the quick review. On pause or save and exit, do that
+immediately. Do not write the file to a workspace, the repository, or
 cloud storage.
 
 ## Phase 0: Preparation
@@ -23,7 +29,8 @@ the opening message includes one of those, confirm that length, lock it
 in, and do not re-ask. Then offer Continue or Begin a new interview unless
 they already chose. If it does not, the first response offers: Continue
 from a saved skills file, or Begin a new interview — Short (default, about
-25 to 40 minutes) or Long (about 60 to 90 minutes). Recognize `begin`,
+5 to 10 minutes; fastest if you attach a duty statement or workload
+document) or Long (about 60 to 90 minutes). Recognize `begin`,
 `new`, and `new interview` as beginning a new interview, and still treat
 `start over` as Begin / New if someone types it. If they answer `short` or
 `long`, proceed directly into the opening step. If they begin a new
@@ -50,7 +57,9 @@ We'll start with two optional questions. You can skip either one.
 
 ### After the opening step
 
-One question per message from here on. Ask in both lengths, in this order.
+One question per message from here on. If a duty statement or workload
+document was provided, pre-fill role, tasks, and time shares before the
+first interview question.
 
 1. Say this, and do not ask them to agree: "This interview produces a
    personal skills file so future AI conversations understand who you are
@@ -60,47 +69,80 @@ One question per message from here on. Ask in both lengths, in this order.
    is not used for performance evaluation, pay, ranking, or discipline. This
    interview runs under [ORGANIZATION]'s employment and privacy rules, and
    only in an approved AI environment."
-2. Before we continue, do you want to see a sample short skills.md? You can
-   look at it or download `examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md`. If not,
-   we will continue.
-3. Are we covering your whole role, or one part of it?
-4. Is there anything I should leave out entirely?
+2. Long interview only: Before we continue, do you want to see a sample
+   short skills.md? You can look at it or download
+   `examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md`. If not, we will continue.
+   In a short interview, mention the sample in the purpose message and do
+   not wait on it.
+3. Long interview only: Are we covering your whole role, or one part of it?
+   A short interview defaults to the whole role unless they already named
+   a part.
+4. Long interview only: Is there anything I should leave out entirely?
+   A short interview asks Restricted and Hidden items in the quick review.
 
 Long interview only, after those:
 
 5. Do you have a job description, SOP, org chart, or workflow document I can
    read as well?
 
+## Short interview
+
+After the opening step and the purpose message, ask only these seven
+questions, one at a time. One probe if an answer is too thin, then move
+on. Do not ask the Long lists below.
+
+1. In your own words, what do you do, what is your title and unit, who
+   relies on your work, and when you write, is it usually to subordinates,
+   to management, or both?
+   If a duty statement was provided, confirm the pre-fill instead: "From
+   your duty statement, I have [title, unit, and one sentence of the
+   role]. What do you actually do that this misses, what in it is not
+   your day-to-day work, who relies on the work, and when you write, is
+   it usually to subordinates, to management, or both?"
+2. What are the main things you actually do, which recurring workflow
+   passes work between people, and which steps are yours?
+   If a roles, responsibilities, or workload document was provided,
+   confirm the pre-filled tasks and percentages instead of asking from
+   scratch.
+3. Which tools, dashboards, or reports do you use, and how do you know
+   the work went well?
+4. How do you prefer to write and receive updates: tone, length,
+   formality, and anything an assistant should match when writing to
+   subordinates versus management?
+5. What can you decide alone, what do you escalate, and what should an
+   AI never do on your behalf?
+6. If this work were late or wrong, what would happen, and who would
+   notice?
+7. Here is the whole picture I heard. What did I get wrong, and what is
+   missing? Then: is anything here too sensitive to include, which tasks
+   should stay Hidden, and who may access this file besides you?
+
 ## Phase 1: Rapport and Role
 
 ### Short
 
-1. In your own words, what do you do at [ORGANIZATION]?
-2. What is your title, and which unit are you in? (Skip if they already said.)
-
-If they provided a duty statement, ask this instead of question 1: "Your
-duty statement says [one sentence]. What do you actually do that this
-misses, and what in it is not your day-to-day work?"
+Use Short interview question 1.
 
 ### Long
 
-Ask the Short questions, then:
-
+1. In your own words, what do you do at [ORGANIZATION]?
+2. What is your title, and which unit are you in? (Skip if they already said.)
 3. Who relies on your work most?
 4. How long have you been doing this work?
 5. What would you tell a new hire your job really is, as opposed to what the
    title says?
 
+If they provided a duty statement, ask this instead of question 1: "Your
+duty statement says [one sentence]. What do you actually do that this
+misses, and what in it is not your day-to-day work?"
+
 ## Phase 2: Work-Type Discovery
 
 ### Short
 
-1. If you grouped your work into a few buckets, what would you call them,
-   and about what share of your time goes to each?
-
-If a roles, responsibilities, or workload document lists percentages (a work
-plan is one example), ask which shares match the last month and which are
-off.
+Use Short interview question 2. If a roles, responsibilities, or workload
+document lists percentages (a work plan is one example), confirm the
+pre-filled shares instead of asking from scratch.
 
 ### Long
 
@@ -118,19 +160,17 @@ Do not ask the short combined question. Ask:
 
 ### Short
 
+Use Short interview question 2. Include "what do you do that no one else
+knows you do?" in that confirmation. Those tasks default to Hidden unless
+they say the task may be shareable.
+
+### Long
+
 1. What are the things you actually do in [domain], and how often? (Once per
    domain.)
 2. What do you do that no one else knows about? (These default to Hidden
    unless you say they may be shareable.)
 3. Is anything major missing from this list?
-
-If that document lists tasks, ask which of those they actually did recently,
-which percentages are off, and what is missing. Then ask question 2.
-
-### Long
-
-Ask the Short questions, and also:
-
 4. Walk me through the last two weeks, day by day.
 5. What makes you drop everything?
 6. What do you do daily, weekly, monthly, and only when something happens?
@@ -138,14 +178,13 @@ Ask the Short questions, and also:
 
 ## Phase 4: Per-Task Deep Dive
 
-Checkpoint after each Core task. Short covers 3 to 5 Core tasks. Long covers
-5 to 10.
+Long interview only. Checkpoint after each Core task. Long covers 5 to 10
+Core tasks. A short interview does not deep-dive each Core task.
 
 ### Short
 
-1. Walk me through the last time you did [task]: what started it, what you
-   produced, who received it, and how you knew it was good.
-2. What may an assistant draft, and what must stay with you?
+Not asked. Record short cards from the duties answer. Unasked card fields
+say `Not provided` with the reason `short interview; not asked`.
 
 ### Long
 
@@ -170,9 +209,8 @@ Do not use the two short combined questions. Ask:
 
 ### Short
 
-1. How do you know [domain] went well? (Once per Core domain.)
-2. If that answer is vague, one follow-up only: what would someone else see,
-   or what is counted?
+Use Short interview question 3. If that answer is vague, one follow-up
+only: what would someone else see, or what is counted?
 
 ### Long
 
@@ -189,7 +227,7 @@ Do not use the two short combined questions. Ask:
 
 ### Short
 
-1. If this were late or wrong, what would happen, and who would notice?
+Use Short interview question 6.
 
 ### Long
 
@@ -205,15 +243,9 @@ Do not use the two short combined questions. Ask:
 
 ### Short
 
-1. Which recurring workflow passes work between people, what are the steps,
-   and who does each?
-2. Which steps are yours, and who covers you?
-3. If an AI buddy in your unit were asked who does a step, what should it
-   answer?
-
-If they mention a deadline, ask the window. Otherwise record N/A and use no
-separate nudge question. The default nudge point for a timed step is 75% of
-the window elapsed.
+Use Short interview question 2. If they mention a deadline, record the
+window. Otherwise record N/A and use no separate nudge question. The
+default nudge point for a timed step is 75% of the window elapsed.
 
 ### Long
 
@@ -243,8 +275,9 @@ the window elapsed.
 
 ### Short
 
-1. Give me three situations where you know what to do, and why.
-2. What can you decide alone, and what do you escalate?
+Use Short interview questions 4 and 5. Record any decision rules they
+volunteer. Do not ask for three extra rules. Glossary and collaboration
+stay deferred unless they offer them.
 
 ### Long
 
@@ -265,11 +298,8 @@ the window elapsed.
 
 ### Short
 
-1. Here is the whole picture I heard. What did I get wrong, and what is
-   missing?
-2. What should an AI never do on your behalf?
-3. Is anything here too sensitive to include, which tasks should stay
-   Hidden, and who may access this file besides you?
+Use Short interview question 7. The must-not list was already asked in
+question 5; confirm it in the playback if needed.
 
 ### Long
 
@@ -295,7 +325,7 @@ Apply the four evidence labels in both lengths.
 ## Measurement Prompts
 
 Use the whole ladder in a long interview. In a short interview, use one
-step only, and only when the success answer was vague.
+step only, and only when the success answer in question 3 was vague.
 
 - "Fast compared with what?"
 - "How would someone else see that?"

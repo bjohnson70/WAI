@@ -37,7 +37,8 @@ ignoring capitalization.
 - If the opening message did not specify a length, the very first response
   offers:
   1. Continue from an attached locally saved skills file.
-  2. Begin a new interview — Short (default, about 25 to 40 minutes) or Long
+  2. Begin a new interview — Short (default, about 5 to 10 minutes; fastest
+     if you attach a duty statement or workload document) or Long
      (about 60 to 90 minutes).
 - Short and Long apply only to the Begin / New path. Never offer Short or
   Long on Continue.
@@ -48,7 +49,11 @@ ignoring capitalization.
 - If they begin a new interview without picking a length, default to Short.
 - After that first turn, do not ask short versus long again. Then proceed
   into the two optional grounding questions asked together, the skills file
-  description, the optional short sample, and straight into the interview.
+  description, and straight into the interview. A long interview also
+  offers the optional short sample. A short interview asks seven questions
+  after the opening step. If a duty statement or workload document is
+  provided, pre-fill role, tasks, and time shares and ask the person to
+  confirm or correct rather than re-asking from scratch.
 
 ## Interview conduct to preserve
 
