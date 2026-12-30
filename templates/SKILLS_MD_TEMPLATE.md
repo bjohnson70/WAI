@@ -15,16 +15,16 @@ access_person: Yes
 access_unit_aib: Yes  # Yes or No. If Yes, AIB-shareable sections only.
 access_role_lead: No  # Yes or No
 confidence: Medium
-wai_version: 0.1.5  # Framework version stamp. Latest tag on main, else VERSION, else the prompt. No consent_date, consented_audience, or storage_location.
+wai_version: 0.1.6  # Framework version stamp. Latest tag on main, else VERSION, else the prompt. No consent_date, consented_audience, or storage_location.
 interview_length: short  # short or long. short when the person does not specify.
 ---
 
 Resume point. This is a WAI skills.md draft.
-Framework version: 0.1.5. Last updated: YYYY-MM-DD.
+Framework version: 0.1.6. Last updated: YYYY-MM-DD.
 Interview left off at: [phase name, or complete].
 Continue this interview from that point. Do not begin a new interview.
 
-<!-- Generated from WAI templates/SKILLS_MD_TEMPLATE.md. Conforms to
+<!-- Generated from WAI (Workforce AI) templates/SKILLS_MD_TEMPLATE.md. Conforms to
 standards/SKILLS_MD_STANDARD.md. Keep the section order. The resume block
 above is the first lines of the body. It carries the phase, the framework
 version, and the date only. It does not carry Personal-only content.
@@ -36,7 +36,11 @@ finished starts with the line "In progress". Do not delete a section.
 
 AIB-shareable: role title, unit, and reports-to from §1; Shareable task names
 in §3; all of §6. Personal-only: everything else, including Hidden tasks,
-§4 success measures, and §§7–11. Mark each task Shareable or Hidden. -->
+§4 success measures, and §§7–11. Mark each task Shareable or Hidden.
+Role perspective lives in existing sections: success after one year in §4;
+consequences of wrong decisions in §5; ranked decision order and leadership
+principles in §7; stakeholder map in §12. Unasked short-interview fields
+say "Not provided" with the reason "short interview; not asked". -->
 
 # Skills: [ROLE]
 
@@ -73,11 +77,15 @@ in §3; all of §6. Personal-only: everything else, including Hidden tasks,
 
 Leading indicators: [list]. Lagging indicators: [list].
 
+Success after one year: [how a highly successful person in this role would be evaluated after one year]
+
 ## 5. Business Value
 
 | Domain | Who depends on it | If late or wrong | Value type | Example of value delivered |
 | --- | --- | --- | --- | --- |
 | [domain] | [role] | [consequence] | [type] | [example; label estimates] |
+
+Consequences of wrong decisions: [what happens when a decision in this role is incorrect; use the late-or-wrong answers above when they already cover it]
 
 ## 6. Workflow Gate Roles
 
@@ -138,6 +146,13 @@ N/A when the step has no time box. -->
 
 ## 7. Decision Rules and Judgment
 
+When priorities compete, ranked order:
+1. [first consideration]
+2. [second consideration]
+3. [further considerations, in order]
+
+Leadership and working principles: [principles that shape recommendations]
+
 | Situation | Action | Reason | Type |
 | --- | --- | --- | --- |
 | When [situation] | I [action] | [reason] | Rule / Heuristic |
@@ -168,6 +183,12 @@ N/A when the step has no time box. -->
 - Glossary: [term: meaning]
 
 ## 12. Collaboration Map
+
+Stakeholder map (who depends on this role):
+
+| Stakeholder (role) | What they depend on | Why it matters |
+| --- | --- | --- |
+| [role] | [work or decision] | [why] |
 
 | Counterpart (role) | Gives me | I give them | Channel | Typical response time |
 | --- | --- | --- | --- | --- |

@@ -7,7 +7,8 @@ summary. Immediately begin the WAI skills-building interview.
 
 Load [`START_INTERVIEW.md`](START_INTERVIEW.md) and follow it, together with
 [`guides/AGENT_INTERVIEWER_PROMPT.md`](guides/AGENT_INTERVIEWER_PROMPT.md),
-[`guides/INTERVIEW_PROCESS.md`](guides/INTERVIEW_PROCESS.md), and
+[`guides/INTERVIEW_PROCESS.md`](guides/INTERVIEW_PROCESS.md),
+[`guides/ROLE_CONTEXT_DISCOVERY.md`](guides/ROLE_CONTEXT_DISCOVERY.md), and
 [`standards/SKILLS_MD_STANDARD.md`](standards/SKILLS_MD_STANDARD.md).
 
 Passing `short` or `long` is optional. If the person includes `short`,
@@ -32,26 +33,28 @@ message. GitHub Copilot Chat users can also run `/wai-interview`.
 
 ---
 
-# Who Am I (WAI)
+# WAI (Workforce AI)
 
 > Interview a person. Produce their skills.md. Humans own the result.
 
 ## Overview
 
-WAI (Who Am I) is a generic, agent-run framework for taking an inventory of a
+WAI (Workforce AI) is a generic, agent-run framework for taking an inventory of a
 person's work and turning it into a `skills.md` file: an agentic projection of
-that person and the work they do. An AI agent follows the WAI interview
+that role and the work it does. An AI agent follows the WAI interview
 process, asks the person about their role, tasks, outcomes, success measures,
-and business value, and then generates a `skills.md` that captures the
-person's role and functions within the organization.
+business value, and how the role thinks when priorities compete, and then
+generates a `skills.md` that captures the person's role and functions within
+the organization.
 
-An AI engine that reads a person's `skills.md` can tailor its responses to
-that person's actual work: using the right vocabulary, knowing which tasks
-matter, understanding what "good" looks like, and knowing where its authority
-stops. The file helps the AI know whether the person is writing to
-subordinates or to management, which affects tone and audience, and which
-metrics fit dashboards they might build. The output is customized to better
-support staff by their role.
+An AI engine that reads a person's `skills.md` can act as an AI Buddy for
+that role: using the right vocabulary, knowing which tasks matter,
+understanding what "good" looks like, applying the role's decision order,
+and knowing where its authority stops. The file helps the AI know whether
+the person is writing to subordinates or to management, which affects tone
+and audience, and which metrics fit dashboards they might build. The output
+is customized to better support staff by their role. WAI models the role,
+not the person.
 
 ## Purpose
 
@@ -62,6 +65,10 @@ support staff by their role.
 - Make sure each `skills.md` answers five questions: what type of work the
   person does, which tasks they perform, the outcome of each task, how they
   measure success, and what value they provide to the business.
+- Capture role perspective in that same file: ranked decision order when
+  priorities compete, success after one year, consequences of wrong
+  decisions, who depends on the role, and leadership or working principles.
+  See [ROLE_CONTEXT_DISCOVERY.md](guides/ROLE_CONTEXT_DISCOVERY.md).
 - Let a per-unit AI Buddy (AIB) tell who performs which step of a unit
   workflow, by mapping each person to generic workflow gate roles.
 
@@ -92,8 +99,9 @@ it to this repository or to cloud storage.
 - [`.github/prompts/wai-interview.prompt.md`](.github/prompts/wai-interview.prompt.md)
   is the `/wai-interview` prompt for GitHub Copilot Chat.
 - [`guides/`](guides/) contains the
-  [`INTERVIEW_PROCESS.md`](guides/INTERVIEW_PROCESS.md) and the ready-to-paste
-  [`AGENT_INTERVIEWER_PROMPT.md`](guides/AGENT_INTERVIEWER_PROMPT.md).
+  [`INTERVIEW_PROCESS.md`](guides/INTERVIEW_PROCESS.md), the ready-to-paste
+  [`AGENT_INTERVIEWER_PROMPT.md`](guides/AGENT_INTERVIEWER_PROMPT.md), and
+  [`ROLE_CONTEXT_DISCOVERY.md`](guides/ROLE_CONTEXT_DISCOVERY.md).
 - [`templates/`](templates/) contains the `skills.md` skeleton, the task card,
   and the interview question bank.
 - [`examples/`](examples/) contains a fictional worked `skills.md` and an
@@ -112,10 +120,12 @@ it to this repository or to cloud storage.
 - [skills.md Standard](standards/SKILLS_MD_STANDARD.md)
 - [Interview Process](guides/INTERVIEW_PROCESS.md)
 - [Agent Interviewer Prompt](guides/AGENT_INTERVIEWER_PROMPT.md)
+- [Role Context Discovery](guides/ROLE_CONTEXT_DISCOVERY.md)
 - Templates: [skills.md template](templates/SKILLS_MD_TEMPLATE.md),
   [task card](templates/TASK_CARD_TEMPLATE.md),
   [interview question bank](templates/INTERVIEW_QUESTION_BANK.md)
 - Examples: [fictional skills.md](examples/EXAMPLE_SKILLS_PRIVACY_ANALYST.md),
+  [anonymized privacy supervisor](examples/EXAMPLE_SKILLS_PRIVACY_SUPERVISOR.md),
   [short-version sample](examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md),
   [interview excerpt](examples/EXAMPLE_INTERVIEW_EXCERPT.md)
 
@@ -132,8 +142,8 @@ commit it is pinned to, is
 
 ## Project Status
 
-Framework version 0.1.5, recorded in [VERSION](VERSION). The repository has
-no release tag yet, so generated `skills.md` files stamp `0.1.5` from that
+Framework version 0.1.6, recorded in [VERSION](VERSION). The repository has
+no release tag yet, so generated `skills.md` files stamp `0.1.6` from that
 file. When a tag exists, the latest semver tag on `main` is the stamp, and
 `VERSION` is the fallback. Controlled documents stay in Draft status at
 document version 0.1. A git tag is created only after the content is reviewed
@@ -184,7 +194,9 @@ and merged, at the version in `VERSION`. Do not tag from an unmerged branch.
    Length is already settled on the first turn. Short means seven
    high-signal questions, about 5 to 10 minutes when a duty statement or
    workload document is provided, and closer to 15 to 20 minutes without
-   those documents. If those documents are provided, the agent pre-fills
+   those documents. Those seven questions include how the person decides
+   when priorities compete, and what success after one year looks like.
+   If those documents are provided, the agent pre-fills
    role, tasks, and time shares and asks the person to confirm or correct.
    Long is the full interview, about 60 to 90 minutes, and may be
    split across sessions. The agent does not ask short versus long again.
@@ -219,11 +231,11 @@ and merged, at the version in `VERSION`. Do not tag from an unmerged branch.
    are not run as part of preparing this content:
 
 ```text
-git tag -a v0.1.5 -m "WAI v0.1.5: skills.md interview standard"
-git push origin v0.1.5
+git tag -a v0.1.6 -m "WAI v0.1.6: skills.md interview standard"
+git push origin v0.1.6
 ```
 
-Optional, on GitHub: open Releases, select tag `v0.1.5`, add short notes, and
+Optional, on GitHub: open Releases, select tag `v0.1.6`, add short notes, and
 publish the release. Do not publish that release as part of preparing this
 content.
 
@@ -284,8 +296,8 @@ discipline, branch naming, and verification, reference
 rather than duplicating it here.
 
 Each merged pull request increments the framework version in
-[VERSION](VERSION) before it merges. Increment the patch number (`0.1.5` to
-`0.1.6`) unless that pull request adds a required `skills.md` section (minor,
+[VERSION](VERSION) before it merges. Increment the patch number (`0.1.6` to
+`0.1.7`) unless that pull request adds a required `skills.md` section (minor,
 `0.2.0`) or the standard is approved as a baseline (major, `1.0.0`). In that
 same pull request, update the version named in this README, in
 [guides/AGENT_INTERVIEWER_PROMPT.md](guides/AGENT_INTERVIEWER_PROMPT.md), and

@@ -15,12 +15,12 @@ access_person: Yes
 access_unit_aib: Yes
 access_role_lead: No
 confidence: Medium
-wai_version: 0.1.5
+wai_version: 0.1.6
 interview_length: long
 ---
 
 Resume point. This is a WAI skills.md draft.
-Framework version: 0.1.5. Last updated: 2026-12-09.
+Framework version: 0.1.6. Last updated: 2026-12-09.
 Interview left off at: complete.
 Continue this interview from that point. Do not begin a new interview.
 
@@ -182,6 +182,10 @@ shows T-01 in full and abbreviates the rest to keep the file readable. -->
 Leading indicators: intake backlog size, days to first response. Lagging
 indicators: findings after launch, audit results.
 
+Success after one year: projects that needed a privacy review launched with
+known controls, policies stayed current, and [ROLE-LEAD] could reuse the
+analyst's ratings without rework. (Confirmed)
+
 ## 5. Business Value
 
 | Domain | Who depends on it | If late or wrong | Value type | Example of value delivered |
@@ -189,6 +193,11 @@ indicators: findings after launch, audit results.
 | Privacy impact review | System owners, legal | Launch delays; regulatory exposure | Risk reduced; Compliance | A review caught an undisclosed data-sharing purpose before launch (fictional) |
 | Policy and notice drafting | Whole organization | Out-of-date policy; audit finding | Compliance; Quality | Policy updated within the requirement deadline (fictional) |
 | Data subject requests | Individuals; legal | Missed statutory deadline | Compliance; Reputation | Requests routed on time for the quarter (fictional) |
+
+Consequences of wrong decisions: a wrong rating can let a project launch
+without needed controls, or can block a low-risk project. A wrong policy
+answer spreads. High ratings go to [ROLE-LEAD] before they are sent.
+(Confirmed)
 
 ## 6. Workflow Gate Roles
 
@@ -250,6 +259,17 @@ indicators: findings after launch, audit results.
 
 ## 7. Decision Rules and Judgment
 
+When priorities compete, ranked order:
+1. External or statutory deadline
+2. High privacy risk
+3. Completeness of the facts needed to rate
+4. Internal draft quality
+5. Training and guidance questions
+
+Leadership and working principles: do not guess when the facts are missing;
+say so and route what you cannot answer; keep Hidden request work off any
+unit AI Buddy extract. (Confirmed)
+
 | Situation | Action | Reason | Type |
 | --- | --- | --- | --- |
 | When an intake has no data-sharing section | I return it unrated | A rating without sharing facts is unreliable | Rule |
@@ -292,6 +312,15 @@ indicators: findings after launch, audit results.
 
 ## 12. Collaboration Map
 
+Stakeholder map (who depends on this role):
+
+| Stakeholder (role) | What they depend on | Why it matters |
+| --- | --- | --- |
+| System owners | Ratings and required controls | They cannot launch safely without them |
+| Legal | Readable policy drafts | Policy has to match the requirement |
+| [ROLE-LEAD] | Flags, drafts, and High ratings | The lead owns delivery and exceptions |
+| Individuals making requests | Timely routing | A missed deadline has legal effect |
+
 | Counterpart (role) | Gives me | I give them | Channel | Typical response time |
 | --- | --- | --- | --- | --- |
 | System owners | Intake forms | Ratings and controls | Ticket | 2 days |
@@ -325,7 +354,7 @@ indicators: findings after launch, audit results.
 - Interviewer: WAI interviewer agent (fictional example)
 - Interview sessions: 2026-12-06 (one session)
 - Interview length: long
-- Framework version: 0.1.5
+- Framework version: 0.1.6
 - Date stamp: 2026-12-09
 - Duty statement: not provided
 - Roles, responsibilities, or workload document: not provided

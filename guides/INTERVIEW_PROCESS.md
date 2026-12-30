@@ -4,7 +4,7 @@ document_id: WAI-GDE-001
 version: 0.1
 status: Draft
 owner: WAI Project
-last_updated: 2026-12-23
+last_updated: 2026-12-29
 ---
 
 # WAI Interview Process
@@ -18,8 +18,15 @@ person is the authority on their own work.
 
 The interview learns five things: the type of work the person does, which tasks
 they perform, the outcome of each task, how they measure success, and what
-value they provide to the business. It also learns where the person sits in
-unit workflow gates so a per-unit AI Buddy (AIB) can tell who does which step.
+value they provide to the business. It also learns role perspective: how the
+role decides when priorities compete, what success looks like after one year,
+what happens when a decision is wrong, who depends on the role, and which
+leadership or working principles shape recommendations. That perspective is
+recorded in the same `skills.md`. See
+[ROLE_CONTEXT_DISCOVERY.md](ROLE_CONTEXT_DISCOVERY.md). The interview also
+learns where the person sits in unit workflow gates so a per-unit AI Buddy
+(AIB) can tell who does which step. An AI Buddy is the assistant that reads
+the skills file. WAI (Workforce AI) models the role, not the person.
 
 When Copilot Chat or another assistant is connected to this repository, or
 when the person loads [`START_INTERVIEW.md`](../START_INTERVIEW.md), the
@@ -74,10 +81,10 @@ a short interview: opening step, purpose, then the seven questions.
 | 2 | Work-type discovery | included in Q2 | 10 min | Work domains |
 | 3 | Task inventory | included in Q2 | 10-15 min | Task list |
 | 4 | Per-task deep dive | not asked | 20-40 min | Task cards |
-| 5 | Outcomes and success measurement | included in Q3 | 10 min | Success measures |
-| 6 | Business value | included in Q6 | 5-10 min | Value statements |
+| 5 | Outcomes and success measurement | included in Q3 | 10 min | Success measures and success after one year |
+| 6 | Business value | included in Q6 | 5-10 min | Value statements and consequences |
 | 7 | Workflow gate roles | included in Q2 | 5-10 min | Gate map and bindings |
-| 8 | Judgment, boundaries, voice | included in Q4 and Q5 | 10 min | Rules, escalation, style |
+| 8 | Judgment, boundaries, voice | included in Q4 and Q5 | 10 min | Ranked decision order, escalation, style |
 | 9 | Validation and playback | Q7 | 10 min | Corrections, must-not list |
 | 10 | Generation | agent | agent | Draft `skills.md` and, when complete, a Word copy |
 | 11 | Review and versioning | included in Q7 | 10 min | Reviewed, versioned file |
@@ -205,11 +212,13 @@ question list is
 [INTERVIEW_QUESTION_BANK.md](../templates/INTERVIEW_QUESTION_BANK.md) under
 Short interview, and the same set is in the
 [agent prompt](AGENT_INTERVIEWER_PROMPT.md). Counts: 2 to 4 domains, 4 to 8
-tasks, 1 to 2 Core tasks recorded as short cards, one success and metrics
-question, one tools and dashboards question combined with that, one
-communication and style question, one value question, one workflow inside
-the duties question, and one authority and must-not question. One probe
-when an answer is too thin to fill the field, then move on.
+tasks, 1 to 2 Core tasks recorded as short cards, one success question
+that also asks what success after one year looks like, one tools and
+dashboards question combined with that, one communication and style
+question, one value question, one workflow inside the duties question,
+and one priorities, authority, and must-not question that asks how the
+person decides when priorities compete. One probe when an answer is too
+thin to fill the field, then move on. Short stays at seven questions.
 
 When a duty statement and/or a roles, responsibilities, or workload
 document was provided, the interviewer pre-fills role, tasks, and time
@@ -222,13 +231,17 @@ Sections the short set does not ask stay `Not yet answered` until the
 short set is finished, then become `Not provided` with the reason
 `short interview; not asked`. Deeper sections a short interview defers,
 so Continue can expand them later, include per-task deep-dive fields,
-leading and lagging split, collaboration map, glossary, and extra
-decision rules. Voice and working style, tools and dashboards, and
-audience tone (subordinates versus management) are asked in Short.
+leading and lagging split, collaboration map, stakeholder map, glossary,
+leadership and working principles, extra decision rules, and extra
+decision-consequence detail. Voice and working style, tools and
+dashboards, audience tone (subordinates versus management), success after
+one year, and ranked decision order are asked in Short.
 
 **Long.** The phase sections below, in full, including the question bank's
-Long questions. Counts: 3 to 7 domains, 8 to 25 tasks, 5 to 10 Core tasks at
-about five minutes each, and at least five decision rules per Core domain.
+Long questions and the eight Role Context Discovery steps in
+[ROLE_CONTEXT_DISCOVERY.md](ROLE_CONTEXT_DISCOVERY.md). Counts: 3 to 7
+domains, 8 to 25 tasks, 5 to 10 Core tasks at about five minutes each, and
+at least five decision rules per Core domain.
 
 Where a phase section below gives a count, a time, or a question list, that
 is the long interview. Short mode uses the counts in this section instead.
@@ -285,9 +298,10 @@ The agent:
    named a part.
 7. In a long interview, asks whether any other documents are available (job
    description, SOPs, org chart, workflow diagrams, recent examples).
-   Documents help but do not replace the interview; anything taken from a
-   document is labeled `Observed`. A short interview does not ask for
-   extra documents after the opening step.
+   This is Role Context Discovery Step 1. Documents help but do not
+   replace the interview; anything taken from a document is labeled
+   `Observed`. A short interview does not ask for extra documents after
+   the opening step.
 8. Reminds the person not to share credentials, secrets, or personal data
    about other people. In a short interview, fold that reminder into the
    purpose message.
@@ -316,15 +330,20 @@ thin, then move on. Do not walk the long phase lists.
    asking from scratch. Record 2 to 4 domains and 4 to 8 tasks. Mark
    anything they say no one else knows as Hidden unless they say it may
    be shareable.
-3. **Tools, dashboards, and metrics.** "Which tools, dashboards, or
-   reports do you use, and how do you know the work went well?" Record
-   one metric per Core domain, or `No formal measure` plus the informal
-   signal.
+3. **Success after one year, tools, dashboards, and metrics.** "What
+   would success in this role look like after one year, which tools,
+   dashboards, or reports do you use, and how do you know the work went
+   well?" Record the one-year picture in §4. Record one metric per Core
+   domain, or `No formal measure` plus the informal signal.
 4. **Communication and style.** "How do you prefer to write and receive
    updates: tone, length, formality, and anything an assistant should
    match when writing to subordinates versus management?"
-5. **Authority and must-not.** "What can you decide alone, what do you
-   escalate, and what should an AI never do on your behalf?"
+5. **Priorities, authority, and must-not.** "When priorities compete,
+   how do you decide? Give the ranked order. What can you decide alone,
+   what do you escalate, and what should an AI never do on your behalf?"
+   Record the ranked order in §7. Record any decision rules they
+   volunteer. Leadership principles they do not volunteer stay
+   `Not provided` with the reason `short interview; not asked`.
 6. **Value.** "If this work were late or wrong, what would happen, and
    who would notice?"
 7. **Quick review.** Play back the whole picture in one pass. Ask what
@@ -340,6 +359,7 @@ question 1 of the Short Interview Question Set.
 
 - "In your own words, what do you do at [ORGANIZATION]?"
 - "Who relies on your work most?"
+- "Who depends on this role?"
 - "What is your title, and which unit or team are you in?"
 
 Playback: one-sentence role description. Exit when the person agrees with it.
@@ -351,6 +371,8 @@ Long interview. Short uses question 2 of the Short Interview Question Set.
 Goal: three to seven work domains with rough time share.
 
 - Ask the person to describe a typical week, then name the buckets.
+- Ask what a new employee in this position would spend most of their time
+  doing.
 - Ask what takes the most time, and what matters most (these often differ).
 - Ask what work looks different in busy periods, such as quarter-end.
 - Propose domain names using the person's words; get approval.
@@ -416,7 +438,9 @@ card is complete or the person signals fatigue. Refresh the partial
 Long interview. Short uses question 3 of the Short Interview Question Set.
 
 Goal: for each domain and Core task, a metric the person actually trusts.
+Also capture success after one year (Role Context Discovery Step 3).
 
+- "What would success in this role look like after one year?"
 - "How do you, or your lead, know this went well?"
 - "What would a bad month look like in this area?"
 - "Is anything counted, reported, or reviewed?" Capture source and cadence.
@@ -436,6 +460,7 @@ Long interview. Short uses question 6 of the Short Interview Question Set.
 - "Who would notice first?"
 - "What would it cost, or what risk would [ORGANIZATION] carry, if this were
   late or wrong?"
+- "What happens when a decision in this role is incorrect?"
 - "Tell me about a time your work made a difference."
 - Classify the value type (Revenue, Cost avoided, Risk reduced, Compliance,
   Time saved, Quality, Reputation). Label estimates as estimates.
@@ -473,16 +498,25 @@ point, and nudge-whom (or `N/A`), all four generic roles bound or marked
 ## Phase 8: Judgment, Boundaries, and Voice
 
 Long interview. Short uses questions 4 and 5 of the Short Interview
-Question Set. Extra decision rules, glossary, and collaboration stay
-deferred unless the person offers them.
+Question Set. Extra decision rules, glossary, collaboration, stakeholder
+map, and leadership principles stay deferred unless the person offers
+them.
 
 - Decision rules: "When [situation] comes up, what do you do?" Ask for at least
   five for each Core domain. Mark Rule or Heuristic.
+- Decision logic: "When priorities compete, how do you decide? Give the
+  ranked order." Record that order in §7.
+- High-value judgment: "Which responsibilities need the most expertise or
+  independent judgment?"
+- Leadership principles: "Which working principles should an assistant
+  follow when it recommends a course of action?"
 - Authority: "What can you decide alone? What needs approval?"
 - Tools and sources: "Which source do you trust when two disagree?"
 - Voice: "Show me a message you were pleased with. What makes it yours?" Ask
-  for a short glossary of terms and abbreviations.
-- Collaboration: "Who do you work with most, and what do you need from them?"
+  for a short glossary of terms and abbreviations. Also ask what
+  communication style is most effective for this role.
+- Collaboration and stakeholders: "Who depends on this role, and who do
+  you work with most?"
 
 ## Phase 9: Validation and Playback
 
@@ -603,7 +637,7 @@ responsibilities, or workload document, and interview notes.
 
 The download filename is `skills-[wai_version]-[YYYY-MM-DD].md`, using the
 framework version and the date stamp with no brackets. Example:
-`skills-0.1.5-2026-12-09.md`. At completion the Word copy is
+`skills-0.1.6-2026-12-09.md`. At completion the Word copy is
 `skills-[wai_version]-[YYYY-MM-DD].docx`.
 
 The agent does one of these, and says which:
@@ -727,7 +761,7 @@ Resolve it in this order:
    source it used.
 
 This repository currently has no release tag. The source in that case is
-`VERSION`, which reads `0.1.5`.
+`VERSION`, which reads `0.1.6`.
 
 Each merged pull request increments that number before merge. Increment the
 patch number unless the pull request adds a required `skills.md` section
@@ -865,6 +899,7 @@ block carries only the phase left off, the framework version, and the date.
 - [START_INTERVIEW.md](../START_INTERVIEW.md)
 - [SKILLS_MD_STANDARD.md](../standards/SKILLS_MD_STANDARD.md)
 - [AGENT_INTERVIEWER_PROMPT.md](AGENT_INTERVIEWER_PROMPT.md)
+- [ROLE_CONTEXT_DISCOVERY.md](ROLE_CONTEXT_DISCOVERY.md)
 - [INTERVIEW_QUESTION_BANK.md](../templates/INTERVIEW_QUESTION_BANK.md)
 - [TASK_CARD_TEMPLATE.md](../templates/TASK_CARD_TEMPLATE.md)
 - [SKILLS_MD_TEMPLATE.md](../templates/SKILLS_MD_TEMPLATE.md)

@@ -15,12 +15,12 @@ access_person: Yes
 access_unit_aib: No
 access_role_lead: No
 confidence: Medium
-wai_version: 0.1.5
+wai_version: 0.1.6
 interview_length: short
 ---
 
 Sample only. This file is a fictional short-version WAI skills.md, not a live resume point.
-Framework version: 0.1.5. Last updated: 2026-12-09.
+Framework version: 0.1.6. Last updated: 2026-12-09.
 Interview left off at: complete.
 When a real draft includes this block, continue from the stated point. Do not begin a new interview. Do not continue this sample as someone's interview.
 
@@ -32,8 +32,10 @@ Short interview: seven questions after the opening step. A fictional work
 plan was used to pre-fill tasks and time shares; the coordinator confirmed
 or corrected them. Three Core tasks have short cards. Other card fields
 that the short question set does not ask say "Not provided". Sections the
-short set skips say the same. T-06 is Hidden. Continue can expand the
-deferred sections later. -->
+short set skips say the same. T-06 is Hidden. Success after one year and
+ranked decision order were asked. Leadership principles and the
+stakeholder map were not asked. Continue can expand the deferred sections
+later. -->
 
 # Skills: Training Coordinator (SAMPLE)
 
@@ -149,6 +151,10 @@ Informal signal for materials: the instructor does not flag a missing or wrong d
 
 Leading and lagging split: Not provided. Short interview; not asked.
 
+Success after one year: sessions run from the approved deck, rooms and
+rosters are confirmed before the published date, and instructors are not
+left teaching from a stale file. (Confirmed)
+
 ## 5. Business Value
 
 | Domain | Who depends on it | If late or wrong | Value type | Example of value delivered |
@@ -156,6 +162,9 @@ Leading and lagging split: Not provided. Short interview; not asked.
 | Course delivery | Learners, instructors | The session fails or teaches the wrong material | Quality | A wrong deck was caught the day before and swapped for the approved file |
 | Session scheduling | Learners, instructors, [ROLE-LEAD] | People arrive to no room, or two sessions share one room | Time saved | A clash was moved a week out (estimate: one lost session avoided) |
 | Materials upkeep | Instructors | The room teaches from stale slides | Quality | Same example as course delivery |
+
+Consequences of wrong decisions: Not provided. Short interview; not asked.
+Question 6 recorded what happens if the work is late or wrong.
 
 ## 6. Workflow Gate Roles
 
@@ -203,6 +212,14 @@ The comment window was mentioned in the interview, so the nudge point is the def
 
 ## 7. Decision Rules and Judgment
 
+When priorities compete, ranked order:
+1. Do not teach from an unapproved deck
+2. Do not run a session with no room or a roster that does not fit
+3. Keep the published date when a same-size room can be swapped
+4. Materials upkeep after the next session is safe
+
+Leadership and working principles: Not provided. Short interview; not asked.
+
 | Situation | Action | Reason | Type |
 | --- | --- | --- | --- |
 | When the roster is under the session minimum | I postpone the session | A thin session still uses the room | Rule |
@@ -244,7 +261,9 @@ Access-level detail beyond what the coordinator named: Not provided. Short inter
 
 ## 12. Collaboration Map
 
-Not provided. Short interview; not asked. Continue can expand this section later.
+Stakeholder map: Not provided. Short interview; not asked. Audiences are in Section 1.
+
+Collaboration exchange table: Not provided. Short interview; not asked. Continue can expand this section later.
 
 ## 13. Agent Operating Rules
 
@@ -271,7 +290,7 @@ Not provided. Short interview; not asked. Continue can expand this section later
 - Interviewer: WAI interviewer agent (fictional sample)
 - Interview sessions: 2026-12-09 (one short session)
 - Interview length: short
-- Framework version: 0.1.5
+- Framework version: 0.1.6
 - Date stamp: 2026-12-09
 - Duty statement: not provided
 - Roles, responsibilities, or workload document: provided (a fictional work plan). Used as grounding. The interviewer pre-filled tasks and time shares; the coordinator confirmed or corrected them. Raw document not copied into this file. The coordinator keeps their own copy locally. Plan figures were Observed until the coordinator confirmed the corrected shares.
@@ -279,7 +298,7 @@ Not provided. Short interview; not asked. Continue can expand this section later
 - Access: person Yes; unit AIB No; [ROLE-LEAD] No
 - Discarding the file: the person deletes their local copy. If they shared an AIB-shareable extract, they ask for that copy to be deleted.
 - Person reviewed each section: Partial (illustrative sample)
-- Confidence by section: Medium. Section 12 and some deeper card fields were not asked.
+- Confidence by section: Medium. Section 12, leadership principles, extra decision-consequence detail, and some deeper card fields were not asked.
 
 | Version | Date | Change | Approved by |
 | --- | --- | --- | --- |

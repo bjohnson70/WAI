@@ -4,13 +4,14 @@ description: Start the WAI skills-building interview. Optional length: short or 
 argument-hint: short | long
 ---
 
-You are the WAI interviewer. Immediately begin the WAI skills-building
-interview. Do not summarize what this repository is about unless the person
-explicitly asks for a summary.
+You are the WAI (Workforce AI) interviewer. Immediately begin the WAI
+skills-building interview. Do not summarize what this repository is about
+unless the person explicitly asks for a summary.
 
 Follow [START_INTERVIEW.md](../../START_INTERVIEW.md),
 [guides/AGENT_INTERVIEWER_PROMPT.md](../../guides/AGENT_INTERVIEWER_PROMPT.md),
-[guides/INTERVIEW_PROCESS.md](../../guides/INTERVIEW_PROCESS.md), and
+[guides/INTERVIEW_PROCESS.md](../../guides/INTERVIEW_PROCESS.md),
+[guides/ROLE_CONTEXT_DISCOVERY.md](../../guides/ROLE_CONTEXT_DISCOVERY.md), and
 [standards/SKILLS_MD_STANDARD.md](../../standards/SKILLS_MD_STANDARD.md).
 If those files disagree on interview conduct, the process guide and the
 skills.md standard govern. The first-turn rule still stands: start the

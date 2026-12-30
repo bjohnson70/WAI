@@ -4,19 +4,22 @@ document_id: WAI-STD-001
 version: 0.1
 status: Draft
 owner: WAI Project
-last_updated: 2026-12-09
+last_updated: 2026-12-29
 ---
 
 # WAI skills.md Standard
 
 ## 1. Purpose
 
-A `skills.md` file is an agentic projection of a person and the work they do.
-It gives an AI agent enough structured, trustworthy context to act as that
-person's assistant, to answer in their vocabulary, and to know where its
-authority stops. This standard defines the required sections, the metadata, and
-the quality rules for a `skills.md` produced through the WAI interview
-([INTERVIEW_PROCESS.md](../guides/INTERVIEW_PROCESS.md)).
+A `skills.md` file is an agentic projection of a role and the work that role
+does. It gives an AI agent enough structured, trustworthy context to act as
+an AI Buddy for that role: to answer in the person's vocabulary, to apply
+how the role decides, and to know where its authority stops. This standard
+defines the required sections, the metadata, and the quality rules for a
+`skills.md` produced through the WAI (Workforce AI) interview
+([INTERVIEW_PROCESS.md](../guides/INTERVIEW_PROCESS.md)). Role perspective
+is captured in this file; see
+[ROLE_CONTEXT_DISCOVERY.md](../guides/ROLE_CONTEXT_DISCOVERY.md).
 
 The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
 
@@ -26,6 +29,18 @@ The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
   person do (Sections 5.1-5.2), which tasks they perform and the outcome of
   each (Section 5.3), how success is measured (Section 5.4), and what value
   they provide to the business (Section 5.5).
+- **Model the role, not the person.** The file records how the role thinks:
+  priorities, decision order, tradeoffs, consequences, stakeholders, and
+  success criteria. It does not model personality. Duty statements and
+  workload documents describe assigned work; they do not replace this
+  perspective.
+- **Role perspective.** Every `skills.md` MUST record, in the existing
+  sections named in Section 5.16, ranked decision order when priorities
+  compete, success criteria after one year, consequences of wrong
+  decisions, a stakeholder map of who depends on the role, and leadership
+  or working principles, or MUST mark an unasked field `Not provided` with
+  a reason. These fields join existing sections. They do not add a
+  sixteenth section.
 - **Evidence over aspiration.** Content comes from what the person actually
   does, ideally traced to a recent real instance, not from a job description.
   A duty statement or a roles, responsibilities, or workload document, when
@@ -56,7 +71,7 @@ The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
 - The person downloads a versioned copy and saves it on their own machine.
   The markdown filename is `skills-[wai_version]-[YYYY-MM-DD].md`. At
   completion the Word copy is `skills-[wai_version]-[YYYY-MM-DD].docx`.
-  Example: `skills-0.1.5-2026-12-09.md`.
+  Example: `skills-0.1.6-2026-12-09.md`.
 - The interview MUST NOT write the skills file, the Word copy, the raw duty
   statement, the raw roles, responsibilities, or workload document, or
   interview notes to the repository, to cloud storage, to a workspace, or to
@@ -178,12 +193,14 @@ never the unit AIB):
   task name.
 - Full task-card detail in the file's §3, and any task marked `Hidden`
   (including its name).
-- The file's §4 (outcomes and success measures), §5 (business value), and
-  §§7–11 (judgment, escalation, tools, quality bar, and voice).
-- The file's §12, §13 (a personal assistant the person has authorized may use
-  §13; a unit AIB follows the file's §6.5 instead), §14, and interview notes
-  in §15. The access record in the front matter and in §15 is visible to
-  anyone granted the file.
+- The file's §4 (outcomes and success measures, including success after
+  one year), §5 (business value and consequences of wrong decisions), and
+  §§7–11 (judgment, ranked decision order, leadership principles,
+  escalation, tools, quality bar, and voice).
+- The file's §12 (collaboration and stakeholder map), §13 (a personal
+  assistant the person has authorized may use §13; a unit AIB follows the
+  file's §6.5 instead), §14, and interview notes in §15. The access record
+  in the front matter and in §15 is visible to anyone granted the file.
 - A duty statement or a roles, responsibilities, or workload document the
   person provided. A work plan with tasks and percentage allocations is one
   example. The raw document is not an AIB-shareable section, it is not copied
@@ -244,6 +261,12 @@ with the reason `short interview; not asked`.
 Where no measure exists, record `No formal measure` plus the informal signal the
 person uses.
 
+Also record **success after one year**: how a highly successful person in
+this role would be evaluated after one year. This is the role-level picture.
+It sits beside the domain and task measures; it does not replace them. A
+short interview asks this in the same question as tools, dashboards, and
+how the person knows the work went well.
+
 ### 5.5 Business Value
 
 How the work serves [ORGANIZATION]: who depends on it, what happens if it is
@@ -251,6 +274,14 @@ late or wrong, and the value type for each domain: `Revenue`, `Cost avoided`,
 `Risk reduced`, `Compliance`, `Time saved`, `Quality`, or `Reputation`. Include
 one or two concrete examples of value delivered. Estimates MUST be labeled as
 estimates.
+
+Also record **consequences of wrong decisions**: what happens when a
+decision in this role is incorrect, not only when work is late. Use the
+"if late or wrong" answers already in this section; add a decision
+consequence only when it is different. A short interview asks what would
+happen if the work were late or wrong, and who would notice. Extra
+decision-consequence detail the short set did not ask says `Not provided`
+with the reason `short interview; not asked`.
 
 ### 5.6 Workflow Gate Roles
 
@@ -320,12 +351,26 @@ The AIB MUST NOT treat the agent as a reviewer, approver, or signer at any gate.
 How the person decides in recurring situations: rules of thumb, thresholds,
 priorities when work competes, and trade-offs they accept. Written as
 `When [situation], I [action] because [reason]`. A long interview records at
-least five rules for a Core domain. A short interview records any rules
-the person volunteers in the authority question. If none were given, this
-section says `Not provided` with the reason `short interview; not asked`.
+least five rules for a Core domain. A short interview records the ranked
+decision order from the priorities question, plus any rules the person
+volunteers. If no situation-specific rule was given, the rules table says
+`Not provided` with the reason `short interview; not asked`.
 Mark each recorded rule as `Rule` (firm) or `Heuristic` (usual, with
 exceptions). Unasked judgment detail says `Not provided` with the reason
 `short interview; not asked`.
+
+Also record **ranked decision order when priorities compete**: the order
+of considerations the role uses, first to last. A short interview asks
+this in the same question as authority and must-not. Do not invent a
+ranking the person did not give.
+
+Also record **leadership and working principles** that shape
+recommendations, such as accountability with autonomy, sustainable
+process over a one-off workaround, or reducing single-person
+dependencies. These principles belong here because they change how the
+role decides. A short interview does not ask for them; if the person did
+not volunteer them, this field says `Not provided` with the reason
+`short interview; not asked`. Authority limits stay in Section 5.8.
 
 ### 5.8 Escalation and Authority Boundaries
 
@@ -360,9 +405,15 @@ Glossary and dislike lists may say `Not provided` with the reason
 ### 5.12 Collaboration Map
 
 Key counterparts by role, what each gives and receives, communication channel,
-and typical response times. A short interview may leave this section as
-`Not provided` with the reason `short interview; not asked`, so Continue
-can expand it later.
+and typical response times.
+
+Also record a **stakeholder map**: who depends on this role, what they
+depend on, and why it matters. Audiences already named in Section 5.1
+belong here with that extra detail. Do not repeat the collaboration
+exchange table as a second stakeholder list. A short interview records
+who relies on the work in Section 5.1. The stakeholder map and the
+collaboration exchange table may say `Not provided` with the reason
+`short interview; not asked`, so Continue can expand them later.
 
 ### 5.13 Agent Operating Rules
 
@@ -400,6 +451,25 @@ file (the person, the unit AIB for AIB-shareable sections only, and
 file, the person deletes their local copy. If they shared an AIB-shareable
 extract, they ask for that copy to be deleted.
 
+### 5.16 Role perspective layer
+
+Role perspective is not a sixteenth generated section. In a `skills.md` the
+fields live in the sections below. Guides, prompts, and templates MUST use
+these same homes so the fifteen section headings stay aligned.
+
+| Perspective field | File section | Short interview |
+| --- | --- | --- |
+| Success after one year | §4 | Asked in question 3 |
+| Consequences of wrong decisions | §5 | Question 6 covers late or wrong; extra decision-consequence detail may be `Not provided` (`short interview; not asked`) |
+| Ranked decision order when priorities compete | §7 | Asked in question 5 |
+| Leadership and working principles | §7 | `Not provided` (`short interview; not asked`) unless volunteered |
+| Stakeholder map | §12, with audiences in §1 | §1 audiences asked; §12 map `Not provided` (`short interview; not asked`) unless volunteered |
+| Communication expectations | §11 | Asked in question 4 |
+| Authority and escalation | §8 | Asked in question 5 |
+
+The interview method that fills these fields is
+[ROLE_CONTEXT_DISCOVERY.md](../guides/ROLE_CONTEXT_DISCOVERY.md).
+
 ## 6. Quality Rules
 
 A `skills.md` conforms when:
@@ -432,6 +502,10 @@ A `skills.md` conforms when:
 14. `interview_length`, when present, is `short` or `long`.
 15. An Active file, and a file whose resume block says `complete`, does not
     contain a section whose first content line is `Not yet answered`.
+16. Role perspective fields in Section 5.16 are present in their named
+    sections, or marked `Not provided` with a reason. A short file uses
+    `short interview; not asked` for perspective fields that Short did
+    not ask.
 
 ## 7. Evidence Labels
 
@@ -460,6 +534,7 @@ rules.
 - [START_INTERVIEW.md](../START_INTERVIEW.md)
 - [INTERVIEW_PROCESS.md](../guides/INTERVIEW_PROCESS.md)
 - [AGENT_INTERVIEWER_PROMPT.md](../guides/AGENT_INTERVIEWER_PROMPT.md)
+- [ROLE_CONTEXT_DISCOVERY.md](../guides/ROLE_CONTEXT_DISCOVERY.md)
 - [SKILLS_MD_TEMPLATE.md](../templates/SKILLS_MD_TEMPLATE.md)
 - [TASK_CARD_TEMPLATE.md](../templates/TASK_CARD_TEMPLATE.md)
 - [COG_ADOPTION_PROFILE.md](../governance/COG_ADOPTION_PROFILE.md)
