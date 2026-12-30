@@ -4,7 +4,7 @@ document_id: WAI-GDE-001
 version: 0.1
 status: Draft
 owner: WAI Project
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 ---
 
 # WAI Interview Process
@@ -334,7 +334,9 @@ thin, then move on. Do not walk the long phase lists.
    would success in this role look like after one year, which tools,
    dashboards, or reports do you use, and how do you know the work went
    well?" Record the one-year picture in §4. Record one metric per Core
-   domain, or `No formal measure` plus the informal signal.
+   domain, or `No formal measure` plus the informal signal. From those
+   tools, dashboards, reports, and any documents already named, infer
+   which COG standards apply. Do not add a question.
 4. **Communication and style.** "How do you prefer to write and receive
    updates: tone, length, formality, and anything an assistant should
    match when writing to subordinates versus management?"
@@ -348,7 +350,8 @@ thin, then move on. Do not walk the long phase lists.
    who would notice?"
 7. **Quick review.** Play back the whole picture in one pass. Ask what
    is wrong or missing, what is Restricted, which tasks stay Hidden, and
-   who may access the file.
+   who may access the file. In that same playback, confirm which COG
+   standards apply to this role. Do not add an eighth question.
 
 Long interviews keep Phases 1 through 9 in full, below.
 
@@ -444,6 +447,8 @@ Also capture success after one year (Role Context Discovery Step 3).
 - "How do you, or your lead, know this went well?"
 - "What would a bad month look like in this area?"
 - "Is anything counted, reported, or reviewed?" Capture source and cadence.
+- From the tools, dashboards, reports, and documents already named, infer
+  which COG standards apply. Do not add a separate COG question.
 - Distinguish leading indicators (early signs) from lagging indicators (final
   results).
 - Where nothing is measured, ask for the informal signal, then propose one
@@ -533,6 +538,10 @@ and access.
    `Observed`, `Inferred`, or `Unverified`.
 6. Ask the person to flag anything Restricted or to be left out, and to
    confirm which tasks are `Hidden` and who may access the file.
+7. In the same playback, confirm which COG standards apply to this role,
+   inferred from tools, dashboards, reports, and documents. Mark a
+   standard `Not applicable` when the role does not produce that kind of
+   work. Do not add a separate COG question.
 
 Exit: person approves the playback, or open items are recorded as Known Gaps.
 
@@ -550,6 +559,11 @@ The agent produces `skills.md` from the
   or `storage_location`.
 - Open the body with the resume block. Set the left-off line to `complete`.
   Stamp `wai_version` and `last_updated` as in Session Save and Resume.
+- After the resume block, include the Shared standards (COG) header block
+  from the [standard](../standards/SKILLS_MD_STANDARD.md) Section 4.2 and
+  the [template](../templates/SKILLS_MD_TEMPLATE.md). It is not a
+  sixteenth section. Cite COG by document ID and link. Do not copy COG
+  text. Mark each listed standard `Applies` or `Not applicable`.
 - Sections the interview did not ask, or that the person could not answer,
   say `Not provided` and why. A finished file does not leave a section as
   `Not yet answered`.
@@ -602,7 +616,8 @@ captured. Later sections stay `Not yet answered`. `status` stays `Draft`.
 Do not add `consent_date`, `consented_audience`, or `storage_location`.
 
 The file opens with YAML front matter, then this block as the first lines of
-the body:
+the body, then the Shared standards (COG) header block from the standard
+Section 4.2:
 
 ```text
 Resume point. This is a WAI skills.md draft.
@@ -637,7 +652,7 @@ responsibilities, or workload document, and interview notes.
 
 The download filename is `skills-[wai_version]-[YYYY-MM-DD].md`, using the
 framework version and the date stamp with no brackets. Example:
-`skills-0.1.6-2026-12-09.md`. At completion the Word copy is
+`skills-0.1.7-2026-12-09.md`. At completion the Word copy is
 `skills-[wai_version]-[YYYY-MM-DD].docx`.
 
 The agent does one of these, and says which:
@@ -667,7 +682,8 @@ When the interview is complete, deliver the versioned markdown and the
 versioned Word copy, both as downloads the person must save locally. The
 markdown file is canonical. The Word file is an Office Open XML document
 with the resume lines, framework version, and date as the first paragraph,
-then the fifteen sections in order as headings and tables. Do not paste the
+then the Shared standards (COG) header block, then the fifteen sections in
+order as headings and tables. Do not paste the
 YAML front matter into the Word file as a code block. Use the same save
 method. Cluster checkpoints and pause saves are markdown only. If the
 environment cannot build a `.docx`, say so, deliver the markdown, and do
@@ -719,7 +735,8 @@ Then run the version check.
 Compare the file's `wai_version` with the current framework version.
 
 - **Repository newer.** Revise the draft to the current template: add any
-  missing required heading, the resume block, and the stamps. Remove
+  missing required heading, the resume block, the Shared standards (COG)
+  header block, and the stamps. Remove
   `consent_date`, `consented_audience`, and `storage_location` if they are
   present. Keep the person's words and the access fields. Do not move
   Personal-only content into AIB-shareable sections. Do not write the file
@@ -761,7 +778,7 @@ Resolve it in this order:
    source it used.
 
 This repository currently has no release tag. The source in that case is
-`VERSION`, which reads `0.1.6`.
+`VERSION`, which reads `0.1.7`.
 
 Each merged pull request increments that number before merge. Increment the
 patch number unless the pull request adds a required `skills.md` section
@@ -905,3 +922,4 @@ block carries only the phase left off, the framework version, and the date.
 - [SKILLS_MD_TEMPLATE.md](../templates/SKILLS_MD_TEMPLATE.md)
 - [EXAMPLE_SKILLS_SHORT_SAMPLE.md](../examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md)
 - [COG_ADOPTION_PROFILE.md](../governance/COG_ADOPTION_PROFILE.md)
+- [Common Operations Guide (COG)](https://github.com/bjohnson70/COG)

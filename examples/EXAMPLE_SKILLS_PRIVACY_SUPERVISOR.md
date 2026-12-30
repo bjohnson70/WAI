@@ -7,7 +7,7 @@ unit: "[SECURITY-PRIVACY-UNIT]"
 version: 0.1
 status: Draft
 owner: "[PERSON-REF]"
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 interview_date: 2026-12-29
 review_due: 2027-06-29
 sensitivity: Public
@@ -15,14 +15,41 @@ access_person: Yes
 access_unit_aib: Yes
 access_role_lead: No
 confidence: Medium
-wai_version: 0.1.6
+wai_version: 0.1.7
 interview_length: long
 ---
 
 Resume point. This is a WAI skills.md draft.
-Framework version: 0.1.6. Last updated: 2026-12-29.
+Framework version: 0.1.7. Last updated: 2026-12-30.
 Interview left off at: complete.
 Continue this interview from that point. Do not begin a new interview.
+
+## Shared standards (COG)
+
+Standing shared-standards source: [Common Operations Guide (COG)](https://github.com/bjohnson70/COG). This file references COG by document ID and link. It does not copy COG text.
+
+| COG ID | Use in this role | Applies |
+| --- | --- | --- |
+| [COG-STD-005](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/INFORMATION_PRESENTATION_STANDARD.md) | Information Presentation, for reports and dashboards | Applies |
+| [COG-STD-004](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/DOCUMENTATION_STANDARD.md) | Documentation | Applies |
+| [COG-STD-002](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/NAMING_STANDARD.md) | Naming | Applies |
+| [COG-STD-006](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/CORE_PORTABILITY_STANDARD.md) | Core Portability: evidence states and reference-based use | Applies |
+| Other COG standards | See the [COG catalog](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/DOCUMENT_CATALOG.md) | Not applicable, unless named in this table |
+
+Role-specific rules in this file stay in force. If a COG standard conflicts with this role's work, flag the conflict. Do not silently replace a role rule.
+
+When a COG standard is used, disclose the evidence state in COG-STD-006 terms: Referenced, Accessed, Applied, or Verified. A reference is not access. Access is not application. Application is not verification.
+
+If a COG standard is missing, unclear, or conflicts with this role's work, write a ready-to-send feedback email draft the person can copy and paste:
+
+Subject: COG Feedback: [standard ID]
+
+What I was doing: [task]
+What the standard says or lacks: [gap]
+Suggested change: [change]
+My role: [role]
+
+Do not include client names or private data. Then tell the person: forward this to your supervisor.
 
 <!-- ANONYMIZED EXAMPLE. This file is rewritten from a role-context profile
 into the WAI skills.md format. Names, organization, unit, and other
@@ -32,7 +59,9 @@ person.
 
 The role is a supervisor who leads privacy operations. It is not primarily
 an analyst role. Only T-01 is a complete task card. T-02 through T-06 are
-short summaries. -->
+short summaries. This role produces executive reports, status dashboards,
+policies, and named work products, so COG-STD-005, COG-STD-004, and
+COG-STD-002 apply. -->
 
 # Skills: Privacy Section Supervisor
 
@@ -316,6 +345,8 @@ notice.
 | [SYSTEM-REPORTING] | Executive status | Write | What leadership was told |
 | Procurement package | Contract privacy terms | Read | Award documents |
 
+Reports and dashboards named here follow the Shared standards (COG) header block.
+
 ## 10. Quality Bar
 
 - Recommendations name the risk, the tradeoff, and one preferred option.
@@ -377,6 +408,10 @@ Stakeholder map (who depends on this role):
   allows it; do not invent facts; do not disclose Restricted content.
 - Do not share Personal-only content with a unit AIB or with anyone not
   listed in the access fields.
+- Follow the Shared standards (COG) header block: apply standards marked
+  Applies, keep role-specific rules in force, flag conflicts, disclose
+  COG-STD-006 evidence state, and write the feedback email draft when a COG
+  standard is missing, unclear, or in conflict.
 
 ### Must not
 
@@ -397,8 +432,8 @@ Stakeholder map (who depends on this role):
 - Interviewer: WAI interviewer agent (anonymized example)
 - Interview sessions: 2026-12-29 (illustrative)
 - Interview length: long
-- Framework version: 0.1.6
-- Date stamp: 2026-12-29
+- Framework version: 0.1.7
+- Date stamp: 2026-12-30
 - Duty statement: not provided
 - Roles, responsibilities, or workload document: not provided
 - Local copy: the person downloads this file and saves it on their own machine. This example is a public placeholder, not a stored interview.

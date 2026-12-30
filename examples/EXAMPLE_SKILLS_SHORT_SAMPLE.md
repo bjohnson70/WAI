@@ -7,7 +7,7 @@ unit: "[TRAINING-UNIT]"
 version: 0.1
 status: Draft
 owner: "[PERSON-REF]"
-last_updated: 2026-12-09
+last_updated: 2026-12-30
 interview_date: 2026-12-09
 review_due: 2027-06-09
 sensitivity: Public
@@ -15,14 +15,41 @@ access_person: Yes
 access_unit_aib: No
 access_role_lead: No
 confidence: Medium
-wai_version: 0.1.6
+wai_version: 0.1.7
 interview_length: short
 ---
 
 Sample only. This file is a fictional short-version WAI skills.md, not a live resume point.
-Framework version: 0.1.6. Last updated: 2026-12-09.
+Framework version: 0.1.7. Last updated: 2026-12-30.
 Interview left off at: complete.
 When a real draft includes this block, continue from the stated point. Do not begin a new interview. Do not continue this sample as someone's interview.
+
+## Shared standards (COG)
+
+Standing shared-standards source: [Common Operations Guide (COG)](https://github.com/bjohnson70/COG). This file references COG by document ID and link. It does not copy COG text.
+
+| COG ID | Use in this role | Applies |
+| --- | --- | --- |
+| [COG-STD-005](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/INFORMATION_PRESENTATION_STANDARD.md) | Information Presentation, for reports and dashboards | Applies |
+| [COG-STD-004](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/DOCUMENTATION_STANDARD.md) | Documentation | Applies |
+| [COG-STD-002](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/NAMING_STANDARD.md) | Naming | Applies |
+| [COG-STD-006](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/CORE_PORTABILITY_STANDARD.md) | Core Portability: evidence states and reference-based use | Applies |
+| Other COG standards | See the [COG catalog](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/DOCUMENT_CATALOG.md) | Not applicable, unless named in this table |
+
+Role-specific rules in this file stay in force. If a COG standard conflicts with this role's work, flag the conflict. Do not silently replace a role rule.
+
+When a COG standard is used, disclose the evidence state in COG-STD-006 terms: Referenced, Accessed, Applied, or Verified. A reference is not access. Access is not application. Application is not verification.
+
+If a COG standard is missing, unclear, or conflicts with this role's work, write a ready-to-send feedback email draft the person can copy and paste:
+
+Subject: COG Feedback: [standard ID]
+
+What I was doing: [task]
+What the standard says or lacks: [gap]
+Suggested change: [change]
+My role: [role]
+
+Do not include client names or private data. Then tell the person: forward this to your supervisor.
 
 <!-- FICTIONAL SAMPLE. The person, organization, unit, systems, and figures
 are invented to show a completed short interview. This file is a public
@@ -35,7 +62,8 @@ that the short question set does not ask say "Not provided". Sections the
 short set skips say the same. T-06 is Hidden. Success after one year and
 ranked decision order were asked. Leadership principles and the
 stakeholder map were not asked. Continue can expand the deferred sections
-later. -->
+later. This role named a room-booking dashboard, a scheduling report, and
+course materials, so COG-STD-005, COG-STD-004, and COG-STD-002 apply. -->
 
 # Skills: Training Coordinator (SAMPLE)
 
@@ -243,6 +271,8 @@ Rules the coordinator volunteered in the short interview. Extra rules: Not provi
 | [SYSTEM-ROSTER] | Rosters, attendance, and the monthly scheduling report | Write | Who is enrolled |
 | Approved deck library | The deck taught in the room | Read | Current course content |
 
+Reports and dashboards named here follow the Shared standards (COG) header block.
+
 Access-level detail beyond what the coordinator named: Not provided. Short interview; not asked. (Confirmed)
 
 ## 10. Quality Bar
@@ -271,6 +301,7 @@ Collaboration exchange table: Not provided. Short interview; not asked. Continue
 - Cite the approved deck when answering a content question. Flag uncertainty.
 - Default limits: do not impersonate the coordinator without disclosure; do not approve, sign, or send on their behalf unless the task card allows it; do not invent facts; do not disclose Restricted content.
 - Do not share Personal-only content with a unit AIB or with anyone not listed in the access fields. This sample grants neither the unit AIB nor [ROLE-LEAD].
+- Follow the Shared standards (COG) header block: apply standards marked Applies, keep role-specific rules in force, flag conflicts, disclose COG-STD-006 evidence state, and write the feedback email draft when a COG standard is missing, unclear, or in conflict.
 
 ### Must not
 
@@ -290,8 +321,8 @@ Collaboration exchange table: Not provided. Short interview; not asked. Continue
 - Interviewer: WAI interviewer agent (fictional sample)
 - Interview sessions: 2026-12-09 (one short session)
 - Interview length: short
-- Framework version: 0.1.6
-- Date stamp: 2026-12-09
+- Framework version: 0.1.7
+- Date stamp: 2026-12-30
 - Duty statement: not provided
 - Roles, responsibilities, or workload document: provided (a fictional work plan). Used as grounding. The interviewer pre-filled tasks and time shares; the coordinator confirmed or corrected them. Raw document not copied into this file. The coordinator keeps their own copy locally. Plan figures were Observed until the coordinator confirmed the corrected shares.
 - Local copy: the person downloads this file and saves it on their own machine. This sample is a public placeholder, not a stored interview.

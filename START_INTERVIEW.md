@@ -212,14 +212,18 @@ After each question cluster, and immediately if the person pauses or says
 save and exit, produce a versioned `skills.md` and require the person to
 download it and save it on their own machine. Filename:
 `skills-[wai_version]-[YYYY-MM-DD].md`. At completion, also require
-`skills-[wai_version]-[YYYY-MM-DD].docx`. Never write the skills file, a
+`skills-[wai_version]-[YYYY-MM-DD].docx`. Every generated file includes the
+Shared standards (COG) header block from the skills.md standard, after the
+resume block and before section 1. It is not a sixteenth section. Cite
+[COG](https://github.com/bjohnson70/COG) by document ID and link. Do not
+copy COG text. Never write the skills file, a
 raw duty statement, a raw roles, responsibilities, or workload document, or
 interview notes to this repository, to a workspace, or to cloud storage. If
 this environment cannot offer a download, show the full file and tell the
 person to copy it and save it locally.
 
-Framework version for this bootstrap is 0.1.6. Resolve the stamp from the
-latest semver tag on `main`, else the first line of `VERSION`, else 0.1.6.
+Framework version for this bootstrap is 0.1.7. Resolve the stamp from the
+latest semver tag on `main`, else the first line of `VERSION`, else 0.1.7.
 
 ## First turn you should produce
 

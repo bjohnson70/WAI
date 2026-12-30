@@ -4,7 +4,7 @@ document_id: WAI-GOV-001
 version: 0.1
 status: Draft
 owner: WAI Project
-last_updated: 2026-12-09
+last_updated: 2026-12-30
 ---
 
 # WAI COG Adoption Profile
@@ -70,7 +70,7 @@ Paths are real paths in the COG repository at the pinned commit.
 | COG ID | COG path | Reason |
 | --- | --- | --- |
 | COG-STD-003 | `standards/DECISION_RECORD_STANDARD.md` | WAI records no ADRs yet; adopt when the first consequential decision is recorded. |
-| COG-STD-005 | `standards/INFORMATION_PRESENTATION_STANDARD.md` | Governs reports and dashboards, not interview or skills documents. |
+| COG-STD-005 | `standards/INFORMATION_PRESENTATION_STANDARD.md` | Governs reports and dashboards, not WAI interview or skills-schema documents. A generated `skills.md` still cites COG-STD-005 when that person's role produces reports or dashboards. |
 | COG-GDE-001 | `guides/PRESENTATION_DESIGN_GUIDE.md` | Advisory visual-design guidance; not required. |
 | COG-ROAD-001 | `roadmap/ROADMAP.md` | COG's own planning document. |
 | ADR-0003 | `governance/ADR-0003-shared-information-presentation-architecture.md` | Presentation architecture; not required. |
@@ -81,8 +81,12 @@ Paths are real paths in the COG repository at the pinned commit.
 - The `skills.md` schema and its required sections.
 - The phased interview process and the agent interviewer prompt.
 - The question bank, task card, and `skills.md` templates.
-- Release tagging of this repository (matching `VERSION`, currently 0.1.6).
+- Release tagging of this repository (matching `VERSION`, currently 0.1.7).
 - Role Context Discovery, folded into the `skills.md` interview and schema.
+- The Shared standards (COG) header block in each generated `skills.md`.
+  That block cites COG by document ID and link. It does not copy COG text.
+  It records which COG standards apply to the person's role and marks the
+  others not applicable.
 
 ## Related COG Document Not in the COG Catalog
 
@@ -103,9 +107,25 @@ WAI adopts these principles from it:
 WAI remains authoritative for the `skills.md` schema and the interview
 process in this repository.
 
+COG Practitioner Discovery and WAI
+[ROLE_CONTEXT_DISCOVERY.md](../guides/ROLE_CONTEXT_DISCOVERY.md) overlap
+on capturing actual work, tools, decisions, handoffs, and a durable
+Markdown record. They differ in purpose: COG aims at an AS-IS process
+record and later improvement; WAI aims at one person's `skills.md` for an
+AI Buddy. WAI references the COG document rather than duplicating it, and
+does not produce a second practitioner record.
+
 ## Local Deviations
 
 None. Record any justified exception here with a short rationale.
+
+## Deferred enhancements
+
+Automatic routing of COG feedback to a monitored inbox is deferred. Until
+that exists, the AI Buddy writes a ready-to-send feedback email draft the person
+can copy and paste, with Subject `COG Feedback: [standard ID]`, and tells
+the person to forward it to their supervisor. The draft has no destination
+line.
 
 ## Change Control
 

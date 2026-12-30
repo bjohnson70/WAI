@@ -140,14 +140,27 @@ The authoritative record of which COG documents WAI references, and the COG
 commit it is pinned to, is
 [`governance/COG_ADOPTION_PROFILE.md`](governance/COG_ADOPTION_PROFILE.md).
 
+Every generated `skills.md` includes a Shared standards (COG) header block
+that cites [COG](https://github.com/bjohnson70/COG) by document ID and link.
+The block records which COG standards apply to that person's role, tells the
+AI Buddy to disclose COG-STD-006 evidence state, and writes a copy-and-paste
+feedback email draft when a COG standard is missing, unclear, or in
+conflict. WAI does not copy COG text into this repository or into the
+skills file.
+
 ## Project Status
 
-Framework version 0.1.6, recorded in [VERSION](VERSION). The repository has
-no release tag yet, so generated `skills.md` files stamp `0.1.6` from that
+Framework version 0.1.7, recorded in [VERSION](VERSION). The repository has
+no release tag yet, so generated `skills.md` files stamp `0.1.7` from that
 file. When a tag exists, the latest semver tag on `main` is the stamp, and
 `VERSION` is the fallback. Controlled documents stay in Draft status at
 document version 0.1. A git tag is created only after the content is reviewed
 and merged, at the version in `VERSION`. Do not tag from an unmerged branch.
+
+Deferred: automatic routing of COG feedback to a monitored inbox. Until
+that exists, the AI Buddy writes a ready-to-send feedback email draft the
+person can copy and paste, and tells the person to forward it to their
+supervisor.
 
 ## Getting Started
 
@@ -231,11 +244,11 @@ and merged, at the version in `VERSION`. Do not tag from an unmerged branch.
    are not run as part of preparing this content:
 
 ```text
-git tag -a v0.1.6 -m "WAI v0.1.6: skills.md interview standard"
-git push origin v0.1.6
+git tag -a v0.1.7 -m "WAI v0.1.7: COG shared-standards reference in skills.md"
+git push origin v0.1.7
 ```
 
-Optional, on GitHub: open Releases, select tag `v0.1.6`, add short notes, and
+Optional, on GitHub: open Releases, select tag `v0.1.7`, add short notes, and
 publish the release. Do not publish that release as part of preparing this
 content.
 
@@ -296,8 +309,8 @@ discipline, branch naming, and verification, reference
 rather than duplicating it here.
 
 Each merged pull request increments the framework version in
-[VERSION](VERSION) before it merges. Increment the patch number (`0.1.6` to
-`0.1.7`) unless that pull request adds a required `skills.md` section (minor,
+[VERSION](VERSION) before it merges. Increment the patch number (`0.1.7` to
+`0.1.8`) unless that pull request adds a required `skills.md` section (minor,
 `0.2.0`) or the standard is approved as a baseline (major, `1.0.0`). In that
 same pull request, update the version named in this README, in
 [guides/AGENT_INTERVIEWER_PROMPT.md](guides/AGENT_INTERVIEWER_PROMPT.md), and

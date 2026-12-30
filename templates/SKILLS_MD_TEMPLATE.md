@@ -15,26 +15,56 @@ access_person: Yes
 access_unit_aib: Yes  # Yes or No. If Yes, AIB-shareable sections only.
 access_role_lead: No  # Yes or No
 confidence: Medium
-wai_version: 0.1.6  # Framework version stamp. Latest tag on main, else VERSION, else the prompt. No consent_date, consented_audience, or storage_location.
+wai_version: 0.1.7  # Framework version stamp. Latest tag on main, else VERSION, else the prompt. No consent_date, consented_audience, or storage_location.
 interview_length: short  # short or long. short when the person does not specify.
 ---
 
 Resume point. This is a WAI skills.md draft.
-Framework version: 0.1.6. Last updated: YYYY-MM-DD.
+Framework version: 0.1.7. Last updated: YYYY-MM-DD.
 Interview left off at: [phase name, or complete].
 Continue this interview from that point. Do not begin a new interview.
+
+## Shared standards (COG)
+
+Standing shared-standards source: [Common Operations Guide (COG)](https://github.com/bjohnson70/COG). This file references COG by document ID and link. It does not copy COG text.
+
+| COG ID | Use in this role | Applies |
+| --- | --- | --- |
+| [COG-STD-005](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/INFORMATION_PRESENTATION_STANDARD.md) | Information Presentation, for reports and dashboards | Applies / Not applicable |
+| [COG-STD-004](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/DOCUMENTATION_STANDARD.md) | Documentation | Applies / Not applicable |
+| [COG-STD-002](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/NAMING_STANDARD.md) | Naming | Applies / Not applicable |
+| [COG-STD-006](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/CORE_PORTABILITY_STANDARD.md) | Core Portability: evidence states and reference-based use | Applies |
+| Other COG standards | See the [COG catalog](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/DOCUMENT_CATALOG.md) | Not applicable, unless named in this table |
+
+Role-specific rules in this file stay in force. If a COG standard conflicts with this role's work, flag the conflict. Do not silently replace a role rule.
+
+When a COG standard is used, disclose the evidence state in COG-STD-006 terms: Referenced, Accessed, Applied, or Verified. A reference is not access. Access is not application. Application is not verification.
+
+If a COG standard is missing, unclear, or conflicts with this role's work, write a ready-to-send feedback email draft the person can copy and paste:
+
+Subject: COG Feedback: [standard ID]
+
+What I was doing: [task]
+What the standard says or lacks: [gap]
+Suggested change: [change]
+My role: [role]
+
+Do not include client names or private data. Then tell the person: forward this to your supervisor.
 
 <!-- Generated from WAI (Workforce AI) templates/SKILLS_MD_TEMPLATE.md. Conforms to
 standards/SKILLS_MD_STANDARD.md. Keep the section order. The resume block
 above is the first lines of the body. It carries the phase, the framework
 version, and the date only. It does not carry Personal-only content.
+The Shared standards (COG) block follows the resume block. It is not a
+sixteenth section. Infer applicability from tools, dashboards, reports,
+and documents. Do not copy COG text into this file.
 
 Write "Not provided" and a reason for a section the interview closed without
 an answer. In a checkpoint, the first content line of a section not yet
 reached is exactly "Not yet answered". A section that was started and not
 finished starts with the line "In progress". Do not delete a section.
 
-AIB-shareable: role title, unit, and reports-to from §1; Shareable task names
+AIB-shareable: the Shared standards (COG) header block; role title, unit, and reports-to from §1; Shareable task names
 in §3; all of §6. Personal-only: everything else, including Hidden tasks,
 §4 success measures, and §§7–11. Mark each task Shareable or Hidden.
 Role perspective lives in existing sections: success after one year in §4;
@@ -169,6 +199,8 @@ Leadership and working principles: [principles that shape recommendations]
 | --- | --- | --- | --- |
 | [tool] | [purpose] | Read / Write / Owner | [facts] |
 
+Reports and dashboards named here follow the Shared standards (COG) header block.
+
 ## 10. Quality Bar
 
 - [what done well looks like]
@@ -205,6 +237,10 @@ Stakeholder map (who depends on this role):
   invent facts; do not disclose Restricted content.
 - Do not share Personal-only content with a unit AIB or with anyone not listed
   in the access fields.
+- Follow the Shared standards (COG) header block: apply standards marked
+  Applies, keep role-specific rules in force, flag conflicts, disclose
+  COG-STD-006 evidence state, and write the feedback email draft when a COG
+  standard is missing, unclear, or in conflict.
 
 ### Must not
 

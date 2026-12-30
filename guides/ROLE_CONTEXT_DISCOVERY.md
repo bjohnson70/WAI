@@ -4,7 +4,7 @@ document_id: WAI-GDE-004
 version: 0.1
 status: Draft
 owner: WAI Project
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 ---
 
 # WAI Role Context Discovery
@@ -41,6 +41,26 @@ This keeps the file useful when the person is away, when a backup covers
 the work, and when a later occupant of the same role needs the same
 perspective. It also keeps the interview from becoming a personality
 profile or a performance review.
+
+## Relationship to COG Practitioner Discovery
+
+COG's [PRACTITIONER-DISCOVERY.md](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/PRACTITIONER-DISCOVERY.md)
+is a Draft method for capturing how work is actually performed. It is not
+in the COG Document Catalog. WAI already adopts its principles of not
+judging the person, using an approved AI environment, and keeping
+practitioner evidence off the public repository. See
+[COG_ADOPTION_PROFILE.md](../governance/COG_ADOPTION_PROFILE.md).
+
+The two methods overlap on role, actual work, tools, decisions, handoffs,
+outputs, supporting documents, conversational questions, and a durable
+Markdown record the person can resume later. They differ in purpose.
+COG Practitioner Discovery aims at an AS-IS process record, later
+cross-practitioner analysis, and improvement. WAI Role Context Discovery
+aims at one person's `skills.md` so an AI Buddy can support that role.
+WAI does not copy the COG method, does not produce a second
+`PRACTITIONER-RECORD.md`, and remains authoritative for the interview and
+the skills file. Where the methods overlap, follow this guide and
+reference the COG document rather than duplicating it.
 
 ## Role perspective layer
 
@@ -201,3 +221,4 @@ the person.
 - [SKILLS_MD_STANDARD.md](../standards/SKILLS_MD_STANDARD.md)
 - [INTERVIEW_QUESTION_BANK.md](../templates/INTERVIEW_QUESTION_BANK.md)
 - [SKILLS_MD_TEMPLATE.md](../templates/SKILLS_MD_TEMPLATE.md)
+- [COG PRACTITIONER-DISCOVERY.md](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/PRACTITIONER-DISCOVERY.md)

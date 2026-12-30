@@ -52,6 +52,11 @@ and ask the person to confirm or correct rather than re-asking from
 scratch. There is no consent step. Saves are local downloads only:
 `skills-[wai_version]-[YYYY-MM-DD].md`, plus `.docx` at completion. Never
 write interview files to the repository, a workspace, or the cloud.
+Every generated skills file includes the Shared standards (COG) header
+block after the resume block. Cite COG by document ID and link. Do not
+copy COG text. Infer which COG standards apply from tools, dashboards,
+reports, and documents, and confirm that in the existing review playback.
+Do not add a Short-interview question.
 
 On this first turn, start the interview. If a length was passed, confirm it
 briefly, then offer Continue or Begin a new interview unless the person

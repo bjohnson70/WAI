@@ -4,7 +4,7 @@ document_id: WAI-STD-001
 version: 0.1
 status: Draft
 owner: WAI Project
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 ---
 
 # WAI skills.md Standard
@@ -71,7 +71,7 @@ The keywords MUST, SHOULD, and MAY carry their usual normative meaning.
 - The person downloads a versioned copy and saves it on their own machine.
   The markdown filename is `skills-[wai_version]-[YYYY-MM-DD].md`. At
   completion the Word copy is `skills-[wai_version]-[YYYY-MM-DD].docx`.
-  Example: `skills-0.1.6-2026-12-09.md`.
+  Example: `skills-0.1.7-2026-12-09.md`.
 - The interview MUST NOT write the skills file, the Word copy, the raw duty
   statement, the raw roles, responsibilities, or workload document, or
   interview notes to the repository, to cloud storage, to a workspace, or to
@@ -150,6 +150,59 @@ newer than the repository, the interviewer leaves `wai_version` unchanged.
 The `version` field in the front matter is the skills.md's own version
 (Section 8), not the framework version.
 
+### 4.2 Shared standards (COG)
+
+A generated `skills.md`, including a checkpoint, MUST include this
+header block after the resume block in Section 4.1 and before Section 1.
+It is not a sixteenth section. Fill the applicability column from the
+person's tools, dashboards, reports, and documents. Mark a standard
+`Not applicable` when the role does not produce that kind of work.
+Do not copy COG text into the file. Cite each standard by document ID
+and link.
+
+The required block is:
+
+```markdown
+## Shared standards (COG)
+
+Standing shared-standards source: [Common Operations Guide (COG)](https://github.com/bjohnson70/COG). This file references COG by document ID and link. It does not copy COG text.
+
+| COG ID | Use in this role | Applies |
+| --- | --- | --- |
+| [COG-STD-005](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/INFORMATION_PRESENTATION_STANDARD.md) | Information Presentation, for reports and dashboards | Applies / Not applicable |
+| [COG-STD-004](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/DOCUMENTATION_STANDARD.md) | Documentation | Applies / Not applicable |
+| [COG-STD-002](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/NAMING_STANDARD.md) | Naming | Applies / Not applicable |
+| [COG-STD-006](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/CORE_PORTABILITY_STANDARD.md) | Core Portability: evidence states and reference-based use | Applies |
+| Other COG standards | See the [COG catalog](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/DOCUMENT_CATALOG.md) | Not applicable, unless named in this table |
+
+Role-specific rules in this file stay in force. If a COG standard conflicts with this role's work, flag the conflict. Do not silently replace a role rule.
+
+When a COG standard is used, disclose the evidence state in COG-STD-006 terms: Referenced, Accessed, Applied, or Verified. A reference is not access. Access is not application. Application is not verification.
+
+If a COG standard is missing, unclear, or conflicts with this role's work, write a ready-to-send feedback email draft the person can copy and paste:
+
+Subject: COG Feedback: [standard ID]
+
+What I was doing: [task]
+What the standard says or lacks: [gap]
+Suggested change: [change]
+My role: [role]
+
+Do not include client names or private data. Then tell the person: forward this to your supervisor.
+```
+
+Until tools, dashboards, reports, and documents are known, a checkpoint
+MAY leave applicability as `Not yet answered`. A finished file MUST mark
+each listed standard `Applies` or `Not applicable`. The interview infers
+applicability from answers already given, including the short-interview
+tools, dashboards, and reports question, and confirms that inference in
+the existing review playback. It does not add a question.
+
+The header block is usable by the person's AI Buddy. It is not
+Personal-only interview content. A unit AIB granted `access_unit_aib`
+MAY read the block. The block MUST NOT contain client names, private
+data, or a destination for the feedback email draft.
+
 ## 5. Required Sections
 
 In a generated file these appear as top-level sections 1 to 15 (this standard's
@@ -177,6 +230,7 @@ read or repeat Personal-only content.
 
 **AIB-shareable** (usable by a unit AIB only when `access_unit_aib` is `Yes`):
 
+- The Shared standards (COG) header block in Section 4.2.
 - Role title, unit, and reports-to role from the file's §1 (not the "in my
   own words" paragraph or tenure).
 - Task names in the file's §3 summary table, except tasks marked `Hidden`.
@@ -385,7 +439,10 @@ Systems and data sources the person uses, what each is used for, access level
 descriptive names or placeholders such as [SYSTEM-TICKETING] in public
 material. A short interview asks for key tools, dashboards, and reports.
 Access level and authoritative-source detail may say `Not provided` with
-the reason `short interview; not asked`.
+the reason `short interview; not asked`. Reports and dashboards named
+here follow the Shared standards (COG) block in Section 4.2, including
+[COG-STD-005](https://github.com/bjohnson70/COG/blob/2af3d9773e867c9b5d53811cc6b459cfe1b1d850/standards/INFORMATION_PRESENTATION_STANDARD.md)
+when that standard applies to the role.
 
 ### 5.10 Quality Bar
 
@@ -424,6 +481,10 @@ MUST include a "Must not" list drawn from the interview (Phase 9 of the
 impersonate the person to others without disclosure, do not approve, sign, or
 send on the person's behalf unless the task card allows it at assist level A3
 or A4, do not invent facts, and do not disclose content marked Restricted.
+The agent MUST also follow the Shared standards (COG) block in Section 4.2:
+apply the COG standards marked `Applies`, keep role-specific rules in force,
+flag conflicts, disclose COG-STD-006 evidence state, and write the feedback
+email draft when a COG standard is missing, unclear, or in conflict.
 
 A unit AIB follows the AIB behavior in the file's §6.5 and MUST NOT use this
 section, or any other Personal-only section, when answering roster or gate
@@ -506,6 +567,10 @@ A `skills.md` conforms when:
     sections, or marked `Not provided` with a reason. A short file uses
     `short interview; not asked` for perspective fields that Short did
     not ask.
+17. The Shared standards (COG) header block in Section 4.2 is present
+    after the resume block. Each listed standard is marked `Applies` or
+    `Not applicable` in a finished file. The block cites COG by document
+    ID and link and does not copy COG text.
 
 ## 7. Evidence Labels
 
@@ -538,3 +603,4 @@ rules.
 - [SKILLS_MD_TEMPLATE.md](../templates/SKILLS_MD_TEMPLATE.md)
 - [TASK_CARD_TEMPLATE.md](../templates/TASK_CARD_TEMPLATE.md)
 - [COG_ADOPTION_PROFILE.md](../governance/COG_ADOPTION_PROFILE.md)
+- [Common Operations Guide (COG)](https://github.com/bjohnson70/COG)
