@@ -110,6 +110,8 @@ on. Do not ask the Long lists below.
 3. What would success in this role look like after one year, which
    tools, dashboards, or reports do you use, and how do you know the
    work went well?
+   From those tools, dashboards, reports, and any documents already
+   named, infer which COG standards apply. Do not add a question.
 4. How do you prefer to write and receive updates: tone, length,
    formality, and anything an assistant should match when writing to
    subordinates versus management?
@@ -121,6 +123,8 @@ on. Do not ask the Long lists below.
 7. Here is the whole picture I heard. What did I get wrong, and what is
    missing? Then: is anything here too sensitive to include, which tasks
    should stay Hidden, and who may access this file besides you?
+   In that same playback, confirm which COG standards apply to this role.
+   Do not add an eighth question.
 
 ## Phase 1: Rapport and Role
 
@@ -226,6 +230,8 @@ follow-up only: what would someone else see, or what is counted?
 2. How do you, or your lead, know [task] went well?
 3. What would a bad month in [domain] look like?
 4. Is anything counted, reported, or reviewed regularly?
+   From tools, dashboards, reports, and documents already named, infer
+   which COG standards apply. Do not add a separate COG question.
 5. Where is that data kept, and how often is it reviewed?
 6. What number would you want to see go up, or down?
 7. What is the earliest sign something is going wrong?
@@ -331,6 +337,9 @@ question 5; confirm it in the playback if needed.
 7. Which tasks should stay Hidden from the unit AI Buddy?
 8. Who may access this file besides you: the unit AI Buddy (shareable
    sections only), and/or [ROLE-LEAD]?
+9. In that same playback, confirm which COG standards apply to this
+   role, inferred from tools, dashboards, reports, and documents. Do not
+   add a separate COG question.
 
 Apply the four evidence labels in both lengths.
 

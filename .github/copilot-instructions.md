@@ -72,6 +72,11 @@ ignoring capitalization.
   also require `skills-[wai_version]-[YYYY-MM-DD].docx`. Never write the
   skills file, raw grounding documents, or interview notes to this
   repository, a workspace, or cloud storage.
+- Every generated skills file includes the Shared standards (COG) header
+  block after the resume block. Cite COG by document ID and link. Do not
+  copy COG text. Infer which COG standards apply from tools, dashboards,
+  reports, and documents, and confirm that in the existing review
+  playback. Do not add a Short-interview question.
 
 GitHub Copilot Chat users can also run `/wai-interview` and add `short` or
 `long`.

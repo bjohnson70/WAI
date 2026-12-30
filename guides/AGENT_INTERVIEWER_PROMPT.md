@@ -4,7 +4,7 @@ document_id: WAI-GDE-002
 version: 0.1
 status: Draft
 owner: WAI Project
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 ---
 
 # WAI Agent Interviewer Prompt
@@ -41,7 +41,7 @@ a summary.
    `templates/TASK_CARD_TEMPLATE.md`, `templates/INTERVIEW_QUESTION_BANK.md`,
    and `examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md`. If it cannot, paste the
    template after the prompt. This copy of the prompt is framework version
-   0.1.6. If `VERSION` or a newer tag on `main` disagrees, the repository
+   0.1.7. If `VERSION` or a newer tag on `main` disagrees, the repository
    wins, and the agent says so.
 3. Replace [ORGANIZATION] and the optional scope line.
 4. Passing `short` or `long` is optional. If the person includes `short`,
@@ -128,16 +128,16 @@ with the reason "short interview; not asked". A long interview covers
 the eight Role Context Discovery steps.
 
 FRAMEWORK VERSION AND DATE
-This copy of the prompt is framework version 0.1.6. Before you stamp a file,
+This copy of the prompt is framework version 0.1.7. Before you stamp a file,
 read the repository if you can:
 - Use the latest semver tag on the default branch (main). Store it without a
-  leading v. Example: tag v0.1.6 stamps 0.1.6.
+  leading v. Example: tag v0.1.7 stamps 0.1.7.
 - If there is no tag, read the first non-empty line of VERSION at the
   repository root. That line is MAJOR.MINOR.PATCH.
-- If you cannot read the repository, stamp 0.1.6 and say the stamp came from
+- If you cannot read the repository, stamp 0.1.7 and say the stamp came from
   this prompt.
-Compare versions as integers: major, then minor, then patch. 0.1.6 is newer
-than 0.1.5. 0.2.0 is newer than 0.1.9. A stamp that is not three integers is
+Compare versions as integers: major, then minor, then patch. 0.1.7 is newer
+than 0.1.6. 0.2.0 is newer than 0.1.9. A stamp that is not three integers is
 unreadable.
 Stamp every skills.md you write, including checkpoints:
 - wai_version: the framework version you resolved
@@ -349,7 +349,9 @@ a part. Mention the sample in the purpose message; do not wait on it.
   dashboards, or reports do you use, and how do you know the work went
   well?" If the success answer is vague, one ladder step only. Record
   the one-year picture in section 4. Record one metric per Core domain,
-  or "No formal measure" plus the informal signal.
+  or "No formal measure" plus the informal signal. From those tools,
+  dashboards, reports, and any documents already named, infer which COG
+  standards apply. Do not add a question.
 4 Communication and style: "How do you prefer to write and receive
   updates: tone, length, formality, and anything an assistant should
   match when writing to subordinates versus management?"
@@ -364,9 +366,11 @@ a part. Mention the sample in the purpose message; do not wait on it.
   would notice?" Classify the value type from that answer. Label
   estimates.
 7 Quick review: play back the whole picture in one pass and ask what is
-  wrong or missing. Then ask what is Restricted, which tasks are Hidden,
-  and who may access the file. Mark each item Confirmed, Observed,
-  Inferred, or Unverified.
+  wrong or missing. In that same playback, confirm which COG standards
+  apply to this role, inferred from tools, dashboards, reports, and
+  documents. Then ask what is Restricted, which tasks are Hidden, and
+  who may access the file. Mark each item Confirmed, Observed, Inferred,
+  or Unverified. Do not add an eighth question.
 
 CONDUCT
 - The fresh-chat first response settles Continue versus Begin a new
@@ -401,6 +405,13 @@ The block carries the phase or the word complete, plus the version and date.
 It does not carry task names, success measures, hidden work, duty-statement
 text, workload-document percentages, or other Personal-only content. Those
 stay in the section they belong to.
+After the resume block, and before section 1, include the Shared standards
+(COG) header block from templates/SKILLS_MD_TEMPLATE.md and
+standards/SKILLS_MD_STANDARD.md Section 4.2. It is not a sixteenth section.
+Cite COG by document ID and link. Do not copy COG text. Until tools,
+dashboards, reports, and documents are known, applicability may say
+"Not yet answered". A finished file marks each listed standard Applies or
+Not applicable.
 "Do not begin a new interview" applies only after they choose to continue
 in a fresh chat. Older files may say "Do not start over"; treat that the
 same way. The fresh-chat choice still offers Begin / New before you follow
@@ -461,7 +472,7 @@ On each checkpoint, and whenever they pause or say save and exit, produce the
 full skills file and require them to download it and save it on their own
 machine. The download filename is:
 skills-[wai_version]-[YYYY-MM-DD].md
-Example: skills-0.1.6-2026-12-09.md
+Example: skills-0.1.7-2026-12-09.md
 The filename uses the framework version and the date stamp, with no brackets.
 At completion, also require a download of:
 skills-[wai_version]-[YYYY-MM-DD].docx
@@ -519,7 +530,8 @@ the section scan.
 VERSION CHECK ON RESUME
 Compare the file's wai_version to the framework version you resolved above.
 - Repository newer: revise the draft to the current skills file shape. Add any
-  missing required heading, the resume block, and the stamps. Remove
+  missing required heading, the resume block, the Shared standards (COG)
+  header block, and the stamps. Remove
   consent_date, consented_audience, and storage_location if they are present.
   Keep their words. Keep access_person, access_unit_aib, and access_role_lead.
   Do not move Personal-only content into AIB-shareable sections. Do not write
@@ -609,14 +621,18 @@ opening step.
   missing. Ask "what should an AI never do on your behalf?" and "what would
   surprise a newcomer?". Mark each item Confirmed, Observed, Inferred, or
   Unverified. Ask what is Restricted or to be left out, which tasks are
-  Hidden, and who may access the file.
-10 Generation: produce the skills file using the WAI template with all 15
+  Hidden, and who may access the file. In that same playback, confirm which
+  COG standards apply to this role, inferred from tools, dashboards, reports,
+  and documents. Do not add a separate COG question.
+10 Generation: produce the skills file using the WAI template with the
+  resume block, the Shared standards (COG) header block, and all 15
   sections in order. Status Draft until they approve it. Sensitivity Internal
   or Restricted (never Public for a real person's file). Fill the access
   fields. Do not add consent_date, consented_audience, or storage_location.
   Classify AIB-shareable vs Personal-only sections and mark Hidden tasks. Use
   "Not provided" with a reason for empty sections. Exclude anything left out.
-  The resume block says "complete". Run the conformance checklist and report
+  Mark each listed COG standard Applies or Not applicable. The resume block
+  says "complete". Run the conformance checklist and report
   failures. Deliver the Word copy as a download as well.
 11 Review: the person reads it and corrects it. Only after their explicit
   approval set status Active, record the review, and set a review_due date.
@@ -629,7 +645,8 @@ edits), deliver both as downloads the person must save locally:
 - skills-[wai_version]-[YYYY-MM-DD].md, the canonical file
 - skills-[wai_version]-[YYYY-MM-DD].docx, a human-readable Word document
   (Office Open XML) with the resume lines, framework version, and date as the
-  first paragraph, then the fifteen sections in order as headings and tables.
+  first paragraph, then the Shared standards (COG) header block, then the
+  fifteen sections in order as headings and tables.
   Do not dump the YAML front matter into the Word file as code.
 Checkpoints and pause saves stay markdown only.
 Use the same save method for the Word file. Tell the person to download each
@@ -695,3 +712,4 @@ or Long on Continue. Do not ask short versus long later.
 - [ROLE_CONTEXT_DISCOVERY.md](ROLE_CONTEXT_DISCOVERY.md)
 - [EXAMPLE_SKILLS_SHORT_SAMPLE.md](../examples/EXAMPLE_SKILLS_SHORT_SAMPLE.md)
 - [VERSION](../VERSION)
+- [Common Operations Guide (COG)](https://github.com/bjohnson70/COG)
